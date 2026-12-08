@@ -1,0 +1,19 @@
+# Python / virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+
+# Build products: compiled edf-anonymize, anonymizer outputs (make audit KEEP=1)
+build/
+
+# Third-party sources and downloaded PhysioNet header bytes; re-fetched by `make setup` / `make real-headers`
+ext/
+
+# Synthetic test files; regenerated deterministically by `make audit`
+testkit/cases/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

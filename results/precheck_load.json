@@ -1,0 +1,257 @@
+{
+  "mne": "1.13.2",
+  "edfio": "0.4.18",
+  "cases": [
+    {
+      "case": "c1",
+      "file": "c1_edfC_header.edf",
+      "format": "EDF+C",
+      "mne": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Seizure",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "n_times": 640,
+        "ch_names": [
+          "EEG Fpz-Cz",
+          "EEG Pz-Oz"
+        ],
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "edfio": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Seizure",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "num_signals": 2,
+        "is_continuous": true,
+        "reserved": "EDF+C",
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "ok": true
+    },
+    {
+      "case": "c2",
+      "file": "c2_edfC_signalhdr.edf",
+      "format": "EDF+C",
+      "mne": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Seizure",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "n_times": 640,
+        "ch_names": [
+          "EEG Fpz-Cz",
+          "EEG Pz-Oz"
+        ],
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "edfio": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Seizure",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "num_signals": 2,
+        "is_continuous": true,
+        "reserved": "EDF+C",
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "ok": true
+    },
+    {
+      "case": "c3",
+      "file": "c3_edfC_tal.edf",
+      "format": "EDF+C",
+      "mne": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Tech note: patient ZQ5AUANRFMOQ reports headache",
+          "Seizure",
+          "Witness ZQRFBTLWMKUU at bedside",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "n_times": 640,
+        "ch_names": [
+          "EEG Fpz-Cz",
+          "EEG Pz-Oz"
+        ],
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "edfio": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Tech note: patient ZQ5AUANRFMOQ reports headache",
+          "Seizure",
+          "Witness ZQRFBTLWMKUU at bedside",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "num_signals": 2,
+        "is_continuous": true,
+        "reserved": "EDF+C",
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "ok": true
+    },
+    {
+      "case": "c4",
+      "file": "c4_edfD_tal_gap.edf",
+      "format": "EDF+D",
+      "mne": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Tech note: patient ZQESDG2FE2HL reports headache",
+          "Seizure",
+          "Witness ZQFQYNLJDLGE at bedside"
+        ],
+        "expected_missing": [
+          "Photic 10Hz"
+        ],
+        "warnings": [
+          "Omitted 1 annotation(s) that were outside data range."
+        ],
+        "n_times": 640,
+        "ch_names": [
+          "EEG Fpz-Cz",
+          "EEG Pz-Oz"
+        ],
+        "hard_missing": [],
+        "gate": "PASS_WITH_WARNINGS"
+      },
+      "edfio": {
+        "loaded": true,
+        "annotations_seen": [
+          "Sleep stage W",
+          "Tech note: patient ZQESDG2FE2HL reports headache",
+          "Seizure",
+          "Witness ZQFQYNLJDLGE at bedside",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "num_signals": 2,
+        "is_continuous": false,
+        "reserved": "EDF+D",
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "ok": true
+    },
+    {
+      "case": "c5",
+      "file": "c5_edfC_rec0tk.edf",
+      "format": "EDF+C",
+      "mne": {
+        "loaded": true,
+        "annotations_seen": [
+          "Start ZQTOCB66M755",
+          "ZQPYQQIFQOYW",
+          "Sleep stage W",
+          "Seizure",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "n_times": 640,
+        "ch_names": [
+          "EEG Fpz-Cz",
+          "EEG Pz-Oz"
+        ],
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "edfio": {
+        "loaded": true,
+        "annotations_seen": [
+          "Start ZQTOCB66M755",
+          "ZQPYQQIFQOYW",
+          "Sleep stage W",
+          "Seizure",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "num_signals": 2,
+        "is_continuous": true,
+        "reserved": "EDF+C",
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "ok": true
+    },
+    {
+      "case": "c6",
+      "file": "c6_bdfC_all.bdf",
+      "format": "BDF+C",
+      "mne": {
+        "loaded": true,
+        "annotations_seen": [
+          "Start ZQHZKFTPB37S",
+          "ZQNT3E3OVDRG",
+          "Sleep stage W",
+          "Tech note: patient ZQFYKFEXGZN3 reports headache",
+          "Seizure",
+          "Witness ZQ6WTBJQVBHI at bedside",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "n_times": 640,
+        "ch_names": [
+          "EEG Fpz-Cz",
+          "EEG Pz-Oz"
+        ],
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "edfio": {
+        "loaded": true,
+        "annotations_seen": [
+          "Start ZQHZKFTPB37S",
+          "ZQNT3E3OVDRG",
+          "Sleep stage W",
+          "Tech note: patient ZQFYKFEXGZN3 reports headache",
+          "Seizure",
+          "Witness ZQ6WTBJQVBHI at bedside",
+          "Photic 10Hz"
+        ],
+        "expected_missing": [],
+        "warnings": [],
+        "num_signals": 2,
+        "is_continuous": true,
+        "reserved": "BDF+C",
+        "hard_missing": [],
+        "gate": "PASS"
+      },
+      "ok": true
+    }
+  ]
+}

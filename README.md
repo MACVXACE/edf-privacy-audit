@@ -14,14 +14,16 @@ from **every** place the format can hold it, not just the main header.
 >   binary builds, the Prerau MATLAB function (`NOT_EXECUTED_LOCALLY`: no MATLAB or Octave), PHI that is encoded,
 >   split or in UTF-16, PHI inside signal samples, and re-identification risk.
 > - **`signal_sha256` compares raw bytes, not physiology.** It covers non-annotation sample bytes only. A
->   mismatch means re-encoding, not proof of damage.
+>   mismatch means re-encoding, not proof of damage. `mne_anonymize_export` re-encodes every signal by design
+>   (`export_raw` writes samples from floating-point data), so its `no` is expected.
 > - **No hand-entered results.** Every count below is written by `audit/check_leaks.py` from outputs produced
 >   on the run, then re-derived by `audit/verify_report.py`. `make audit` fails on any mismatch.
 
 ## Reproduce
 
-Requires `python3` (pins were produced on CPython 3.15.2), `make`, `cc`, `git`, `curl`. Network is
-needed once, for `make setup`.
+Requires CPython, `make`, `cc`, `git`, `curl`. The pins in `testkit/requirements.txt` were frozen on CPython
+3.15.2 and also install on 3.12, which CI uses (`.github/workflows/audit.yml`). Pick the interpreter with
+`make audit PYTHON=python3.12`. Network is needed once, for `make setup`.
 
 ```sh
 make audit          # setup -> generate 6 cases -> mne+edfio load gate -> run anonymizers -> scan -> report -> verify
@@ -59,7 +61,7 @@ reload status: [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
 1. **Annotation text survives every executed anonymizer.** TAL/Record-0 canaries leaked in **20/20** executed runs (5 tools × cases c3, c4, c5, c6; 50/50 canaries): TAL free text 15/15 runs (cases c3, c4, c6), Record-0 timekeeping-TAL extras 10/10 runs (cases c5, c6). By contrast, main-header canaries leaked in 0/10 runs (0/60 canaries); signal-header canaries leaked in 8/10 runs (40/50 canaries; removed only by: mne_anonymize_export).
 2. **`prerau_EDFdeidentify_py` corrupts BDF+C input.** On `c6_bdfC_all.bdf` the output version field becomes `'0       '` (0xFF`BIOSEMI` marker lost) and the file is written as `c6_bdfC_all_deidentified.edf`; bytes after the header are unchanged (identical: yes), so the header now mis-describes 24-bit data as 16-bit (layout consistent: no). mne: ERROR (Exception: Encountered invalid byte in at least one annotations channel. You might want to); edfio: PASS_WITH_WARNINGS (EDF header indicates 10 data records, but file contains 15 records. Updating header.). Canaries leaked: 9/15.
 3. **`mne-bids` copies annotation PHI into a plain-text sidecar.** In 4/4 mne-bids runs on files with TAL/Record-0 canaries (cases c3, c4, c5, c6), `sub-01_task-audit_events.tsv` contains 10/10 TAL/Record-0 canaries, in addition to the TAL inside the .edf/.bdf.
-4. **`mne` drops the EDF+D gap and the post-gap annotation.** For `c4_edfD_tal_gap.edf`, the input control loads in mne with `Omitted 1 annotation(s) that were outside data range.`; the exported file's reserved field is `EDF+C` and `Photic 10Hz` present: no. edfio reads the same input with `Photic 10Hz` visible: yes.
+4. **`mne` drops the EDF+D gap and the post-gap annotation.** For `c4_edfD_tal_gap.edf`, the input control loads in mne with `Omitted 1 annotation(s) that were outside data range.`; the exported file's reserved field is `EDF+C` and `Photic 10Hz` present: no. edfio reads the same input with `Photic 10Hz` visible: yes. The load-side behaviour is already reported upstream: mne-tools/mne-python#13429.
 
 ### Pinned versions
 
@@ -74,9 +76,22 @@ reload status: [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
 <!-- END GENERATED -->
 
 Full per-run detail (byte offsets mapped to header fields or TAL records, signal hashes, reload status, tool
-warnings, quoted source lines, real PhysioNet header check, outreach targets):
+warnings, quoted source lines, real PhysioNet header dates):
 [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md) and the machine-readable
 [`results/audit_results.json`](results/audit_results.json).
+
+## Prior art and upstream status
+
+Checked on GitHub on 2026-12-09. Earlier reports of the same behaviour, and tools not yet in this audit:
+
+| Item | Status | Relation to this audit |
+|---|---|---|
+| [mne-python#13429](https://github.com/mne-tools/mne-python/issues/13429): `read_raw_edf` loads EDF+D as continuous | open since 2025-09-25 | Same root cause as finding 4 (load side). This audit adds the export side: output relabelled `EDF+C`, post-gap annotation dropped. |
+| [mne-python#13583](https://github.com/mne-tools/mne-python/pull/13583): raise on EDF+D gaps | open PR, last activity 2026-01-29 | Proposed fix for #13429. |
+| [edfio#72](https://github.com/the-siesta-group/edfio/issues/72) | closed | Maintainer states `Edf.anonymize()` does not delete annotations, consistent with the edfio rows above. |
+| [pyedflib#131](https://github.com/holgern/pyedflib/issues/131): de-identify more fields in `highlevel.anonymize_edf()` | open since 2021-06-19 | `pyedflib` is not yet in this audit. |
+| [Riley16/clean_eeg](https://github.com/Riley16/clean_eeg) (Penn Computational Memory Lab) | active, last push 2026-09-01 | De-identifies EDF headers and, optionally, annotations (name, regex and pronoun matching). Its README notes that technicians sometimes type patient names into annotations. Not yet in this audit. |
+| mne-bids: annotation text in `*_events.tsv` when `anonymize=` is set | no existing issue found | Finding 3. |
 
 ## Method
 
@@ -107,6 +122,7 @@ anonymization keeps research-relevant annotations.
 
 ```
 Makefile                  single entry point (make audit)
+.github/workflows/        audit.yml: make audit on ubuntu + macos, CPython 3.12, leak-matrix gate
 testkit/                  gen_audit_cases.py (stdlib), verify_cases.py (load gate), requirements.txt (pins)
 audit/                    run_audit.py, check_leaks.py, verify_report.py, real_headers.py
 results/                  audit_results.json, LEAK_AUDIT_REPORT.md, precheck_load.json, real_headers.json

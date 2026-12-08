@@ -386,7 +386,8 @@ def findings(rows):
                 f"`{'; '.join(ctrl['output_loads']['mne'].get('warnings', [])) or 'no warning'}`; the exported file's reserved field is "
                 f"`{ha.get('reserved')}` and `Photic 10Hz` present: {yn(r['clinical_tags_in_primary']['Photic 10Hz']['present'])}. "
                 f"edfio reads the same input with `Photic 10Hz` visible: "
-                f"{yn('Photic 10Hz' in ctrl['output_loads']['edfio'].get('tags_seen', []))}.")
+                f"{yn('Photic 10Hz' in ctrl['output_loads']['edfio'].get('tags_seen', []))}. "
+                f"The load-side behaviour is already reported upstream: mne-tools/mne-python#13429.")
     return out
 
 
@@ -432,22 +433,6 @@ reload status: [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
 """
 
 
-OUTREACH = [
-    ("PhysioNet / MIT Laboratory for Computational Physiology — maintainers of the PhysioNet-hosted `edf-anonymize` 1.0.0",
-     "Project page https://physionet.org/content/edf-anonymize/1.0.0/ (fetched). The only address in the source is the "
-     "2010 author line (`edf-anonymize.c` L20); current maintainer contact: [VERIFY ON LAB PAGE]"),
-    ("Prerau Laboratory, Brigham and Women's Hospital / Harvard Medical School — `EDF_deidentify_toolbox` maintainers",
-     "Affiliation from `CITATION.cff`; a named contact is listed in the repo's README `## Contact` section "
-     "(`README.md` L129-130, fetched). Confirm it is current: [VERIFY ON LAB PAGE]. Public channel: GitHub issues on preraulab/EDF_deidentify_toolbox"),
-    ("The Siesta Group — `edfio` maintainers",
-     "Package metadata (pip show edfio, fetched) lists Author-email `opensource@thesiestagroup.com`; repo https://github.com/the-siesta-group/edfio"),
-    ("MNE-Python core maintainers (mne-tools) — `Raw.anonymize` / `export_raw`",
-     "Bug tracker https://github.com/mne-tools/mne-python/issues/ (pip metadata, fetched). Private security contact: [VERIFY ON LAB PAGE]"),
-    ("MNE-BIDS developers (mne-tools) — `write_raw_bids(anonymize=...)` / `copyfile_edf`",
-     "Bug tracker https://github.com/mne-tools/mne-bids/issues/ (pip metadata, fetched). Private security contact: [VERIFY ON LAB PAGE]"),
-]
-
-
 def write_report(res, path: Path):
     p = res["provenance"]
     rows = res["rows"]
@@ -462,13 +447,13 @@ def write_report(res, path: Path):
         for h in res["real_headers"])
     corpus = "\n".join(f"| {c['file']} | {c['format']} | {c['size_bytes']} | {', '.join(c['groups'])} | {len(c['canaries'])} "
                        f"| `{c['sha256'][:16]}…` |" for c in res["manifest"]["cases"])
-    md = f"""# EDF Privacy Leak Audit — Day 1 (local, reproducible)
+    md = f"""# EDF privacy-leak audit: full report
 
 > **NON-CLAIMS (read first)**
 > - This audit uses **6 synthetic files** made by a stdlib-only generator. It makes **no claim** about any real patient data, dataset, or deployment.
 > - "Leaked" means a planted `ZQ`+10-char canary string was found byte-for-byte (case-insensitive; ASCII / UTF-8 / Latin-1 decodes) in a tool's output after it ran with **default settings**. It does **not** claim the tool is misdocumented. Several tools state their scope in their own source (cited below).
 > - Not tested: non-default options, other versions, GUI/binary builds, MATLAB code (`NOT_EXECUTED_LOCALLY`), obfuscated/split/encoded PHI, UTF-16, PHI in signal samples, re-identification risk.
-> - `signal_sha256` compares raw bytes of non-annotation signals. A mismatch means the bytes were re-encoded, not that the physiological data was damaged.
+> - `signal_sha256` compares raw bytes of non-annotation signals. A mismatch means the bytes were re-encoded, not that the physiological data was damaged. `mne_anonymize_export` re-encodes every signal by design (`export_raw` writes samples from floating-point data), so its `no` is expected.
 > - Every number in the tables below was written by `audit/check_leaks.py` from outputs produced on this machine. Nothing in the tables was hand-entered.
 
 ## Headline findings (computed from `results/audit_results.json`)
@@ -528,17 +513,16 @@ Rows marked `{CONTROL}` scan the untouched inputs; they show the scanner detects
 
 {chr(10).join(cite_block(*c) for c in CITES)}
 
-## Real PhysioNet headers (first 256 bytes via HTTP Range, parsed by `audit/real_headers.py`)
+## Appendix: real PhysioNet header dates (first 256 bytes via HTTP Range, parsed by `audit/real_headers.py`)
 
-EDF rule applied: `yy` 85–99 → 1985–1999, `yy` 00–84 → 2000–2084.
+Not an anonymizer finding. This checks how the EDF two-digit-year rule (`yy` 85–99 → 1985–1999, `yy` 00–84 →
+2000–2084) reads real headers. The CHB-MIT project page states that dates in its .edf files were replaced by
+surrogate dates (https://physionet.org/content/chbmit/1.0.0/, Methods), so its `76` → 2076 is a property of the
+surrogate, not of any recording.
 
 | File | startdate | yy | Year per EDF rule | format ok / valid date | reserved | EDF+ `Startdate` subfield | Startdate year == yy year |
 |---|---|---|---|---|---|---|---|
 {real}
-
-## Outreach targets (roles/institutions; no guessed addresses)
-
-{chr(10).join(f'{i}. **{a}** — {b}' for i, (a, b) in enumerate(OUTREACH, 1))}
 """
     path.write_text(md)
 

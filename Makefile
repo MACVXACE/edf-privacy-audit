@@ -1,4 +1,6 @@
-# EDF privacy-leak audit (Day 1). Recipes use a TAB indent.
+# EDF privacy-leak audit. Recipes use a TAB indent.
+# PYTHON: interpreter used to create .venv (CI passes CPython 3.12).
+PYTHON    ?= python3
 PY        := .venv/bin/python -I
 CASES     := testkit/cases
 WORK      := build/work
@@ -14,7 +16,7 @@ PHYSIONET_SHA := d2b0199ebb19f9a7d77454da09a7f5664bb7ee1e9299f504262c20a47133092
 setup: .venv/.installed $(PRERAU)/.git build/edf-anonymize
 
 .venv/.installed: testkit/requirements.txt
-	python3 -m venv .venv
+	$(PYTHON) -m venv .venv
 	.venv/bin/pip install -q -r testkit/requirements.txt
 	touch $@
 

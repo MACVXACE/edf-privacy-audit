@@ -1,0 +1,38 @@
+name: audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: py
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # setup -> generate -> load gate -> run anonymizers -> scan -> report -> verify_report.py
+      - name: make audit
+        run: make audit PYTHON="${{ steps.py.outputs.python-path }}"
+
+      - name: Gate - venv runs CPython 3.12
+        run: .venv/bin/python -c 'import sys; print(sys.version); assert sys.version_info[:2] == (3, 12)'
+
+      # Platform and compiler lines legitimately differ per runner, so only the per-run results are compared.
+      - name: Gate - leak matrix matches committed results
+        shell: bash
+        run: |
+          q='.rows[] | [.tool, .case, .status, (.n_leaked // "-"), (.n_canaries // "-")] | @tsv'
+          diff <(git show HEAD:results/audit_results.json | jq -r "$q") <(jq -r "$q" results/audit_results.json)

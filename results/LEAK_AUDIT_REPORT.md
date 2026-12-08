@@ -1,10 +1,10 @@
-# EDF Privacy Leak Audit — Day 1 (local, reproducible)
+# EDF privacy-leak audit: full report
 
 > **NON-CLAIMS (read first)**
 > - This audit uses **6 synthetic files** made by a stdlib-only generator. It makes **no claim** about any real patient data, dataset, or deployment.
 > - "Leaked" means a planted `ZQ`+10-char canary string was found byte-for-byte (case-insensitive; ASCII / UTF-8 / Latin-1 decodes) in a tool's output after it ran with **default settings**. It does **not** claim the tool is misdocumented. Several tools state their scope in their own source (cited below).
 > - Not tested: non-default options, other versions, GUI/binary builds, MATLAB code (`NOT_EXECUTED_LOCALLY`), obfuscated/split/encoded PHI, UTF-16, PHI in signal samples, re-identification risk.
-> - `signal_sha256` compares raw bytes of non-annotation signals. A mismatch means the bytes were re-encoded, not that the physiological data was damaged.
+> - `signal_sha256` compares raw bytes of non-annotation signals. A mismatch means the bytes were re-encoded, not that the physiological data was damaged. `mne_anonymize_export` re-encodes every signal by design (`export_raw` writes samples from floating-point data), so its `no` is expected.
 > - Every number in the tables below was written by `audit/check_leaks.py` from outputs produced on this machine. Nothing in the tables was hand-entered.
 
 ## Headline findings (computed from `results/audit_results.json`)
@@ -12,7 +12,7 @@
 1. **Annotation text survives every executed anonymizer.** TAL/Record-0 canaries leaked in **20/20** executed runs (5 tools × cases c3, c4, c5, c6; 50/50 canaries): TAL free text 15/15 runs (cases c3, c4, c6), Record-0 timekeeping-TAL extras 10/10 runs (cases c5, c6). By contrast, main-header canaries leaked in 0/10 runs (0/60 canaries); signal-header canaries leaked in 8/10 runs (40/50 canaries; removed only by: mne_anonymize_export).
 2. **`prerau_EDFdeidentify_py` corrupts BDF+C input.** On `c6_bdfC_all.bdf` the output version field becomes `'0       '` (0xFF`BIOSEMI` marker lost) and the file is written as `c6_bdfC_all_deidentified.edf`; bytes after the header are unchanged (identical: yes), so the header now mis-describes 24-bit data as 16-bit (layout consistent: no). mne: ERROR (Exception: Encountered invalid byte in at least one annotations channel. You might want to); edfio: PASS_WITH_WARNINGS (EDF header indicates 10 data records, but file contains 15 records. Updating header.). Canaries leaked: 9/15.
 3. **`mne-bids` copies annotation PHI into a plain-text sidecar.** In 4/4 mne-bids runs on files with TAL/Record-0 canaries (cases c3, c4, c5, c6), `sub-01_task-audit_events.tsv` contains 10/10 TAL/Record-0 canaries, in addition to the TAL inside the .edf/.bdf.
-4. **`mne` drops the EDF+D gap and the post-gap annotation.** For `c4_edfD_tal_gap.edf`, the input control loads in mne with `Omitted 1 annotation(s) that were outside data range.`; the exported file's reserved field is `EDF+C` and `Photic 10Hz` present: no. edfio reads the same input with `Photic 10Hz` visible: yes.
+4. **`mne` drops the EDF+D gap and the post-gap annotation.** For `c4_edfD_tal_gap.edf`, the input control loads in mne with `Omitted 1 annotation(s) that were outside data range.`; the exported file's reserved field is `EDF+C` and `Photic 10Hz` present: no. edfio reads the same input with `Photic 10Hz` visible: yes. The load-side behaviour is already reported upstream: mne-tools/mne-python#13429.
 
 | Tool (default settings) | c1 EDF+C | c2 EDF+C | c3 EDF+C | c4 EDF+D | c5 EDF+C | c6 BDF+C |
 |---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ make check   # re-scan existing build/work outputs only (no anonymizer re-run)
 
 | Item | Value |
 |---|---|
-| Generated (UTC) | 2026-12-08T17:20:26+00:00 |
+| Generated (UTC) | 2026-12-08T18:57:43+00:00 |
 | Python / platform | 3.15.2 / macOS-26.5.1-arm64-arm-64bit-Mach-O |
 | mne / edfio / mne-bids | 1.13.2 / 0.4.18 / 0.20.0 (full freeze: `testkit/requirements.txt`) |
 | Prerau `EDF_deidentify_toolbox` | https://github.com/preraulab/EDF_deidentify_toolbox @ `cc422fc4479beb233e9f9042e4d8de10f60def4e` (2026-04-19 13:23:54 -0400) |
@@ -321,20 +321,15 @@ Rows marked `INPUT_CONTROL (no anonymizer)` scan the untouched inputs; they show
 ```
 
 
-## Real PhysioNet headers (first 256 bytes via HTTP Range, parsed by `audit/real_headers.py`)
+## Appendix: real PhysioNet header dates (first 256 bytes via HTTP Range, parsed by `audit/real_headers.py`)
 
-EDF rule applied: `yy` 85–99 → 1985–1999, `yy` 00–84 → 2000–2084.
+Not an anonymizer finding. This checks how the EDF two-digit-year rule (`yy` 85–99 → 1985–1999, `yy` 00–84 →
+2000–2084) reads real headers. The CHB-MIT project page states that dates in its .edf files were replaced by
+surrogate dates (https://physionet.org/content/chbmit/1.0.0/, Methods), so its `76` → 2076 is a property of the
+surrogate, not of any recording.
 
 | File | startdate | yy | Year per EDF rule | format ok / valid date | reserved | EDF+ `Startdate` subfield | Startdate year == yy year |
 |---|---|---|---|---|---|---|---|
 | chbmit_chb01_01 | `06.11.76` | 76 | 2076 | yes / yes | `(blank)` | `—` | — |
 | eegmmidb_S001R01 | `12.08.09` | 9 | 2009 | yes / yes | `EDF+C` | `12-AUG-2009` | True |
 | sleep-edfx_SC4001E0-PSG | `24.04.89` | 89 | 1989 | yes / yes | `(blank)` | `24-APR-1989` | True |
-
-## Outreach targets (roles/institutions; no guessed addresses)
-
-1. **PhysioNet / MIT Laboratory for Computational Physiology — maintainers of the PhysioNet-hosted `edf-anonymize` 1.0.0** — Project page https://physionet.org/content/edf-anonymize/1.0.0/ (fetched). The only address in the source is the 2010 author line (`edf-anonymize.c` L20); current maintainer contact: [VERIFY ON LAB PAGE]
-2. **Prerau Laboratory, Brigham and Women's Hospital / Harvard Medical School — `EDF_deidentify_toolbox` maintainers** — Affiliation from `CITATION.cff`; a named contact is listed in the repo's README `## Contact` section (`README.md` L129-130, fetched). Confirm it is current: [VERIFY ON LAB PAGE]. Public channel: GitHub issues on preraulab/EDF_deidentify_toolbox
-3. **The Siesta Group — `edfio` maintainers** — Package metadata (pip show edfio, fetched) lists Author-email `opensource@thesiestagroup.com`; repo https://github.com/the-siesta-group/edfio
-4. **MNE-Python core maintainers (mne-tools) — `Raw.anonymize` / `export_raw`** — Bug tracker https://github.com/mne-tools/mne-python/issues/ (pip metadata, fetched). Private security contact: [VERIFY ON LAB PAGE]
-5. **MNE-BIDS developers (mne-tools) — `write_raw_bids(anonymize=...)` / `copyfile_edf`** — Bug tracker https://github.com/mne-tools/mne-bids/issues/ (pip metadata, fetched). Private security contact: [VERIFY ON LAB PAGE]

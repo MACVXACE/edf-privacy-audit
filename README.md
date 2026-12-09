@@ -185,3 +185,15 @@ Fetched at setup time under its own licence and not redistributed here:
 - Prerau Lab `EDF_deidentify_toolbox` (BSD-3-Clause, per its `LICENSE`).
 - `clean_eeg` by Riley DeHaan, Computational Memory Lab, University of Pennsylvania (MIT, per its `LICENSE`).
 - `pyedflib` 0.1.42 (BSD, per its package metadata), installed from PyPI into `.venv-tools`.
+
+## Upstream activity
+
+Findings from this audit reported or contributed upstream (as of 2026-12-09):
+
+| Repository | Item | Type | Summary | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `the-siesta-group/edfio` | [#121](https://github.com/the-siesta-group/edfio/pull/121) | PR (Docs) | Document fields left unmodified by `Edf.anonymize` (annotations and signal header fields) | Open (CI passed, awaiting review) |
+| `mne-tools/mne-python` | [#14673](https://github.com/mne-tools/mne-python/pull/14673) | PR (Docs) | Clarify that `anonymize` / `anonymize_info` do not modify annotation descriptions | Open (13/13 CI checks passed, awaiting review) |
+| `mne-tools/mne-python` | [#13429](https://github.com/mne-tools/mne-python/issues/13429) | Issue (Repro) | Minimal `EDF+D` acquisition-gap reproduction; tested by contributor against [#14659](https://github.com/mne-tools/mne-python/pull/14659) | Open (repro verified on import) |
+| `mne-tools/mne-bids` | [#1745](https://github.com/mne-tools/mne-bids/issues/1745) | Issue | `write_raw_bids(anonymize=...)` retains annotation text in `*_events.tsv` and output EDF/BDF | Open |
+| `preraulab/EDF_deidentify_toolbox` | [#5](https://github.com/preraulab/EDF_deidentify_toolbox/issues/5) | Issue | `edf_deidentify` corrupts BDF files (overwrites BDF version marker and saves as `.edf`) | Open |

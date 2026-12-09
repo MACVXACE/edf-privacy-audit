@@ -3,6 +3,8 @@
 A reproducible, local test of whether common EDF/EDF+/BDF+ anonymizers remove identifying text
 from **every** place the format can hold it, not just the main header.
 
+Audits 7 open-source EEG tools in CI (`ubuntu-latest`, `macos-latest`) and tracks the resulting upstream PRs and bug reports under [Upstream activity](#upstream-activity).
+
 > **Non-claims and scope limitations**
 >
 > - **Synthetic data only.** Inputs are 6 small files built by a stdlib-only generator. Nothing here

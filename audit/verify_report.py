@@ -44,8 +44,30 @@ def main():
             if n != r["n_leaked"]:
                 errs.append(f"byte re-scan mismatch {r['tool']} {r['case']}: rescan={n} json={r['n_leaked']}")
 
+    # 2b) Side locations (clean_eeg raw dump, temp dir, files left outside quarantine/): byte recount.
+    case_canaries = {c["case"]: c["canaries"] for c in res["manifest"]["cases"]}
+    for r in rows:
+        for key, sub in r.get("aux", {}).items():
+            if not isinstance(sub, dict) or "canaries_found" not in sub:
+                continue
+            d = ROOT / sub["dir"]
+            if not d.is_dir():
+                continue
+            fs = [f for f in d.rglob("*") if f.is_file() and f.name in sub["files"]
+                  and "quarantine" not in f.relative_to(d).parts]
+            blobs = [f.read_bytes().lower() for f in fs]
+            n = sum(any(c["value"].lower().encode() in b for b in blobs) for c in case_canaries[r["case"]])
+            checked += 1
+            if n != len(sub["canaries_found"]):
+                errs.append(f"aux re-scan mismatch {r['tool']} {r['case']} {key}: rescan={n} json={len(sub['canaries_found'])}")
+
     # 3) Verified leak table rows in the report.
     yn = lambda v: "yes" if v else "no"  # noqa: E731
+
+    def tag(r, name):  # same rule as check_leaks.tag_status, re-derived from the JSON fields
+        if r["clinical_tags_in_primary"][name]["present"]:
+            return "yes"
+        return "sidecar" if any(n.lower().endswith((".edf", ".bdf")) for n in r["clinical_tags_in_sidecars"][name]) else "no"
     n_table = 0
     for line in report.splitlines():
         c = cells(line)
@@ -56,9 +78,7 @@ def main():
                 if c[3] != r["status"]:
                     errs.append(f"status cell {c[:2]}")
                 continue
-            t = r["clinical_tags_in_primary"]
-            exp = [f"{leaked(r)}/{len(r['canaries'])}", yn(t["Sleep stage W"]["present"]), yn(t["Seizure"]["present"]),
-                   yn(t["Photic 10Hz"]["present"]),
+            exp = [f"{leaked(r)}/{len(r['canaries'])}", tag(r, "Sleep stage W"), tag(r, "Seizure"), tag(r, "Photic 10Hz"),
                    yn(r["signal_sha256_in"] is not None and r["signal_sha256_in"] == r["signal_sha256_out"]),
                    f"{r['output_loads']['mne']['status']} / {r['output_loads']['edfio']['status']}"]
             got = [c[4], c[6], c[7], c[8], c[9], c[10]]

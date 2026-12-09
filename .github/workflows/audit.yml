@@ -25,10 +25,11 @@ jobs:
 
       # setup -> generate -> load gate -> run anonymizers -> scan -> report -> verify_report.py
       - name: make audit
-        run: make audit PYTHON="${{ steps.py.outputs.python-path }}"
+        run: make audit PYTHON="${{ steps.py.outputs.python-path }}" PYTHON_TOOLS="${{ steps.py.outputs.python-path }}"
 
-      - name: Gate - venv runs CPython 3.12
-        run: .venv/bin/python -c 'import sys; print(sys.version); assert sys.version_info[:2] == (3, 12)'
+      - name: Gate - both venvs run CPython 3.12
+        run: |
+          for v in .venv .venv-tools; do $v/bin/python -c 'import sys; print(sys.version); assert sys.version_info[:2] == (3, 12)'; done
 
       # Platform and compiler lines legitimately differ per runner, so only the per-run results are compared.
       - name: Gate - leak matrix matches committed results

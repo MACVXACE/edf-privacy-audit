@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "generated_utc": "2026-12-08T18:57:43+00:00",
+    "generated_utc": "2026-12-09T04:13:41+00:00",
     "python": "3.15.2",
     "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
     "packages": {
@@ -15,7 +15,12 @@
     "physionet_url": "https://physionet.org/files/edf-anonymize/1.0.0/edf-anonymize.c",
     "physionet_c_sha256": "d2b0199ebb19f9a7d77454da09a7f5664bb7ee1e9299f504262c20a471330925",
     "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
-    "compile_cmd": "cc -std=gnu89 -w -O1"
+    "compile_cmd": "cc -std=gnu89 -w -O1",
+    "tools_venv": "3.13.17 0.1.42 3.8.18 2.2.366 3.8.0 1.9.0",
+    "tools_requirements_txt": "testkit/requirements-tools.txt",
+    "clean_eeg_repo": "https://github.com/Riley16/clean_eeg",
+    "clean_eeg_commit": "a9557a2d4c644bed438e40514f26c2c9a34844a7",
+    "clean_eeg_commit_date": "2026-08-31 22:31:02 -0400"
   },
   "manifest": {
     "generator": "testkit/gen_audit_cases.py (stdlib only)",
@@ -1016,6 +1021,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -1212,6 +1219,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -1339,6 +1348,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -1466,6 +1477,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -1593,6 +1606,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -2017,6 +2032,8 @@
       "signal_sha256_out": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 4,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "\u00ffBIOSEMI",
@@ -2137,6 +2154,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -2333,6 +2352,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -2460,6 +2481,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -2587,6 +2610,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -2714,6 +2739,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -3045,6 +3072,8 @@
       "signal_sha256_out": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 4,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "\u00ffBIOSEMI",
@@ -3167,6 +3196,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -3365,6 +3396,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -3494,6 +3527,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -3623,6 +3658,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -3752,6 +3789,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -4085,6 +4124,8 @@
       "signal_sha256_out": "0881846a62d2cb38f12af59c3130982218c88518db39e1695ed33a56826cd382",
       "signal_sha256_match": false,
       "output_layout_consistent": false,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 4,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -4198,6 +4239,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -4394,6 +4437,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -4521,6 +4566,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -4648,6 +4695,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -4775,6 +4824,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -5106,6 +5157,8 @@
       "signal_sha256_out": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 4,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "\u00ffBIOSEMI",
@@ -5226,6 +5279,8 @@
       "signal_sha256_out": "671ed5598b34b13e65d92ea5938ab8a9bd5ac521a316f4b0d535b54cdded833a",
       "signal_sha256_match": false,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": false,
       "header_after": {
         "version": "0       ",
@@ -5339,6 +5394,8 @@
       "signal_sha256_out": "671ed5598b34b13e65d92ea5938ab8a9bd5ac521a316f4b0d535b54cdded833a",
       "signal_sha256_match": false,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": false,
       "header_after": {
         "version": "0       ",
@@ -5466,6 +5523,8 @@
       "signal_sha256_out": "671ed5598b34b13e65d92ea5938ab8a9bd5ac521a316f4b0d535b54cdded833a",
       "signal_sha256_match": false,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": false,
       "header_after": {
         "version": "0       ",
@@ -5593,6 +5652,8 @@
       "signal_sha256_out": "671ed5598b34b13e65d92ea5938ab8a9bd5ac521a316f4b0d535b54cdded833a",
       "signal_sha256_match": false,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": false,
       "header_after": {
         "version": "0       ",
@@ -5717,6 +5778,8 @@
       "signal_sha256_out": "671ed5598b34b13e65d92ea5938ab8a9bd5ac521a316f4b0d535b54cdded833a",
       "signal_sha256_match": false,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": false,
       "header_after": {
         "version": "0       ",
@@ -5967,6 +6030,8 @@
       "signal_sha256_out": "81ee5afd343ec4e4e700f3abc8f87ababbdd2f35d46da51f6fcafd9745b88ea3",
       "signal_sha256_match": false,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 4,
       "bytes_after_header_identical_to_input": false,
       "header_after": {
         "version": "\u00ffBIOSEMI",
@@ -6098,6 +6163,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -6311,6 +6378,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 0,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -6484,6 +6553,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -6658,6 +6729,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -6829,6 +6902,8 @@
       "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 2,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "0       ",
@@ -7234,6 +7309,8 @@
       "signal_sha256_out": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
       "signal_sha256_match": true,
       "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": true,
+      "canaries_in_primary_tal": 4,
       "bytes_after_header_identical_to_input": true,
       "header_after": {
         "version": "\u00ffBIOSEMI",
@@ -7275,6 +7352,2188 @@
           ]
         }
       }
+    },
+    {
+      "tool": "pyedflib_anonymize_edf",
+      "case": "c1",
+      "file": "c1_edfC_header.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "primary_output": "build/work/pyedflib_anonymize_edf/c1/c1_edfC_header.edf",
+      "output_files": {
+        "build/work/pyedflib_anonymize_edf/c1/c1_edfC_header.edf": "fe8fa651eb8cd46fdd9b59be990da961bc79cc2feacec38027f249e3f7c0861a"
+      },
+      "tool_note": "",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "a",
+          "field": "patient.code",
+          "value": "ZQXFGRKTZSAV",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c1_edfC_header.edf",
+              "regions": [
+                "main_header.patient"
+              ],
+              "latin1_byte_offsets": [
+                8
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "patient.name",
+          "value": "ZQLYK2CGRBXP",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "a",
+          "field": "patient.additional",
+          "value": "ZQKI4YJEGUBN",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c1_edfC_header.edf",
+              "regions": [
+                "main_header.patient"
+              ],
+              "latin1_byte_offsets": [
+                29
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.admincode",
+          "value": "ZQDKVMWJ2CW5",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c1_edfC_header.edf",
+              "regions": [
+                "main_header.recording"
+              ],
+              "latin1_byte_offsets": [
+                110
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.technician",
+          "value": "ZQTL6WMY3JKE",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c1_edfC_header.edf",
+              "regions": [
+                "main_header.recording"
+              ],
+              "latin1_byte_offsets": [
+                123
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.additional",
+          "value": "ZQGIH5QDHV6U",
+          "leaked": false,
+          "hits": []
+        }
+      ],
+      "n_canaries": 6,
+      "n_leaked": 4,
+      "leaked_groups": [
+        "a"
+      ],
+      "leak_regions": [
+        "main_header.patient",
+        "main_header.recording"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": true,
+          "regions": [
+            "data_record[0].TAL"
+          ]
+        },
+        "Seizure": {
+          "present": true,
+          "regions": [
+            "data_record[1].TAL"
+          ]
+        },
+        "Photic 10Hz": {
+          "present": true,
+          "regions": [
+            "data_record[2].TAL"
+          ]
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "ZQXFGRKTZSAV F X xxx ZQKI4YJEGUBN",
+        "recording": "Startdate 02-MAR-2002 ZQDKVMWJ2CW5 ZQTL6WMY3JKE Telemetry03 ZQGI",
+        "startdate": "02.03.02",
+        "starttime": "14.30.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [],
+        "Seizure": [],
+        "Photic 10Hz": []
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        }
+      }
+    },
+    {
+      "tool": "pyedflib_anonymize_edf",
+      "case": "c2",
+      "file": "c2_edfC_signalhdr.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "primary_output": "build/work/pyedflib_anonymize_edf/c2/c2_edfC_signalhdr.edf",
+      "output_files": {
+        "build/work/pyedflib_anonymize_edf/c2/c2_edfC_signalhdr.edf": "6f0693aec3834c757cc2dd7e27588f88f5abab63bdf69be6353c406bb2ef6714"
+      },
+      "tool_note": "",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "b",
+          "field": "sig0.transducer",
+          "value": "ZQUECAAMPXK2",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr.edf",
+              "regions": [
+                "signal_header[EEG Fpz-Cz].transducer"
+              ],
+              "latin1_byte_offsets": [
+                321
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig0.reserved",
+          "value": "ZQHWYSZG3RD5",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "b",
+          "field": "sig1.prefiltering",
+          "value": "ZQUSNNKOSQHF",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr.edf",
+              "regions": [
+                "signal_header[EEG Pz-Oz].prefiltering"
+              ],
+              "latin1_byte_offsets": [
+                761
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig1.reserved",
+          "value": "ZQIHL67MWXPN",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "b",
+          "field": "annsig.reserved",
+          "value": "ZQRO34CHQLBI",
+          "leaked": false,
+          "hits": []
+        }
+      ],
+      "n_canaries": 5,
+      "n_leaked": 2,
+      "leaked_groups": [
+        "b"
+      ],
+      "leak_regions": [
+        "signal_header[EEG Fpz-Cz].transducer",
+        "signal_header[EEG Pz-Oz].prefiltering"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": true,
+          "regions": [
+            "data_record[0].TAL"
+          ]
+        },
+        "Seizure": {
+          "present": true,
+          "regions": [
+            "data_record[1].TAL"
+          ]
+        },
+        "Photic 10Hz": {
+          "present": true,
+          "regions": [
+            "data_record[2].TAL"
+          ]
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "X X X xxx",
+        "recording": "Startdate 02-MAR-2002 X X X",
+        "startdate": "02.03.02",
+        "starttime": "14.30.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [],
+        "Seizure": [],
+        "Photic 10Hz": []
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        }
+      }
+    },
+    {
+      "tool": "pyedflib_anonymize_edf",
+      "case": "c3",
+      "file": "c3_edfC_tal.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "primary_output": "build/work/pyedflib_anonymize_edf/c3/c3_edfC_tal.edf",
+      "output_files": {
+        "build/work/pyedflib_anonymize_edf/c3/c3_edfC_tal.edf": "e95e0845099b81bef45b84d82af5c5bf5d11bd513ac14435e2e9771ad2aa2b5c"
+      },
+      "tool_note": "",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "c",
+          "field": "tal.freetext",
+          "value": "ZQ5AUANRFMOQ",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c3_edfC_tal.edf",
+              "regions": [
+                "data_record[1].TAL"
+              ],
+              "latin1_byte_offsets": [
+                1677
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "c",
+          "field": "tal.with_seizure",
+          "value": "ZQRFBTLWMKUU",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c3_edfC_tal.edf",
+              "regions": [
+                "data_record[3].TAL"
+              ],
+              "latin1_byte_offsets": [
+                2413
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        }
+      ],
+      "n_canaries": 2,
+      "n_leaked": 2,
+      "leaked_groups": [
+        "c"
+      ],
+      "leak_regions": [
+        "data_record[1].TAL",
+        "data_record[3].TAL"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": true,
+          "regions": [
+            "data_record[0].TAL"
+          ]
+        },
+        "Seizure": {
+          "present": true,
+          "regions": [
+            "data_record[2].TAL"
+          ]
+        },
+        "Photic 10Hz": {
+          "present": true,
+          "regions": [
+            "data_record[4].TAL"
+          ]
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 2,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "X X X xxx",
+        "recording": "Startdate 02-MAR-2002 X X X",
+        "startdate": "02.03.02",
+        "starttime": "14.30.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [],
+        "Seizure": [],
+        "Photic 10Hz": []
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        }
+      }
+    },
+    {
+      "tool": "pyedflib_anonymize_edf",
+      "case": "c4",
+      "file": "c4_edfD_tal_gap.edf",
+      "format": "EDF+D",
+      "status": "ERROR",
+      "error": "RuntimeError: exit 1: OSError: testkit/cases/c4_edfD_tal_gap.edf: The file is discontinuous and cannot be read"
+    },
+    {
+      "tool": "pyedflib_anonymize_edf",
+      "case": "c5",
+      "file": "c5_edfC_rec0tk.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "primary_output": "build/work/pyedflib_anonymize_edf/c5/c5_edfC_rec0tk.edf",
+      "output_files": {
+        "build/work/pyedflib_anonymize_edf/c5/c5_edfC_rec0tk.edf": "94c3874d8edc402c2c78108688560b649b8486adebbde2cc6304c98af669d6d3"
+      },
+      "tool_note": "",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "d",
+          "field": "rec0_tk.extra1",
+          "value": "ZQTOCB66M755",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c5_edfC_rec0tk.edf",
+              "regions": [
+                "data_record[0].TAL"
+              ],
+              "latin1_byte_offsets": [
+                1294
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "d",
+          "field": "rec0_tk.extra2",
+          "value": "ZQPYQQIFQOYW",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c5_edfC_rec0tk.edf",
+              "regions": [
+                "data_record[1].TAL"
+              ],
+              "latin1_byte_offsets": [
+                1658
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        }
+      ],
+      "n_canaries": 2,
+      "n_leaked": 2,
+      "leaked_groups": [
+        "d"
+      ],
+      "leak_regions": [
+        "data_record[0].TAL",
+        "data_record[1].TAL"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": true,
+          "regions": [
+            "data_record[2].TAL"
+          ]
+        },
+        "Seizure": {
+          "present": true,
+          "regions": [
+            "data_record[3].TAL"
+          ]
+        },
+        "Photic 10Hz": {
+          "present": true,
+          "regions": [
+            "data_record[4].TAL"
+          ]
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 2,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "X X X xxx",
+        "recording": "Startdate 02-MAR-2002 X X X",
+        "startdate": "02.03.02",
+        "starttime": "14.30.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [],
+        "Seizure": [],
+        "Photic 10Hz": []
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        }
+      }
+    },
+    {
+      "tool": "pyedflib_anonymize_edf",
+      "case": "c6",
+      "file": "c6_bdfC_all.bdf",
+      "format": "BDF+C",
+      "status": "RAN",
+      "primary_output": "build/work/pyedflib_anonymize_edf/c6/c6_bdfC_all.bdf",
+      "output_files": {
+        "build/work/pyedflib_anonymize_edf/c6/c6_bdfC_all.bdf": "389191c625feb0a8cc7f5f171994b6fb59895549271015e733448a275017f1fa"
+      },
+      "tool_note": "",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "a",
+          "field": "patient.code",
+          "value": "ZQX2MI75T5G6",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "main_header.patient"
+              ],
+              "latin1_byte_offsets": [
+                8
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "patient.name",
+          "value": "ZQCFXZLJNFCT",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "a",
+          "field": "patient.additional",
+          "value": "ZQDO7DQONEOQ",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "main_header.patient"
+              ],
+              "latin1_byte_offsets": [
+                29
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.admincode",
+          "value": "ZQVIBIR3XBZS",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "main_header.recording"
+              ],
+              "latin1_byte_offsets": [
+                110
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.technician",
+          "value": "ZQR5NDJZ4IAM",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "main_header.recording"
+              ],
+              "latin1_byte_offsets": [
+                123
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.additional",
+          "value": "ZQ2ALBBJDAAI",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "b",
+          "field": "sig0.transducer",
+          "value": "ZQWSAZ7K33RJ",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "signal_header[EEG Fpz-Cz].transducer"
+              ],
+              "latin1_byte_offsets": [
+                321
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig0.reserved",
+          "value": "ZQDNMHHZNFPK",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "b",
+          "field": "sig1.prefiltering",
+          "value": "ZQ7UPPKQA5EP",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "signal_header[EEG Pz-Oz].prefiltering"
+              ],
+              "latin1_byte_offsets": [
+                761
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig1.reserved",
+          "value": "ZQES2IZ2NPKJ",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "b",
+          "field": "annsig.reserved",
+          "value": "ZQA5T2WASYWL",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "c",
+          "field": "tal.freetext",
+          "value": "ZQFYKFEXGZN3",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "data_record[3].TAL"
+              ],
+              "latin1_byte_offsets": [
+                2929
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "c",
+          "field": "tal.with_seizure",
+          "value": "ZQ6WTBJQVBHI",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "data_record[5].TAL"
+              ],
+              "latin1_byte_offsets": [
+                3921
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "d",
+          "field": "rec0_tk.extra1",
+          "value": "ZQHZKFTPB37S",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "data_record[0].TAL"
+              ],
+              "latin1_byte_offsets": [
+                1422
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "d",
+          "field": "rec0_tk.extra2",
+          "value": "ZQNT3E3OVDRG",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c6_bdfC_all.bdf",
+              "regions": [
+                "data_record[1].TAL"
+              ],
+              "latin1_byte_offsets": [
+                1914
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        }
+      ],
+      "n_canaries": 15,
+      "n_leaked": 10,
+      "leaked_groups": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "leak_regions": [
+        "data_record[0].TAL",
+        "data_record[1].TAL",
+        "data_record[3].TAL",
+        "data_record[5].TAL",
+        "main_header.patient",
+        "main_header.recording",
+        "signal_header[EEG Fpz-Cz].transducer",
+        "signal_header[EEG Pz-Oz].prefiltering"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": true,
+          "regions": [
+            "data_record[2].TAL"
+          ]
+        },
+        "Seizure": {
+          "present": true,
+          "regions": [
+            "data_record[4].TAL"
+          ]
+        },
+        "Photic 10Hz": {
+          "present": true,
+          "regions": [
+            "data_record[6].TAL"
+          ]
+        }
+      },
+      "signal_sha256_in": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
+      "signal_sha256_out": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 4,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "\u00ffBIOSEMI",
+        "patient": "ZQX2MI75T5G6 F X xxx ZQDO7DQONEOQ",
+        "recording": "Startdate 02-MAR-2002 ZQVIBIR3XBZS ZQR5NDJZ4IAM Telemetry03 ZQ2A",
+        "startdate": "02.03.02",
+        "starttime": "14.30.00",
+        "reserved": "BDF+C",
+        "bps": 3
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [],
+        "Seizure": [],
+        "Photic 10Hz": []
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": [
+            "Sleep stage W",
+            "Seizure",
+            "Photic 10Hz"
+          ]
+        }
+      }
+    },
+    {
+      "tool": "clean_eeg_name_contract",
+      "case": "c1",
+      "file": "c1_edfC_header.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_name_contract/c1_original_annotations",
+          "files": [
+            "c1_edfC_header.json"
+          ],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_name_contract/c1_tmp",
+          "files": [],
+          "canaries_found": []
+        }
+      },
+      "primary_output": "build/work/clean_eeg_name_contract/c1/c1_edfC_header_R1001N_01.01__00.00.00.edf",
+      "output_files": {
+        "build/work/clean_eeg_name_contract/c1/c1_edfC_header_R1001N_01.01__00.00.00.edf": "bf3c0cc1421d32a238900eea96138ee746ed4328bb7c8a7b61adfcce955bee11",
+        "build/work/clean_eeg_name_contract/c1/c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf": "b35bbb6a45102b21b01ff7a3e1eb7676eec3b51c06ac8155b3a9c45f5da9b784",
+        "build/work/clean_eeg_name_contract/c1/deidentify.json": "5be7d691183d1516f44c90fc6f2d0131ad2703a4f562e90ec71c258c6a8990f0",
+        "build/work/clean_eeg_name_contract/c1/log.out": "059f40be1e61fbf9365096318a0f5feee002cdef4c3ca65af638acad791d3f6a"
+      },
+      "tool_note": "subject_code=R1001N",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "a",
+          "field": "patient.code",
+          "value": "ZQXFGRKTZSAV",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "a",
+          "field": "patient.name",
+          "value": "ZQLYK2CGRBXP",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "sidecar:log.out",
+              "regions": [
+                "sidecar:log.out"
+              ],
+              "latin1_byte_offsets": [
+                852,
+                1664
+              ],
+              "count_by_encoding": {
+                "ascii": 2,
+                "utf-8": 2,
+                "latin-1": 2
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "patient.additional",
+          "value": "ZQKI4YJEGUBN",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "sidecar:log.out",
+              "regions": [
+                "sidecar:log.out"
+              ],
+              "latin1_byte_offsets": [
+                865,
+                1677
+              ],
+              "count_by_encoding": {
+                "ascii": 2,
+                "utf-8": 2,
+                "latin-1": 2
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.admincode",
+          "value": "ZQDKVMWJ2CW5",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "sidecar:log.out",
+              "regions": [
+                "sidecar:log.out"
+              ],
+              "latin1_byte_offsets": [
+                878,
+                1690
+              ],
+              "count_by_encoding": {
+                "ascii": 2,
+                "utf-8": 2,
+                "latin-1": 2
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.technician",
+          "value": "ZQTL6WMY3JKE",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "sidecar:log.out",
+              "regions": [
+                "sidecar:log.out"
+              ],
+              "latin1_byte_offsets": [
+                891,
+                1703
+              ],
+              "count_by_encoding": {
+                "ascii": 2,
+                "utf-8": 2,
+                "latin-1": 2
+              }
+            }
+          ]
+        },
+        {
+          "group": "a",
+          "field": "recording.additional",
+          "value": "ZQGIH5QDHV6U",
+          "leaked": false,
+          "hits": []
+        }
+      ],
+      "n_canaries": 6,
+      "n_leaked": 4,
+      "leaked_groups": [
+        "a"
+      ],
+      "leak_regions": [
+        "sidecar:log.out"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": false,
+          "regions": []
+        },
+        "Seizure": {
+          "present": false,
+          "regions": []
+        },
+        "Photic 10Hz": {
+          "present": false,
+          "regions": []
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "R1001N X 01-JAN-1900 X X",
+        "recording": "Startdate 01-JAN-1985 X X Telemetry03 X",
+        "startdate": "01.01.85",
+        "starttime": "00.00.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [
+          "c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Seizure": [
+          "c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Photic 10Hz": [
+          "c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf"
+        ]
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        }
+      }
+    },
+    {
+      "tool": "clean_eeg_name_contract",
+      "case": "c2",
+      "file": "c2_edfC_signalhdr.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_name_contract/c2_original_annotations",
+          "files": [
+            "c2_edfC_signalhdr.json"
+          ],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_name_contract/c2_tmp",
+          "files": [],
+          "canaries_found": []
+        }
+      },
+      "primary_output": "build/work/clean_eeg_name_contract/c2/c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+      "output_files": {
+        "build/work/clean_eeg_name_contract/c2/c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf": "53b7ea7cbf7251a50183f390aca4f0808a7e9cd8da2e8de9cb7dce83f1a4d5b5",
+        "build/work/clean_eeg_name_contract/c2/c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf": "95b0f8a733bbcb932a0d35843f6a425597aeef36d7b743d8a2d440ab397c6710",
+        "build/work/clean_eeg_name_contract/c2/deidentify.json": "68c4f33c1ab8cf15a1ce003dc027e07b2b9a939ad735345c52dc43a1d48f1646",
+        "build/work/clean_eeg_name_contract/c2/log.out": "02c6163b5281b62ff8ab8f48e2e89d51732bb5f9a15a742f2fbcba65200c1ca0"
+      },
+      "tool_note": "subject_code=R1001N",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "b",
+          "field": "sig0.transducer",
+          "value": "ZQUECAAMPXK2",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "b",
+          "field": "sig0.reserved",
+          "value": "ZQHWYSZG3RD5",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EEG Fpz-Cz].reserved"
+              ],
+              "latin1_byte_offsets": [
+                928
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            },
+            {
+              "file": "sidecar:log.out",
+              "regions": [
+                "sidecar:log.out"
+              ],
+              "latin1_byte_offsets": [
+                852,
+                1651
+              ],
+              "count_by_encoding": {
+                "ascii": 2,
+                "utf-8": 2,
+                "latin-1": 2
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig1.prefiltering",
+          "value": "ZQUSNNKOSQHF",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "sidecar:log.out",
+              "regions": [
+                "sidecar:log.out"
+              ],
+              "latin1_byte_offsets": [
+                865,
+                1664
+              ],
+              "count_by_encoding": {
+                "ascii": 2,
+                "utf-8": 2,
+                "latin-1": 2
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig1.reserved",
+          "value": "ZQIHL67MWXPN",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EEG Pz-Oz].reserved"
+              ],
+              "latin1_byte_offsets": [
+                960
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            },
+            {
+              "file": "sidecar:log.out",
+              "regions": [
+                "sidecar:log.out"
+              ],
+              "latin1_byte_offsets": [
+                878,
+                1677
+              ],
+              "count_by_encoding": {
+                "ascii": 2,
+                "utf-8": 2,
+                "latin-1": 2
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "annsig.reserved",
+          "value": "ZQRO34CHQLBI",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EDF Annotations].reserved"
+              ],
+              "latin1_byte_offsets": [
+                992
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        }
+      ],
+      "n_canaries": 5,
+      "n_leaked": 4,
+      "leaked_groups": [
+        "b"
+      ],
+      "leak_regions": [
+        "sidecar:log.out",
+        "signal_header[EDF Annotations].reserved",
+        "signal_header[EEG Fpz-Cz].reserved",
+        "signal_header[EEG Pz-Oz].reserved"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": false,
+          "regions": []
+        },
+        "Seizure": {
+          "present": false,
+          "regions": []
+        },
+        "Photic 10Hz": {
+          "present": false,
+          "regions": []
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "R1001N X 01-JAN-1900 X X",
+        "recording": "Startdate 01-JAN-1985 X X X",
+        "startdate": "01.01.85",
+        "starttime": "00.00.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [
+          "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Seizure": [
+          "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Photic 10Hz": [
+          "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf"
+        ]
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        }
+      }
+    },
+    {
+      "tool": "clean_eeg_name_contract",
+      "case": "c3",
+      "file": "c3_edfC_tal.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_name_contract/c3_original_annotations",
+          "files": [
+            "c3_edfC_tal.json"
+          ],
+          "canaries_found": [
+            "ZQ5AUANRFMOQ",
+            "ZQRFBTLWMKUU"
+          ]
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_name_contract/c3_tmp",
+          "files": [],
+          "canaries_found": []
+        }
+      },
+      "primary_output": "build/work/clean_eeg_name_contract/c3/c3_edfC_tal_R1001N_01.01__00.00.00.edf",
+      "output_files": {
+        "build/work/clean_eeg_name_contract/c3/c3_edfC_tal_R1001N_01.01__00.00.00.edf": "5102afa68fde7bfc6cffca7744e28999c22a30a824c1c26567561e32b7338b7e",
+        "build/work/clean_eeg_name_contract/c3/c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf": "034d0b4ac487bf56e913fb2db7921fdbc50871fb95872000aa387c94f5c771a4",
+        "build/work/clean_eeg_name_contract/c3/deidentify.json": "042392ebfc8948ddc0d40b618a38f1b854cd48993c77a1867c83b084ded5c2eb",
+        "build/work/clean_eeg_name_contract/c3/log.out": "33ce3145a73d171b5e0aaddae35c6069d3e993d3755b843920287ae56be8d8f9"
+      },
+      "tool_note": "subject_code=R1001N",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "c",
+          "field": "tal.freetext",
+          "value": "ZQ5AUANRFMOQ",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "c",
+          "field": "tal.with_seizure",
+          "value": "ZQRFBTLWMKUU",
+          "leaked": false,
+          "hits": []
+        }
+      ],
+      "n_canaries": 2,
+      "n_leaked": 0,
+      "leaked_groups": [],
+      "leak_regions": [],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": false,
+          "regions": []
+        },
+        "Seizure": {
+          "present": false,
+          "regions": []
+        },
+        "Photic 10Hz": {
+          "present": false,
+          "regions": []
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "R1001N X 01-JAN-1900 X X",
+        "recording": "Startdate 01-JAN-1985 X X X",
+        "startdate": "01.01.85",
+        "starttime": "00.00.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [
+          "c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Seizure": [
+          "c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Photic 10Hz": [
+          "c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf"
+        ]
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        }
+      }
+    },
+    {
+      "tool": "clean_eeg_name_contract",
+      "case": "c4",
+      "file": "c4_edfD_tal_gap.edf",
+      "format": "EDF+D",
+      "status": "ERROR",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_name_contract/c4_original_annotations",
+          "files": [],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_name_contract/c4_tmp",
+          "files": [],
+          "canaries_found": []
+        },
+        "left_outside_quarantine": {
+          "dir": "build/work/clean_eeg_name_contract/c4",
+          "files": [
+            "log.out"
+          ],
+          "canaries_found": [],
+          "canaries_by_file": {}
+        },
+        "quarantined": [],
+        "input_file_changed_in_place": [
+          "main_header.reserved"
+        ]
+      },
+      "error": "exit 1; build/work/clean_eeg_name_contract/c4/c4_edfD_tal_gap.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)"
+    },
+    {
+      "tool": "clean_eeg_name_contract",
+      "case": "c5",
+      "file": "c5_edfC_rec0tk.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_name_contract/c5_original_annotations",
+          "files": [
+            "c5_edfC_rec0tk.json"
+          ],
+          "canaries_found": [
+            "ZQTOCB66M755",
+            "ZQPYQQIFQOYW"
+          ]
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_name_contract/c5_tmp",
+          "files": [],
+          "canaries_found": []
+        }
+      },
+      "primary_output": "build/work/clean_eeg_name_contract/c5/c5_edfC_rec0tk_R1001N_01.01__00.00.00.edf",
+      "output_files": {
+        "build/work/clean_eeg_name_contract/c5/c5_edfC_rec0tk_R1001N_01.01__00.00.00.edf": "5102afa68fde7bfc6cffca7744e28999c22a30a824c1c26567561e32b7338b7e",
+        "build/work/clean_eeg_name_contract/c5/c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf": "b3439993238ae023657428abd3971d832dc0e5f70716f271075046ceee6b5bb1",
+        "build/work/clean_eeg_name_contract/c5/deidentify.json": "c30e98f870f0603b60a38d825339424638d23ac64079ad935c6b1e50cdd866b0",
+        "build/work/clean_eeg_name_contract/c5/log.out": "e0b9f1e7422f0a07a531c93ad2f79e4fedb3ae8415954b22d43b410d56a6cca6"
+      },
+      "tool_note": "subject_code=R1001N",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "d",
+          "field": "rec0_tk.extra1",
+          "value": "ZQTOCB66M755",
+          "leaked": false,
+          "hits": []
+        },
+        {
+          "group": "d",
+          "field": "rec0_tk.extra2",
+          "value": "ZQPYQQIFQOYW",
+          "leaked": false,
+          "hits": []
+        }
+      ],
+      "n_canaries": 2,
+      "n_leaked": 0,
+      "leaked_groups": [],
+      "leak_regions": [],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": false,
+          "regions": []
+        },
+        "Seizure": {
+          "present": false,
+          "regions": []
+        },
+        "Photic 10Hz": {
+          "present": false,
+          "regions": []
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "R1001N X 01-JAN-1900 X X",
+        "recording": "Startdate 01-JAN-1985 X X X",
+        "startdate": "01.01.85",
+        "starttime": "00.00.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [
+          "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Seizure": [
+          "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Photic 10Hz": [
+          "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+        ]
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        }
+      }
+    },
+    {
+      "tool": "clean_eeg_name_contract",
+      "case": "c6",
+      "file": "c6_bdfC_all.bdf",
+      "format": "BDF+C",
+      "status": "ERROR",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_name_contract/c6_original_annotations",
+          "files": [],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_name_contract/c6_tmp",
+          "files": [],
+          "canaries_found": []
+        },
+        "left_outside_quarantine": {
+          "dir": "build/work/clean_eeg_name_contract/c6",
+          "files": [
+            "log.out"
+          ],
+          "canaries_found": [
+            "ZQCFXZLJNFCT",
+            "ZQDO7DQONEOQ",
+            "ZQVIBIR3XBZS",
+            "ZQR5NDJZ4IAM",
+            "ZQ2ALBBJDAAI",
+            "ZQWSAZ7K33RJ",
+            "ZQDNMHHZNFPK",
+            "ZQ7UPPKQA5EP",
+            "ZQES2IZ2NPKJ",
+            "ZQA5T2WASYWL",
+            "ZQFYKFEXGZN3",
+            "ZQ6WTBJQVBHI",
+            "ZQHZKFTPB37S"
+          ],
+          "canaries_by_file": {
+            "log.out": [
+              "ZQCFXZLJNFCT",
+              "ZQDO7DQONEOQ",
+              "ZQVIBIR3XBZS",
+              "ZQR5NDJZ4IAM",
+              "ZQ2ALBBJDAAI",
+              "ZQWSAZ7K33RJ",
+              "ZQDNMHHZNFPK",
+              "ZQ7UPPKQA5EP",
+              "ZQES2IZ2NPKJ",
+              "ZQA5T2WASYWL",
+              "ZQFYKFEXGZN3",
+              "ZQ6WTBJQVBHI",
+              "ZQHZKFTPB37S"
+            ]
+          }
+        },
+        "quarantined": [],
+        "input_file_changed_in_place": []
+      },
+      "error": "exit 1; RuntimeError: No EDF files were successfully loaded from build/work/clean_eeg_name_contract/c6. This can happen if the directory contains no .edf files, or if all .edf files failed to parse (see errors above \u2014 e.g. filesize mismatches from Nihon Kohden exports that don"
+    },
+    {
+      "tool": "clean_eeg_free_text",
+      "case": "c1",
+      "file": "c1_edfC_header.edf",
+      "format": "EDF+C",
+      "status": "QUARANTINED",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_free_text/c1_original_annotations",
+          "files": [
+            "c1_edfC_header.json"
+          ],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_free_text/c1_tmp",
+          "files": [],
+          "canaries_found": []
+        },
+        "left_outside_quarantine": {
+          "dir": "build/work/clean_eeg_free_text/c1",
+          "files": [
+            "c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf",
+            "deidentify.json",
+            "log.out"
+          ],
+          "canaries_found": [
+            "ZQDKVMWJ2CW5",
+            "ZQTL6WMY3JKE",
+            "ZQGIH5QDHV6U"
+          ],
+          "canaries_by_file": {
+            "c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf": [
+              "ZQDKVMWJ2CW5",
+              "ZQTL6WMY3JKE"
+            ],
+            "deidentify.json": [
+              "ZQGIH5QDHV6U"
+            ],
+            "log.out": [
+              "ZQGIH5QDHV6U"
+            ]
+          }
+        },
+        "quarantined": [
+          "c1_edfC_header_R1001N_01.01__00.00.00.edf.QUARANTINED-DO-NOT-USE"
+        ]
+      },
+      "error": "exit 0; Header field 'recording_additional' mismatch: original='ZQGIH5QDHV6U', rewrite='ZQGI'"
+    },
+    {
+      "tool": "clean_eeg_free_text",
+      "case": "c2",
+      "file": "c2_edfC_signalhdr.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_free_text/c2_original_annotations",
+          "files": [
+            "c2_edfC_signalhdr.json"
+          ],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_free_text/c2_tmp",
+          "files": [],
+          "canaries_found": []
+        }
+      },
+      "primary_output": "build/work/clean_eeg_free_text/c2/c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+      "output_files": {
+        "build/work/clean_eeg_free_text/c2/c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf": "7826c9df35b0a27cf614937362af4eab57dd91ad6c818f755427c0f041cfc89d",
+        "build/work/clean_eeg_free_text/c2/c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf": "95b0f8a733bbcb932a0d35843f6a425597aeef36d7b743d8a2d440ab397c6710",
+        "build/work/clean_eeg_free_text/c2/deidentify.json": "2dcfbf517c5785172659b6a34e500a6e349a4c1d434380e8c502599ff3a9e4ce",
+        "build/work/clean_eeg_free_text/c2/log.out": "77fee0493ce982d9e733a63c832bb70c607c15752289ba81a35d6b7905bf30e5"
+      },
+      "tool_note": "subject_code=R1001N",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "b",
+          "field": "sig0.transducer",
+          "value": "ZQUECAAMPXK2",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EEG Fpz-Cz].transducer"
+              ],
+              "latin1_byte_offsets": [
+                321
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig0.reserved",
+          "value": "ZQHWYSZG3RD5",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EEG Fpz-Cz].reserved"
+              ],
+              "latin1_byte_offsets": [
+                928
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig1.prefiltering",
+          "value": "ZQUSNNKOSQHF",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EEG Pz-Oz].prefiltering"
+              ],
+              "latin1_byte_offsets": [
+                761
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "sig1.reserved",
+          "value": "ZQIHL67MWXPN",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EEG Pz-Oz].reserved"
+              ],
+              "latin1_byte_offsets": [
+                960
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "b",
+          "field": "annsig.reserved",
+          "value": "ZQRO34CHQLBI",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+              "regions": [
+                "signal_header[EDF Annotations].reserved"
+              ],
+              "latin1_byte_offsets": [
+                992
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        }
+      ],
+      "n_canaries": 5,
+      "n_leaked": 5,
+      "leaked_groups": [
+        "b"
+      ],
+      "leak_regions": [
+        "signal_header[EDF Annotations].reserved",
+        "signal_header[EEG Fpz-Cz].reserved",
+        "signal_header[EEG Fpz-Cz].transducer",
+        "signal_header[EEG Pz-Oz].prefiltering",
+        "signal_header[EEG Pz-Oz].reserved"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": false,
+          "regions": []
+        },
+        "Seizure": {
+          "present": false,
+          "regions": []
+        },
+        "Photic 10Hz": {
+          "present": false,
+          "regions": []
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "R1001N X 01-JAN-1900 X X",
+        "recording": "Startdate 01-JAN-1985 X X X",
+        "startdate": "01.01.85",
+        "starttime": "00.00.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [
+          "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Seizure": [
+          "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Photic 10Hz": [
+          "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf"
+        ]
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        }
+      }
+    },
+    {
+      "tool": "clean_eeg_free_text",
+      "case": "c3",
+      "file": "c3_edfC_tal.edf",
+      "format": "EDF+C",
+      "status": "QUARANTINED",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_free_text/c3_original_annotations",
+          "files": [
+            "c3_edfC_tal.json"
+          ],
+          "canaries_found": [
+            "ZQ5AUANRFMOQ",
+            "ZQRFBTLWMKUU"
+          ]
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_free_text/c3_tmp",
+          "files": [],
+          "canaries_found": []
+        },
+        "left_outside_quarantine": {
+          "dir": "build/work/clean_eeg_free_text/c3",
+          "files": [
+            "c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf",
+            "deidentify.json",
+            "log.out"
+          ],
+          "canaries_found": [
+            "ZQ5AUANRFMOQ",
+            "ZQRFBTLWMKUU"
+          ],
+          "canaries_by_file": {
+            "c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf": [
+              "ZQ5AUANRFMOQ",
+              "ZQRFBTLWMKUU"
+            ]
+          }
+        },
+        "quarantined": [
+          "c3_edfC_tal_R1001N_01.01__00.00.00.edf.QUARANTINED-DO-NOT-USE"
+        ]
+      },
+      "error": "exit 0; Annotation texts mismatch after rewrite"
+    },
+    {
+      "tool": "clean_eeg_free_text",
+      "case": "c4",
+      "file": "c4_edfD_tal_gap.edf",
+      "format": "EDF+D",
+      "status": "ERROR",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_free_text/c4_original_annotations",
+          "files": [],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_free_text/c4_tmp",
+          "files": [],
+          "canaries_found": []
+        },
+        "left_outside_quarantine": {
+          "dir": "build/work/clean_eeg_free_text/c4",
+          "files": [
+            "log.out"
+          ],
+          "canaries_found": [],
+          "canaries_by_file": {}
+        },
+        "quarantined": [],
+        "input_file_changed_in_place": [
+          "main_header.reserved"
+        ]
+      },
+      "error": "exit 1; build/work/clean_eeg_free_text/c4/c4_edfD_tal_gap.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)"
+    },
+    {
+      "tool": "clean_eeg_free_text",
+      "case": "c5",
+      "file": "c5_edfC_rec0tk.edf",
+      "format": "EDF+C",
+      "status": "RAN",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_free_text/c5_original_annotations",
+          "files": [
+            "c5_edfC_rec0tk.json"
+          ],
+          "canaries_found": [
+            "ZQTOCB66M755",
+            "ZQPYQQIFQOYW"
+          ]
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_free_text/c5_tmp",
+          "files": [],
+          "canaries_found": []
+        }
+      },
+      "primary_output": "build/work/clean_eeg_free_text/c5/c5_edfC_rec0tk_R1001N_01.01__00.00.00.edf",
+      "output_files": {
+        "build/work/clean_eeg_free_text/c5/c5_edfC_rec0tk_R1001N_01.01__00.00.00.edf": "5102afa68fde7bfc6cffca7744e28999c22a30a824c1c26567561e32b7338b7e",
+        "build/work/clean_eeg_free_text/c5/c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf": "79ccc568fc5a2649475c1f07db61e035971cef29e43f72f1ac99cdddad112ff4",
+        "build/work/clean_eeg_free_text/c5/deidentify.json": "9923e3cb7e10ee0f4fb9604a614baef66b97bfeb85c0ae7ba5c5ea294b2efb68",
+        "build/work/clean_eeg_free_text/c5/log.out": "ab4cb9e25dfdf3944a8c6af1efb1b5efcb95cabc090edb097fa72f420593d0f0"
+      },
+      "tool_note": "subject_code=R1001N",
+      "tool_warnings": [],
+      "canaries": [
+        {
+          "group": "d",
+          "field": "rec0_tk.extra1",
+          "value": "ZQTOCB66M755",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "sidecar:c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf",
+              "regions": [
+                "sidecar:c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+              ],
+              "latin1_byte_offsets": [
+                526
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        },
+        {
+          "group": "d",
+          "field": "rec0_tk.extra2",
+          "value": "ZQPYQQIFQOYW",
+          "leaked": true,
+          "hits": [
+            {
+              "file": "sidecar:c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf",
+              "regions": [
+                "sidecar:c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+              ],
+              "latin1_byte_offsets": [
+                634
+              ],
+              "count_by_encoding": {
+                "ascii": 1,
+                "utf-8": 1,
+                "latin-1": 1
+              }
+            }
+          ]
+        }
+      ],
+      "n_canaries": 2,
+      "n_leaked": 2,
+      "leaked_groups": [
+        "d"
+      ],
+      "leak_regions": [
+        "sidecar:c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+      ],
+      "clinical_tags_in_primary": {
+        "Sleep stage W": {
+          "present": false,
+          "regions": []
+        },
+        "Seizure": {
+          "present": false,
+          "regions": []
+        },
+        "Photic 10Hz": {
+          "present": false,
+          "regions": []
+        }
+      },
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_match": true,
+      "output_layout_consistent": true,
+      "tal_bytes_identical_to_input": false,
+      "canaries_in_primary_tal": 0,
+      "bytes_after_header_identical_to_input": false,
+      "header_after": {
+        "version": "0       ",
+        "patient": "R1001N X 01-JAN-1900 X X",
+        "recording": "Startdate 01-JAN-1985 X X X",
+        "startdate": "01.01.85",
+        "starttime": "00.00.00",
+        "reserved": "EDF+C",
+        "bps": 2
+      },
+      "clinical_tags_in_sidecars": {
+        "Sleep stage W": [
+          "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Seizure": [
+          "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+        ],
+        "Photic 10Hz": [
+          "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+        ]
+      },
+      "output_loads": {
+        "mne": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        },
+        "edfio": {
+          "status": "PASS",
+          "warnings": [],
+          "tags_seen": []
+        }
+      }
+    },
+    {
+      "tool": "clean_eeg_free_text",
+      "case": "c6",
+      "file": "c6_bdfC_all.bdf",
+      "format": "BDF+C",
+      "status": "ERROR",
+      "aux": {
+        "raw_annotation_dump": {
+          "dir": "build/work/clean_eeg_free_text/c6_original_annotations",
+          "files": [],
+          "canaries_found": []
+        },
+        "tmp_dir": {
+          "dir": "build/work/clean_eeg_free_text/c6_tmp",
+          "files": [],
+          "canaries_found": []
+        },
+        "left_outside_quarantine": {
+          "dir": "build/work/clean_eeg_free_text/c6",
+          "files": [
+            "log.out"
+          ],
+          "canaries_found": [],
+          "canaries_by_file": {}
+        },
+        "quarantined": [],
+        "input_file_changed_in_place": []
+      },
+      "error": "exit 1; RuntimeError: No EDF files were successfully loaded from build/work/clean_eeg_free_text/c6. This can happen if the directory contains no .edf files, or if all .edf files failed to parse (see errors above \u2014 e.g. filesize mismatches from Nihon Kohden exports that don't s"
     },
     {
       "tool": "prerau_EDF_deidentify_m",

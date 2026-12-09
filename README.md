@@ -10,7 +10,10 @@ from **every** place the format can hold it, not just the main header.
 > - **"Leaked" is a byte-level fact only.** It means a planted `ZQ`+10-char canary was found in a tool's output
 >   (case-insensitive; ASCII, UTF-8 and Latin-1 decodes). It is not a claim that a tool is misdocumented.
 >   Several tools state their header-only scope in their own source (quoted in the report).
-> - **Default settings, pinned versions, one machine.** Not tested: non-default options, other versions, GUI or
+> - **Default settings, pinned versions, checked in CI.** CI (`.github/workflows/audit.yml`) re-runs `make audit` on
+>   ubuntu-latest and macos-latest with CPython 3.12 and fails unless every per-run result matches the committed
+>   `results/audit_results.json`. `clean_eeg` needs a subject name and headless flags to run at all; its two
+>   configurations are listed under [Method](#method). Not tested: other non-default options, other versions, GUI or
 >   binary builds, the Prerau MATLAB function (`NOT_EXECUTED_LOCALLY`: no MATLAB or Octave), PHI that is encoded,
 >   split or in UTF-16, PHI inside signal samples, and re-identification risk.
 > - **`signal_sha256` compares raw bytes, not physiology.** It covers non-annotation sample bytes only. A
@@ -21,9 +24,16 @@ from **every** place the format can hold it, not just the main header.
 
 ## Reproduce
 
-Requires CPython, `make`, `cc`, `git`, `curl`. The pins in `testkit/requirements.txt` were frozen on CPython
-3.15.2 and also install on 3.12, which CI uses (`.github/workflows/audit.yml`). Pick the interpreter with
-`make audit PYTHON=python3.12`. Network is needed once, for `make setup`.
+Requires CPython, `make`, `cc`, `git`, `curl`. Two virtualenvs are built:
+
+- `.venv` from `testkit/requirements.txt` (mne, edfio, mne-bids). Pins frozen on CPython 3.15.2; they also install
+  on 3.12. Choose the interpreter with `PYTHON=`.
+- `.venv-tools` from `testkit/requirements-tools.txt` (pyedflib, clean_eeg's dependencies). It is separate because
+  clean_eeg's stack resolves an older numpy than `.venv`. pyedflib 0.1.42 ships wheels only up to CPython 3.12, so
+  the default is `PYTHON_TOOLS=python3.12`; on 3.13, pip builds pyedflib 0.1.42 from source.
+
+CI uses CPython 3.12 for both (`make audit PYTHON=python3.12 PYTHON_TOOLS=python3.12`). Network is needed once,
+for `make setup`.
 
 ```sh
 make audit          # setup -> generate 6 cases -> mne+edfio load gate -> run anonymizers -> scan -> report -> verify
@@ -33,10 +43,17 @@ make real-headers   # re-fetch the first 256 bytes of 3 PhysioNet EDFs and re-ch
 make clean          # remove build/ and generated cases
 ```
 
-`make setup` creates `.venv` from `testkit/requirements.txt`. It clones the Prerau toolbox at a pinned commit,
+`make setup` creates both virtualenvs. It clones the Prerau toolbox and `clean_eeg` at pinned commits,
 downloads `edf-anonymize.c` and checks its SHA-256, then compiles it with `cc -std=gnu89`. Third-party code is
-fetched, never vendored. The only third-party code that runs is the PhysioNet C tool and the Prerau Python
-function. Both were read in full before use.
+fetched, never vendored. What was read before running it:
+
+- PhysioNet `edf-anonymize.c` and the Prerau Python function: in full.
+- `pyedflib.highlevel.anonymize_edf`: the function body.
+- `clean_eeg`: every module on the executed path, which is `clean_subject_eeg.py` (CLI and pipeline),
+  `anonymize.py`, `modify_edf_inplace.py` (header update, TAL clearing, annotations sidecar),
+  `split_discontinuous_edf.overwrite_edfD_to_edfC`, `load_eeg.load_edf`, `original_annotations.py`, `log.py` and
+  `provenance.py`. Its transfer modules (rsync/scp) are never called in these runs: `--no-launch-review` answers the
+  transfer prompt "no", and in this commit the transfer hand-off only prints a hint.
 
 ## Results
 
@@ -51,17 +68,24 @@ function. Both were read in full before use.
 | edfio_anonymize | 0/6 | 5/5 | 2/2 | 2/2 | 2/2 | 9/15 |
 | mne_anonymize_export | 0/6 | 0/5 | 2/2 | 2/2 | 2/2 | 4/15 |
 | mne-bids_write_raw_bids | 0/6 | 5/5 | 2/2 | 2/2 | 2/2 | 9/15 |
+| pyedflib_anonymize_edf | 4/6 | 2/5 | 2/2 | ERROR | 2/2 | 10/15 |
+| clean_eeg_name_contract | 4/6 | 4/5 | 0/2 | ERROR | 0/2 | ERROR |
+| clean_eeg_free_text | QUARANTINED | 5/5 | QUARANTINED | ERROR | 2/2 | ERROR |
 | prerau_EDF_deidentify_m | NOT_EXECUTED_LOCALLY | NOT_EXECUTED_LOCALLY | NOT_EXECUTED_LOCALLY | NOT_EXECUTED_LOCALLY | NOT_EXECUTED_LOCALLY | NOT_EXECUTED_LOCALLY |
 
-`Sleep stage W` and `Seizure` present in all 30 executed outputs: yes. Per-run locations, signal hashes and
-reload status: [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
+`Sleep stage W` and `Seizure` kept in all 41 completed runs (in the output file, or in the annotations sidecar
+`clean_eeg` writes): yes. `ERROR` = the tool stopped with an error; `QUARANTINED` = it exited 0 but moved
+its output to `quarantine/`. Per-run locations, signal hashes, reload status and side effects:
+[`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
 
 ### Key empirical findings
 
-1. **Annotation text survives every executed anonymizer.** TAL/Record-0 canaries leaked in **20/20** executed runs (5 tools × cases c3, c4, c5, c6; 50/50 canaries): TAL free text 15/15 runs (cases c3, c4, c6), Record-0 timekeeping-TAL extras 10/10 runs (cases c5, c6). By contrast, main-header canaries leaked in 0/10 runs (0/60 canaries); signal-header canaries leaked in 8/10 runs (40/50 canaries; removed only by: mne_anonymize_export).
+1. **Annotation text survives every executed tool configuration except `clean_eeg_name_contract`.** TAL/Record-0 canaries leaked in **24/26** executed runs (8 tool configurations; cases c3, c4, c5, c6; 60/64 canaries): TAL free text 17/18 runs (cases c3, c4, c6), Record-0 timekeeping-TAL extras 13/14 runs (cases c5, c6). For comparison, main-header canaries leaked in 3/13 runs (12/78 canaries); signal-header canaries leaked in 12/14 runs (53/70 canaries; removed by: mne_anonymize_export).
 2. **`prerau_EDFdeidentify_py` corrupts BDF+C input.** On `c6_bdfC_all.bdf` the output version field becomes `'0       '` (0xFF`BIOSEMI` marker lost) and the file is written as `c6_bdfC_all_deidentified.edf`; bytes after the header are unchanged (identical: yes), so the header now mis-describes 24-bit data as 16-bit (layout consistent: no). mne: ERROR (Exception: Encountered invalid byte in at least one annotations channel. You might want to); edfio: PASS_WITH_WARNINGS (EDF header indicates 10 data records, but file contains 15 records. Updating header.). Canaries leaked: 9/15.
 3. **`mne-bids` copies annotation PHI into a plain-text sidecar.** In 4/4 mne-bids runs on files with TAL/Record-0 canaries (cases c3, c4, c5, c6), `sub-01_task-audit_events.tsv` contains 10/10 TAL/Record-0 canaries, in addition to the TAL inside the .edf/.bdf.
 4. **`mne` drops the EDF+D gap and the post-gap annotation.** For `c4_edfD_tal_gap.edf`, the input control loads in mne with `Omitted 1 annotation(s) that were outside data range.`; the exported file's reserved field is `EDF+C` and `Photic 10Hz` present: no. edfio reads the same input with `Photic 10Hz` visible: yes. The load-side behaviour is already reported upstream: mne-tools/mne-python#13429.
+5. **`clean_eeg` removes annotation text it can match to the declared subject name and keeps other free text.** Default in-place mode. With every canary declared as a name part (first, middle, last), TAL/Record-0 canaries leaked 0/4 (cases c3, c5). With an unrelated name declared, they leaked 2/2 (cases c5), all of them in the `_annotations.edf` sidecar it writes. The main .edf kept no canaries in its TAL bytes in 6/6 completed runs. Across all 6 name-contract runs, `log.out` (written into the output directory) still contained 20/20 canaries passed as underscore-joined middle names (cases c1, c2, c6, including failed runs) and 0/12 passed as first or last name.
+6. **`clean_eeg` failure paths leave side effects.** 2 run(s) exited 0 with the cleaned file moved to `quarantine/` (`clean_eeg_free_text` c1: Header field 'recording_additional' mismatch: original='ZQGIH5QDHV6U', rewrite='ZQGI'; `clean_eeg_free_text` c3: Annotation texts mismatch after rewrite). Planted canaries in files left outside `quarantine/`: c1: `c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf` 2/6, `deidentify.json` 1/6, `log.out` 1/6; c3: `c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf` 2/2. On EDF+D input (c4) it failed to load the file after changing it in place (main_header.reserved); nothing was de-identified and the changed input stays in the directory.
 
 ### Pinned versions
 
@@ -72,6 +96,8 @@ reload status: [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
 | Prerau `EDF_deidentify_toolbox` | `cc422fc4479beb233e9f9042e4d8de10f60def4e` |
 | PhysioNet `edf-anonymize.c` 1.0.0 | sha256 `d2b0199ebb19f9a7d77454da09a7f5664bb7ee1e9299f504262c20a471330925` |
 | Compiler | Apple clang version 21.0.0 (clang-2100.1.1.101) |
+| `.venv-tools`: Python, pyedflib, spaCy, presidio-analyzer, en_core_web_sm, lunapi | 3.13.17 0.1.42 3.8.18 2.2.366 3.8.0 1.9.0 (full freeze: `testkit/requirements-tools.txt`) |
+| `clean_eeg` | `a9557a2d4c644bed438e40514f26c2c9a34844a7` |
 
 <!-- END GENERATED -->
 
@@ -82,15 +108,15 @@ warnings, quoted source lines, real PhysioNet header dates):
 
 ## Prior art and upstream status
 
-Checked on GitHub on 2026-12-09. Earlier reports of the same behaviour, and tools not yet in this audit:
+Checked on GitHub on 2026-12-09. Earlier reports of the same behaviour, and related tools:
 
 | Item | Status | Relation to this audit |
 |---|---|---|
 | [mne-python#13429](https://github.com/mne-tools/mne-python/issues/13429): `read_raw_edf` loads EDF+D as continuous | open since 2025-09-25 | Same root cause as finding 4 (load side). This audit adds the export side: output relabelled `EDF+C`, post-gap annotation dropped. |
 | [mne-python#13583](https://github.com/mne-tools/mne-python/pull/13583): raise on EDF+D gaps | open PR, last activity 2026-01-29 | Proposed fix for #13429. |
 | [edfio#72](https://github.com/the-siesta-group/edfio/issues/72) | closed | Maintainer states `Edf.anonymize()` does not delete annotations, consistent with the edfio rows above. |
-| [pyedflib#131](https://github.com/holgern/pyedflib/issues/131): de-identify more fields in `highlevel.anonymize_edf()` | open since 2021-06-19 | `pyedflib` is not yet in this audit. |
-| [Riley16/clean_eeg](https://github.com/Riley16/clean_eeg) (Penn Computational Memory Lab) | active, last push 2026-09-01 | De-identifies EDF headers and, optionally, annotations (name, regex and pronoun matching). Its README notes that technicians sometimes type patient names into annotations. Not yet in this audit. |
+| [pyedflib#131](https://github.com/holgern/pyedflib/issues/131): de-identify more fields in `highlevel.anonymize_edf()` | open since 2021-06-19 | Now in this audit (row `pyedflib_anonymize_edf`, default `to_remove`). |
+| [Riley16/clean_eeg](https://github.com/Riley16/clean_eeg) (Penn Computational Memory Lab) | active, last push 2026-09-01 | De-identifies EDF headers and, optionally, annotations (name, regex and pronoun matching). Its README notes that technicians sometimes type patient names into annotations. Now in this audit (rows `clean_eeg_*`, findings 5 and 6). |
 | mne-bids: annotation text in `*_events.tsv` when `anonymize=` is set | no existing issue found | Finding 3. |
 
 ## Method
@@ -106,6 +132,27 @@ Checked on GitHub on 2026-12-09. Earlier reports of the same behaviour, and tool
 
 Every file also carries the clinical tags `Sleep stage W`, `Seizure` and `Photic 10Hz`. These test whether
 anonymization keeps research-relevant annotations.
+
+| Tool row | Invocation |
+|---|---|
+| `physionet_edf-anonymize` | `edf-anonymize <in> <out>` |
+| `prerau_EDFdeidentify_py` | `edf_deidentify(path, save_dir=...)` (copy, not overwrite) |
+| `edfio_anonymize` | `read_edf/read_bdf` → `Edf.anonymize()` → `write` |
+| `mne_anonymize_export` | `read_raw_edf/bdf` → `Raw.anonymize()` → `mne.export.export_raw` |
+| `mne-bids_write_raw_bids` | `write_raw_bids(..., anonymize=dict(daysback=<minimum>))` |
+| `pyedflib_anonymize_edf` | `pyedflib.highlevel.anonymize_edf(in, new_file=out)` (default `to_remove`) |
+| `clean_eeg_name_contract` | default in-place mode; every canary in the case is declared as the subject's name (first, underscore-joined middle names, last) |
+| `clean_eeg_free_text` | default in-place mode; declared name `Jordan Doe`, which appears nowhere in the inputs |
+
+Both `clean_eeg` rows run `python -m clean_eeg.clean_subject_eeg --input_path <dir> --subject_code R1001N
+--first_name … --last_name … (--middle_name a_b_c | --no_middle_name) --skip_header_name_check
+--approve-confirmations in-place --no-launch-review` on a copy of the case in its own directory. The last three flags
+are its documented switches for running without a terminal. `--skip_header_name_check` skips a consistency
+prompt; redaction still runs on every header field. `clean_eeg` also writes a raw, pre-redaction annotation dump to
+a sibling directory (`<dir>_original_annotations/`), which its transfer step excludes by design. That dump is
+scanned and reported separately, not counted as a leak. `ERROR` = the tool stopped with an error; `QUARANTINED` =
+it exited 0 but moved the cleaned file to `quarantine/`. For both, the report lists what was left outside
+`quarantine/` and whether the input file was changed.
 
 1. **Generate** with `testkit/gen_audit_cases.py`: pure stdlib, deterministic, each file under 7 KB.
 2. **Gate** with `testkit/verify_cases.py`: every file must load in both mne and edfio, and both readers must
@@ -123,10 +170,11 @@ anonymization keeps research-relevant annotations.
 ```
 Makefile                  single entry point (make audit)
 .github/workflows/        audit.yml: make audit on ubuntu + macos, CPython 3.12, leak-matrix gate
-testkit/                  gen_audit_cases.py (stdlib), verify_cases.py (load gate), requirements.txt (pins)
+testkit/                  gen_audit_cases.py (stdlib), verify_cases.py (load gate), requirements.txt and
+                          requirements-tools.txt (pins for .venv and .venv-tools)
 audit/                    run_audit.py, check_leaks.py, verify_report.py, real_headers.py
 results/                  audit_results.json, LEAK_AUDIT_REPORT.md, precheck_load.json, real_headers.json
-ext/, build/, .venv/      fetched or built locally; git-ignored
+ext/, build/, .venv*/     fetched or built locally; git-ignored
 ```
 
 ## Third-party code
@@ -135,3 +183,5 @@ Fetched at setup time under its own licence and not redistributed here:
 
 - PhysioNet `edf-anonymize` 1.0.0 (GPL-2.0-or-later, per its source header).
 - Prerau Lab `EDF_deidentify_toolbox` (BSD-3-Clause, per its `LICENSE`).
+- `clean_eeg` by Riley DeHaan, Computational Memory Lab, University of Pennsylvania (MIT, per its `LICENSE`).
+- `pyedflib` 0.1.42 (BSD, per its package metadata), installed from PyPI into `.venv-tools`.

@@ -20,6 +20,9 @@ import mne_bids
 ROOT = Path(__file__).resolve().parent.parent
 PRERAU = ROOT / "ext/prerau_git/EDF_deidentify_toolbox"
 PHYSIONET_C = ROOT / "ext/physionet_edfanon/edf-anonymize.c"
+CLEAN_EEG = ROOT / "ext/clean_eeg"
+TOOLS_PY = ROOT / ".venv-tools/bin/python"
+TOOLS_SITE = next(iter(sorted((ROOT / ".venv-tools/lib").glob("python3.*/site-packages"))), ROOT / ".venv-tools")
 ENCODINGS = ("ascii", "utf-8", "latin-1")
 TAGS = ("Sleep stage W", "Seizure", "Photic 10Hz")
 MAIN_FIELDS = [("version", 8), ("patient", 80), ("recording", 80), ("startdate", 8), ("starttime", 8),
@@ -28,6 +31,7 @@ SIG_FIELDS = [("label", 16), ("transducer", 80), ("physdim", 8), ("physmin", 8),
               ("digmin", 8), ("digmax", 8), ("prefiltering", 80), ("n_samples", 8), ("reserved", 32)]
 ANN_LABELS = ("EDF Annotations", "BDF Annotations")
 CONTROL = "INPUT_CONTROL (no anonymizer)"
+MANIFEST = {}  # filled in main(); clean_eeg_findings needs canary order (first / middle / last name parts)
 
 
 # ---------------------------------------------------------------- EDF layout (stdlib)
@@ -95,6 +99,35 @@ def signal_sha256(b: bytes, L):
     return h.hexdigest()
 
 
+def tal_bytes(b: bytes, L):
+    """Concatenated annotation-signal bytes of every data record (None if the layout is unusable)."""
+    if L is None or not L["rec_size"]:
+        return None
+    out = bytearray()
+    for r in range(min(L["nrec"], (len(b) - L["hb"]) // L["rec_size"])):
+        base, a = L["hb"] + r * L["rec_size"], 0
+        for lab, ns in zip(L["labels"], L["nsamp"]):
+            if lab in ANN_LABELS:
+                out += b[base + a: base + a + ns * L["bps"]]
+            a += ns * L["bps"]
+    return bytes(out)
+
+
+def tag_status(r, t):
+    """'yes' = in the primary output; 'sidecar' = only in an EDF/BDF sidecar the tool wrote; else 'no'."""
+    if r["clinical_tags_in_primary"][t]["present"]:
+        return "yes"
+    if any(n.lower().endswith((".edf", ".bdf")) for n in r["clinical_tags_in_sidecars"][t]):
+        return "sidecar"
+    return "no"
+
+
+def relp(p) -> str:
+    p = Path(p)
+    p = p if p.is_absolute() else ROOT / p
+    return str(p.resolve().relative_to(ROOT))
+
+
 # ---------------------------------------------------------------- scanning
 def find_all(text: str, needle: str):
     out, i = [], text.find(needle)
@@ -139,10 +172,42 @@ def try_load(p: Path):
     return res
 
 
+def found_in(files, canaries):
+    return [c["value"] for c in canaries if scan_canary(files, None, c["value"], None)]
+
+
+def aux_scans(run, case, src_b):
+    """Extra locations a run touched besides its output directory (clean_eeg only)."""
+    aux = {}
+    for key, name in (("raw_annotation_dump_dir", "raw_annotation_dump"), ("tmp_dir", "tmp_dir")):
+        if run.get(key):
+            d = Path(run[key])
+            files = sorted(f for f in d.rglob("*") if f.is_file()) if d.is_dir() else []
+            aux[name] = dict(dir=relp(d), files=[f.name for f in files], canaries_found=found_in(files, case["canaries"]))
+    if run["status"] != "RAN" and run.get("input_copy"):  # in-place tools: what a failed run leaves behind
+        out, inp = (ROOT / run["out_dir"]).resolve(), Path(run["input_copy"])
+        files = sorted(f for f in out.rglob("*") if f.is_file() and f != inp
+                       and "quarantine" not in f.relative_to(out).parts)
+        by_file = {f.name: found_in([f], case["canaries"]) for f in files}
+        aux["left_outside_quarantine"] = dict(dir=relp(out), files=[f.name for f in files],
+                                              canaries_found=found_in(files, case["canaries"]),
+                                              canaries_by_file={k: v for k, v in by_file.items() if v})
+        aux["quarantined"] = [Path(q).name for q in run.get("quarantined", [])]
+        if inp.exists():
+            b, L = inp.read_bytes(), layout(src_b)
+            diff = [i for i in range(min(len(b), len(src_b))) if b[i] != src_b[i]]
+            aux["input_file_changed_in_place"] = sorted({region(i, L) for i in diff}) + (
+                ["file length"] if len(b) != len(src_b) else [])
+    return aux
+
+
 def evaluate(tool, case, run, cases_dir: Path):
     src = cases_dir / case["file"]
     src_b = src.read_bytes()
     row = dict(tool=tool, case=case["case"], file=case["file"], format=case["format"], status=run["status"])
+    aux = aux_scans(run, case, src_b)
+    if aux:
+        row["aux"] = aux
     if run["status"] != "RAN":
         row.update({k: run[k] for k in ("reason", "error") if k in run})
         return row
@@ -163,6 +228,7 @@ def evaluate(tool, case, run, cases_dir: Path):
         cans.append(dict(**c, leaked=bool(hits), hits=hits))
     tags = {t: find_all(b.decode("latin-1"), t) for t in TAGS}
     sin, sout = signal_sha256(src_b, Lin), signal_sha256(b, L)
+    tin, tout = tal_bytes(src_b, Lin), tal_bytes(b, Lmap)
     row.update(
         primary_output=str(primary.relative_to(ROOT)),
         output_files={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
@@ -173,6 +239,9 @@ def evaluate(tool, case, run, cases_dir: Path):
         clinical_tags_in_primary={t: dict(present=bool(o), regions=sorted({region(x, Lmap) + suffix for x in o})) for t, o in tags.items()},
         signal_sha256_in=sin, signal_sha256_out=sout, signal_sha256_match=(sin == sout and sin is not None),
         output_layout_consistent=bool(L and L["consistent"]),
+        tal_bytes_identical_to_input=(tin is not None and tin == tout),
+        canaries_in_primary_tal=sum(any(h["file"] == primary.name and any(".TAL" in g for g in h["regions"])
+                                        for h in c["hits"]) for c in cans),
         bytes_after_header_identical_to_input=(Lin is not None and b[Lin["hb"]:] == src_b[Lin["hb"]:]),
         header_after=None if L is None else {k: L[k] for k in ("version", "patient", "recording", "startdate",
                                                                 "starttime", "reserved", "bps")},
@@ -203,6 +272,13 @@ def provenance():
         physionet_url="https://physionet.org/files/edf-anonymize/1.0.0/edf-anonymize.c",
         physionet_c_sha256=hashlib.sha256(PHYSIONET_C.read_bytes()).hexdigest(),
         compiler=sh(["cc", "--version"]).splitlines()[0], compile_cmd="cc -std=gnu89 -w -O1",
+        tools_venv=sh([str(TOOLS_PY), "-I", "-c",
+                       "import sys, importlib.metadata as m; print(sys.version.split()[0], *(m.version(p) for p in "
+                       "('pyedflib', 'spacy', 'presidio-analyzer', 'en_core_web_sm', 'lunapi')))"]),
+        tools_requirements_txt="testkit/requirements-tools.txt",
+        clean_eeg_repo="https://github.com/Riley16/clean_eeg",
+        clean_eeg_commit=sh(["git", "-C", str(CLEAN_EEG), "rev-parse", "HEAD"]),
+        clean_eeg_commit_date=sh(["git", "-C", str(CLEAN_EEG), "log", "-1", "--format=%ci"]),
     )
 
 
@@ -220,6 +296,23 @@ CITES += [
     ("edfio Edf.anonymize: replaces patient, recording, starttime only", SITE / "edfio/edf.py", 814, 820),
     ("mne Raw.anonymize: info + set_meas_date (annotation descriptions not modified)", SITE / "mne/_fiff/meas_info.py", 813, 816),
     ("mne-bids copyfile_edf: copies file, then rewrites header bytes 8-175 only", SITE / "mne_bids/copyfiles.py", 535, 581),
+    ("pyedflib anonymize_edf: default replaces patientname and birthdate, then rewrites the file",
+     TOOLS_SITE / "pyedflib/highlevel.py", 783, 789),
+    ("pyedflib anonymize_edf: body", TOOLS_SITE / "pyedflib/highlevel.py", 827, 838),
+]
+CE = CLEAN_EEG / "src/clean_eeg"
+CITES += [
+    ("clean_eeg: annotation text goes through subject-name redaction (Presidio) and gendered-pronoun removal",
+     CE / "clean_subject_eeg.py", 370, 379),
+    ("clean_eeg: in-place mode moves the file, writes an annotations sidecar, patches the header, clears TALs",
+     CE / "clean_subject_eeg.py", 769, 784),
+    ("clean_eeg: TAL clearing keeps each record's bytes up to the first \\x14\\x14 and zeroes the rest",
+     CE / "modify_edf_inplace.py", 343, 352),
+    ("clean_eeg: EDF+D files are relabelled EDF+C in place before loading", CE / "clean_subject_eeg.py", 1488, 1492),
+    ("clean_eeg: the relabel itself", CE / "split_discontinuous_edf.py", 124, 138),
+    ("clean_eeg: --middle_name takes underscore-joined names", CE / "clean_subject_eeg.py", 1840, 1844),
+    ("clean_eeg: log scrubbing registers each middle name separately", CE / "clean_subject_eeg.py", 2090, 2095),
+    ("clean_eeg: the log scrub pattern is \\b-anchored (underscore is a word character)", CE / "log.py", 50, 54),
 ]
 
 
@@ -242,11 +335,10 @@ def table_rows(rows):
             out.append(f"| {r['tool']} | {r['case']} | {r['format']} | {r['status']} | — | — | — | — | — | — | — |")
             continue
         locs = "; ".join(r["leak_regions"]) or "none"
-        t = r["clinical_tags_in_primary"]
         lo = r["output_loads"]
         out.append(
             f"| {r['tool']} | {r['case']} | {r['format']} | RAN | {r['n_leaked']}/{r['n_canaries']} | {locs} "
-            f"| {yn(t['Sleep stage W']['present'])} | {yn(t['Seizure']['present'])} | {yn(t['Photic 10Hz']['present'])} "
+            f"| {tag_status(r, 'Sleep stage W')} | {tag_status(r, 'Seizure')} | {tag_status(r, 'Photic 10Hz')} "
             f"| {yn(r['signal_sha256_match'])} | {lo['mne']['status']} / {lo['edfio']['status']} |")
     return "\n".join(out)
 
@@ -269,10 +361,9 @@ def compact_rows(rows):
         if r["status"] != "RAN":
             out.append((r["tool"], r["case"], r["format"], r["status"], "", "", "", "", ""))
             continue
-        t = r["clinical_tags_in_primary"]
         locs = ",".join(sorted({short(x) for x in r["leak_regions"]})) or "none"
         out.append((r["tool"], r["case"], r["format"], f"{r['n_leaked']}/{r['n_canaries']}", locs,
-                    yn(t["Sleep stage W"]["present"]), yn(t["Seizure"]["present"]),
+                    tag_status(r, "Sleep stage W"), tag_status(r, "Seizure"),
                     yn(r["signal_sha256_match"]),
                     "/".join(ab[r["output_loads"][n]["status"]] for n in ("mne", "edfio"))))
     return out
@@ -297,6 +388,22 @@ def group_matrix(rows, tools):
 def observations(rows):
     """Facts derived from the data (no hand-written conclusions)."""
     obs = []
+    for r in rows:
+        a = r.get("aux", {})
+        n = len(r.get("canaries") or [])
+        if "raw_annotation_dump" in a and r["status"] == "RAN":
+            d = a["raw_annotation_dump"]
+            obs.append(f"`{r['tool']}` on `{r['file']}`: main .edf annotation bytes identical to input: "
+                       f"{yn(r['tal_bytes_identical_to_input'])}; canaries left inside its TAL bytes: "
+                       f"{r['canaries_in_primary_tal']}. Raw pre-redaction dump `{Path(d['dir']).name}/` (written outside "
+                       f"the output directory) holds {len(d['canaries_found'])}/{n} canaries.")
+        if "left_outside_quarantine" in a:
+            lo, ch = a["left_outside_quarantine"], a.get("input_file_changed_in_place")
+            obs.append(f"`{r['tool']}` on `{r['file']}`: {r['status']} (`{r.get('error', '')[:160]}`). "
+                       f"Quarantined: {', '.join(f'`{q}`' for q in a['quarantined']) or 'nothing'}. Files left outside "
+                       f"`quarantine/`: {', '.join(f'`{f}`' for f in lo['files']) or 'none'}; they hold "
+                       f"{len(lo['canaries_found'])} planted canaries. Input file changed in place: "
+                       f"{'; '.join(ch) if ch else ('no' if ch is not None else 'no (the tool moved it)')}.")
     for r in rows:
         if r["status"] != "RAN" or r["tool"] == CONTROL:
             continue
@@ -346,12 +453,17 @@ def findings(rows):
     la, na, lca, nca, runs_a = _group_counts(rows, "a")
     lb, nb, lcb, ncb, runs_b = _group_counts(rows, "b")
     clean_b = sorted({r["tool"] for r in runs_b if not any(c["group"] == "b" and c["leaked"] for c in r["canaries"])})
+    clean_cd = sorted({r["tool"] for r in runs} - {r["tool"] for r in runs
+                                                  if any(c["group"] in "cd" and c["leaked"] for c in r["canaries"])})
+    title = ("Annotation text survives every executed anonymizer." if not clean_cd else
+             "Annotation text survives every executed tool configuration except "
+             + ", ".join(f"`{x}`" for x in clean_cd) + ".")
     out.append(
-        f"**Annotation text survives every executed anonymizer.** TAL/Record-0 canaries leaked in **{lr}/{nr}** executed runs "
-        f"({len(tools)} tools × cases {_cases(runs)}; {lc}/{nc} canaries): TAL free text {lr_c}/{nr_c} runs "
-        f"(cases {_cases(runs_c)}), Record-0 timekeeping-TAL extras {lr_d}/{nr_d} runs (cases {_cases(runs_d)}). "
-        f"By contrast, main-header canaries leaked in {la}/{na} runs ({lca}/{nca} canaries); signal-header canaries leaked in "
-        f"{lb}/{nb} runs ({lcb}/{ncb} canaries; removed only by: {', '.join(clean_b) or 'none'}).")
+        f"**{title}** TAL/Record-0 canaries leaked in **{lr}/{nr}** executed runs "
+        f"({len({r['tool'] for r in runs})} tool configurations; cases {_cases(runs)}; {lc}/{nc} canaries): TAL free text "
+        f"{lr_c}/{nr_c} runs (cases {_cases(runs_c)}), Record-0 timekeeping-TAL extras {lr_d}/{nr_d} runs "
+        f"(cases {_cases(runs_d)}). For comparison, main-header canaries leaked in {la}/{na} runs ({lca}/{nca} canaries); "
+        f"signal-header canaries leaked in {lb}/{nb} runs ({lcb}/{ncb} canaries; removed by: {', '.join(clean_b) or 'none'}).")
     for r in _executed(rows):
         ha = r["header_after"] or {}
         if r["format"].startswith("BDF") and ha.get("bps") != 3:
@@ -388,6 +500,76 @@ def findings(rows):
                 f"edfio reads the same input with `Photic 10Hz` visible: "
                 f"{yn('Photic 10Hz' in ctrl['output_loads']['edfio'].get('tags_seen', []))}. "
                 f"The load-side behaviour is already reported upstream: mne-tools/mne-python#13429.")
+    out += clean_eeg_findings(rows)
+    return out
+
+
+def clean_eeg_findings(rows):
+    """clean_eeg under its name contract vs. arbitrary free text, plus what its failure paths leave behind."""
+    ce = [r for r in rows if r["tool"].startswith("clean_eeg")]
+    if not ce:
+        return []
+    out = []
+
+    def cd(rs):
+        cs = [c for r in rs for c in r["canaries"] if c["group"] in "cd"]
+        return sum(c["leaked"] for c in cs), len(cs)
+
+    def where(rs):
+        return sorted({h["file"].replace("sidecar:", "") for r in rs for c in r["canaries"] if c["group"] in "cd"
+                       for h in c["hits"]})
+
+    has_cd = lambda r: any(c["group"] in "cd" for c in r["canaries"])  # noqa: E731
+    con = [r for r in ce if r["tool"] == "clean_eeg_name_contract" and r["status"] == "RAN" and has_cd(r)]
+    free = [r for r in ce if r["tool"] == "clean_eeg_free_text" and r["status"] == "RAN" and has_cd(r)]
+    (a, b), (c, d) = cd(con), cd(free)
+    free_files = where(free)
+    in_sidecar = bool(free_files) and all(f.endswith("_annotations.edf") for f in free_files)
+    title = ("`clean_eeg` removes annotation text it can match to the declared subject name and keeps other free text."
+             if b and d and a == 0 and c == d else "`clean_eeg`: declared-name canaries vs. free-text canaries.")
+    ran = [r for r in ce if r["status"] == "RAN"]
+    tal_clean = [r for r in ran if r["canaries_in_primary_tal"] == 0]
+    canaries = {c["case"]: [x["value"] for x in c["canaries"]] for c in MANIFEST["cases"]}
+
+    def in_log(r):  # canary values found in log.out (completed run: scanner hits; failed run: leftover files)
+        if r["status"] == "RAN":
+            return {x["value"] for x in r["canaries"] if any(h["file"] == "sidecar:log.out" for h in x["hits"])}
+        return set(r.get("aux", {}).get("left_outside_quarantine", {}).get("canaries_by_file", {}).get("log.out", []))
+
+    named = [r for r in ce if r["tool"] == "clean_eeg_name_contract"]
+    mids = [(r, v) for r in named for v in canaries[r["case"]][1:-1]]
+    ends = [(r, v) for r in named for v in (canaries[r["case"]][0], canaries[r["case"]][-1])]
+    mid_hit = [(r, v) for r, v in mids if v in in_log(r)]
+    end_hit = [(r, v) for r, v in ends if v in in_log(r)]
+    out.append(
+        f"**{title}** Default in-place mode. With every canary declared as a name part (first, middle, last), "
+        f"TAL/Record-0 canaries leaked {a}/{b} (cases {_cases(con) or '-'}). With an unrelated name declared, they leaked "
+        f"{c}/{d} (cases {_cases(free) or '-'}), "
+        + ("all of them in the `_annotations.edf` sidecar it writes. " if in_sidecar
+           else f"in: {', '.join(f'`{f}`' for f in free_files) or 'nowhere'}. ")
+        + f"The main .edf kept no canaries in its TAL bytes in {len(tal_clean)}/{len(ran)} completed runs. "
+        f"Across all {len(named)} name-contract runs, `log.out` (written into the output directory) still contained "
+        f"{len(mid_hit)}/{len(mids)} canaries passed as underscore-joined middle names (cases "
+        f"{', '.join(sorted({r['case'] for r, _ in mid_hit})) or '-'}, including failed runs) and {len(end_hit)}/{len(ends)} "
+        f"passed as first or last name.")
+
+    q = [r for r in ce if r["status"] == "QUARANTINED"]
+    edfd = [r for r in ce if r["format"].endswith("+D") and r.get("aux", {}).get("input_file_changed_in_place")]
+    if q or edfd:
+        parts = []
+        if q:
+            left = "; ".join(f"{r['case']}: " + ", ".join(f"`{f}` {len(v)}/{len(canaries[r['case']])}"
+                                                         for f, v in r["aux"]["left_outside_quarantine"]["canaries_by_file"].items())
+                             for r in q if r["aux"]["left_outside_quarantine"]["canaries_by_file"])
+            parts.append(
+                f"{len(q)} run(s) exited 0 with the cleaned file moved to `quarantine/` ("
+                + "; ".join(f"`{r['tool']}` {r['case']}: {r.get('error', '').split('; ', 1)[-1][:90]}" for r in q)
+                + f"). Planted canaries in files left outside `quarantine/`: {left or 'none'}.")
+        if edfd:
+            ch = sorted({x for r in edfd for x in r["aux"]["input_file_changed_in_place"]})
+            parts.append(f"On EDF+D input ({_cases(edfd)}) it failed to load the file after changing it in place "
+                         f"({', '.join(ch)}); nothing was de-identified and the changed input stays in the directory.")
+        out.append("**`clean_eeg` failure paths leave side effects.** " + " ".join(parts))
     return out
 
 
@@ -408,14 +590,16 @@ def matrix_table(rows):
 
 def readme_block(res):
     p, rows = res["provenance"], res["rows"]
-    tags_kept = all(r["clinical_tags_in_primary"][t]["present"] for r in _executed(rows) for t in ("Sleep stage W", "Seizure"))
+    tags_kept = all(tag_status(r, t) != "no" for r in _executed(rows) for t in ("Sleep stage W", "Seizure"))
     n_exec = len(_executed(rows))
     return f"""### Verified leak table (canaries leaked / planted)
 
 {matrix_table(rows)}
 
-`Sleep stage W` and `Seizure` present in all {n_exec} executed outputs: {yn(tags_kept)}. Per-run locations, signal hashes and
-reload status: [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
+`Sleep stage W` and `Seizure` kept in all {n_exec} completed runs (in the output file, or in the annotations sidecar
+`clean_eeg` writes): {yn(tags_kept)}. `ERROR` = the tool stopped with an error; `QUARANTINED` = it exited 0 but moved
+its output to `quarantine/`. Per-run locations, signal hashes, reload status and side effects:
+[`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
 
 ### Key empirical findings
 
@@ -430,6 +614,8 @@ reload status: [`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
 | Prerau `EDF_deidentify_toolbox` | `{p['prerau_commit']}` |
 | PhysioNet `edf-anonymize.c` 1.0.0 | sha256 `{p['physionet_c_sha256']}` |
 | Compiler | {p['compiler']} |
+| `.venv-tools`: Python, pyedflib, spaCy, presidio-analyzer, en_core_web_sm, lunapi | {p['tools_venv']} (full freeze: `testkit/requirements-tools.txt`) |
+| `clean_eeg` | `{p['clean_eeg_commit']}` |
 """
 
 
@@ -451,7 +637,7 @@ def write_report(res, path: Path):
 
 > **NON-CLAIMS (read first)**
 > - This audit uses **6 synthetic files** made by a stdlib-only generator. It makes **no claim** about any real patient data, dataset, or deployment.
-> - "Leaked" means a planted `ZQ`+10-char canary string was found byte-for-byte (case-insensitive; ASCII / UTF-8 / Latin-1 decodes) in a tool's output after it ran with **default settings**. It does **not** claim the tool is misdocumented. Several tools state their scope in their own source (cited below).
+> - "Leaked" means a planted `ZQ`+10-char canary string was found byte-for-byte (case-insensitive; ASCII / UTF-8 / Latin-1 decodes) in a tool's output after it ran with **default settings** (`clean_eeg`: the two configurations in the README's Method section). It does **not** claim the tool is misdocumented. Several tools state their scope in their own source (cited below).
 > - Not tested: non-default options, other versions, GUI/binary builds, MATLAB code (`NOT_EXECUTED_LOCALLY`), obfuscated/split/encoded PHI, UTF-16, PHI in signal samples, re-identification risk.
 > - `signal_sha256` compares raw bytes of non-annotation signals. A mismatch means the bytes were re-encoded, not that the physiological data was damaged. `mne_anonymize_export` re-encodes every signal by design (`export_raw` writes samples from floating-point data), so its `no` is expected.
 > - Every number in the tables below was written by `audit/check_leaks.py` from outputs produced on this machine. Nothing in the tables was hand-entered.
@@ -480,6 +666,8 @@ make check   # re-scan existing build/work outputs only (no anonymizer re-run)
 | Prerau `EDF_deidentify_toolbox` | {p['prerau_repo']} @ `{p['prerau_commit']}` ({p['prerau_commit_date']}) |
 | PhysioNet `edf-anonymize.c` 1.0.0 | {p['physionet_url']} sha256 `{p['physionet_c_sha256']}` |
 | Compiler | {p['compiler']} (`{p['compile_cmd']}`) |
+| `.venv-tools`: Python, pyedflib, spaCy, presidio-analyzer, en_core_web_sm, lunapi | {p['tools_venv']} (full freeze: `{p['tools_requirements_txt']}`) |
+| `clean_eeg` | {p['clean_eeg_repo']} @ `{p['clean_eeg_commit']}` ({p['clean_eeg_commit_date']}) |
 
 ## Test corpus (`testkit/gen_audit_cases.py`, stdlib only)
 
@@ -497,7 +685,8 @@ Groups: (a) main-header patient/recording subfields, (b) signal-header transduce
 
 ## Verified leak table
 
-Rows marked `{CONTROL}` scan the untouched inputs; they show the scanner detects every canary.
+Rows marked `{CONTROL}` scan the untouched inputs; they show the scanner detects every canary. Tag columns: `yes` =
+present in the output file, `sidecar` = only in an EDF/BDF sidecar the tool wrote, `no` = absent.
 
 {table_rows(rows)}
 
@@ -531,6 +720,7 @@ def main():
     cases_dir, work, results = (Path(a).resolve() for a in sys.argv[1:4])
     mne.set_log_level("WARNING")
     manifest = json.loads((cases_dir / "manifest.json").read_text())
+    MANIFEST.update(manifest)
     runs = json.loads((work / "run_record.json").read_text())
     rows = []
     for case in manifest["cases"]:

@@ -1,6 +1,8 @@
 # EDF privacy-leak audit. Recipes use a TAB indent.
 # PYTHON: interpreter used to create .venv (CI passes CPython 3.12).
 PYTHON    ?= python3
+# PYTHON_TOOLS: interpreter for .venv-tools (pyedflib, clean_eeg). pyedflib 0.1.42 has wheels up to 3.12.
+PYTHON_TOOLS ?= python3.12
 PY        := .venv/bin/python -I
 CASES     := testkit/cases
 WORK      := build/work
@@ -9,21 +11,33 @@ PRERAU    := ext/prerau_git/EDF_deidentify_toolbox
 PRERAU_COMMIT := cc422fc4479beb233e9f9042e4d8de10f60def4e
 PHYSIONET_C   := ext/physionet_edfanon/edf-anonymize.c
 PHYSIONET_SHA := d2b0199ebb19f9a7d77454da09a7f5664bb7ee1e9299f504262c20a471330925
+CLEAN_EEG := ext/clean_eeg
+CLEAN_EEG_COMMIT := a9557a2d4c644bed438e40514f26c2c9a34844a7
 
 .PHONY: setup audit cases run check verify real-headers clean-work clean
 
-## setup: venv from pinned requirements, fetch pinned third-party sources, compile edf-anonymize
-setup: .venv/.installed $(PRERAU)/.git build/edf-anonymize
+## setup: venvs from pinned requirements, fetch pinned third-party sources, compile edf-anonymize
+setup: .venv/.installed .venv-tools/.installed $(PRERAU)/.git $(CLEAN_EEG)/.git build/edf-anonymize
 
 .venv/.installed: testkit/requirements.txt
 	$(PYTHON) -m venv .venv
 	.venv/bin/pip install -q -r testkit/requirements.txt
 	touch $@
 
+.venv-tools/.installed: testkit/requirements-tools.txt
+	$(PYTHON_TOOLS) -m venv .venv-tools
+	.venv-tools/bin/pip install -q -r testkit/requirements-tools.txt
+	touch $@
+
 $(PRERAU)/.git:
 	mkdir -p ext/prerau_git
 	git clone -q https://github.com/preraulab/EDF_deidentify_toolbox $(PRERAU)
 	git -C $(PRERAU) checkout -q $(PRERAU_COMMIT)
+
+$(CLEAN_EEG)/.git:
+	mkdir -p ext
+	git clone -q https://github.com/Riley16/clean_eeg $(CLEAN_EEG)
+	git -C $(CLEAN_EEG) checkout -q $(CLEAN_EEG_COMMIT)
 
 $(PHYSIONET_C):
 	mkdir -p ext/physionet_edfanon

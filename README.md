@@ -197,3 +197,4 @@ Findings from this audit reported or contributed upstream (as of 2026-12-09):
 | `mne-tools/mne-python` | [#13429](https://github.com/mne-tools/mne-python/issues/13429) | Issue (Repro) | Minimal `EDF+D` acquisition-gap reproduction; tested by contributor against [#14659](https://github.com/mne-tools/mne-python/pull/14659) | Open (repro verified on import) |
 | `mne-tools/mne-bids` | [#1745](https://github.com/mne-tools/mne-bids/issues/1745) | Issue | `write_raw_bids(anonymize=...)` retains annotation text in `*_events.tsv` and output EDF/BDF | Open |
 | `preraulab/EDF_deidentify_toolbox` | [#5](https://github.com/preraulab/EDF_deidentify_toolbox/issues/5) | Issue | `edf_deidentify` corrupts BDF files (overwrites BDF version marker and saves as `.edf`) | Open |
+| `Riley16/clean_eeg` | [#1](https://github.com/Riley16/clean_eeg/issues/1) | Issue | Log scrubbing misses underscore-joined `--middle_name` values due to `\b` word-boundary regex | Open |

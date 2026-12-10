@@ -18,3 +18,7 @@ testkit/cases/
 *.swp
 .idea/
 .vscode/
+.venv-cli/
+dist/
+*.egg-info/
+.pytest_cache/

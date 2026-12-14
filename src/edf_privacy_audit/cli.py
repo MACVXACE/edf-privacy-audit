@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .databom import generate_databom, write_databom
 from .scanner import ScanReport, scan_file
 
 
@@ -34,24 +35,7 @@ def _format_human(reports: list[ScanReport]) -> str:
     return "\n".join(lines)
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        prog="edf-privacy-audit",
-        description="Zero-dependency privacy linter for EDF, EDF+, and BDF neurophysiology files.",
-    )
-    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    sub = parser.add_subparsers(dest="command", required=True)
-
-    scan_p = sub.add_parser("scan", help="Scan one or more EDF/BDF files or directories for potential PHI leaks.")
-    scan_p.add_argument("paths", nargs="+", help="Path(s) to .edf/.bdf files or directories.")
-    scan_p.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable JSON output.")
-    scan_p.add_argument(
-        "--strict",
-        action="store_true",
-        help="Exit with code 1 if any privacy finding is detected (for CI pipelines).",
-    )
-
-    args = parser.parse_args(argv)
+def _run_scan(args: argparse.Namespace) -> int:
     targets = _collect_targets(args.paths)
     if not targets:
         print("No .edf or .bdf files found.", file=sys.stderr)
@@ -79,6 +63,78 @@ def main(argv: list[str] | None = None) -> int:
     if args.strict and any(r.has_findings for r in reports):
         return 1
     return 0
+
+
+def _run_databom(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    if not target.exists():
+        print(f"ERROR: path not found: {target}", file=sys.stderr)
+        return 2
+
+    if args.output:
+        bom = write_databom(
+            target,
+            args.output,
+            dataset_name=args.dataset_name,
+            tool_version=__version__,
+        )
+        props = {p["name"]: p["value"] for p in bom["metadata"]["properties"]}
+        print(
+            f"Wrote CycloneDX 1.7 DataBOM to {args.output} "
+            f"(status={props['edf-privacy-audit:overall_status']}, "
+            f"audited={props['edf-privacy-audit:files_audited']}, "
+            f"failed={props['edf-privacy-audit:files_failed']})"
+        )
+    else:
+        bom = generate_databom(
+            target,
+            dataset_name=args.dataset_name,
+            tool_version=__version__,
+        )
+        print(json.dumps(bom, indent=2))
+
+    props = {p["name"]: p["value"] for p in bom["metadata"]["properties"]}
+    if args.strict and props["edf-privacy-audit:overall_status"] != "pass":
+        return 1
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="edf-privacy-audit",
+        description="Zero-dependency privacy linter and CycloneDX 1.7 DataBOM emitter for electrophysiology files.",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    scan_p = sub.add_parser("scan", help="Scan one or more EDF/BDF files or directories for potential PHI leaks.")
+    scan_p.add_argument("paths", nargs="+", help="Path(s) to .edf/.bdf files or directories.")
+    scan_p.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable JSON output.")
+    scan_p.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit with code 1 if any privacy finding is detected (for CI pipelines).",
+    )
+
+    bom_p = sub.add_parser(
+        "databom",
+        help="Emit a zero-retention CycloneDX 1.7 DataBOM manifest for a file or BIDS directory.",
+    )
+    bom_p.add_argument("path", help="Path to an electrophysiology file or BIDS dataset directory.")
+    bom_p.add_argument("-o", "--output", help="Write DataBOM JSON to this file (prints to stdout if omitted).")
+    bom_p.add_argument("--dataset-name", help="Optional dataset name override for metadata.component.name.")
+    bom_p.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit with code 1 if any audited file fails privacy checks (for CI gates).",
+    )
+
+    args = parser.parse_args(argv)
+    if args.command == "scan":
+        return _run_scan(args)
+    if args.command == "databom":
+        return _run_databom(args)
+    return 2
 
 
 if __name__ == "__main__":

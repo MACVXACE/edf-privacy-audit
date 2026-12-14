@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edf-privacy-audit"
-version = "1.2.0"
+version = "2.0.0"
 description = "Zero-dependency privacy linter for EDF, EDF+, and BDF neurophysiology files (headers and TAL annotations)."
 readme = "README.md"
 license = "MIT"

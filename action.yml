@@ -1,0 +1,33 @@
+name: "EDF Privacy Audit & CycloneDX 1.7 DataBOM Gate"
+description: "Zero-retention binary-layer privacy gate and CycloneDX 1.7 DataBOM emitter for EDF/BDF/BrainVision/BIDS datasets."
+inputs:
+  path:
+    description: "Path to an electrophysiology file or BIDS dataset directory."
+    required: true
+    default: "."
+  output:
+    description: "Output path for the CycloneDX 1.7 DataBOM JSON manifest."
+    required: false
+    default: "databom.cdx.json"
+  strict:
+    description: "Fail CI (exit code 1) if any audited file has privacy findings."
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install edf-privacy-audit
+      shell: bash
+      run: pip install --no-cache-dir "edf-privacy-audit>=2.0.0"
+    - name: Run zero-retention DataBOM privacy gate
+      shell: bash
+      run: |
+        STRICT_FLAG=""
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          STRICT_FLAG="--strict"
+        fi
+        edf-privacy-audit databom "${{ inputs.path }}" -o "${{ inputs.output }}" $STRICT_FLAG

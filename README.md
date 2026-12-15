@@ -200,3 +200,39 @@ Findings from this audit reported or contributed upstream (as of 2026-12-09):
 | `mne-tools/mne-bids` | [#1745](https://github.com/mne-tools/mne-bids/issues/1745) | Issue | `write_raw_bids(anonymize=...)` retains annotation text in `*_events.tsv` and output EDF/BDF | Open |
 | `preraulab/EDF_deidentify_toolbox` | [#5](https://github.com/preraulab/EDF_deidentify_toolbox/issues/5) | Issue | `edf_deidentify` corrupts BDF files (overwrites BDF version marker and saves as `.edf`) | Open |
 | `Riley16/clean_eeg` | [#1](https://github.com/Riley16/clean_eeg/issues/1) | Issue | Log scrubbing misses underscore-joined `--middle_name` values due to `\b` word-boundary regex | Open |
+
+## v2.0.0: CycloneDX 1.7 DataBOM, GitHub Action & OpenNeuro Census
+
+### Install & Emit a CycloneDX 1.7 DataBOM
+
+```bash
+pip install "edf-privacy-audit>=2.0.0"
+edf-privacy-audit databom /path/to/bids_dataset -o databom.cdx.json --strict
+```
+
+The emitted JSON manifest is validated with **0 schema errors** against OWASP `bom-1.7.schema.json` and enforces strict zero-retention (synthetic PHI canaries fail CI with exit code `1` without leaking into the manifest).
+
+### Drop-in GitHub Action Privacy Gate
+
+```yaml
+- name: Electrophysiology Binary Privacy Gate
+  uses: MACVXACE/edf-privacy-audit@v2.0.0
+  with:
+    path: "."
+    output: "databom.cdx.json"
+    strict: "true"
+```
+
+### OpenNeuro 560-Dataset Binary-Layer Census (Aggregate, Zero-Retention)
+
+| Audit Surface | Datasets | Files |
+| :--- | :---: | :---: |
+| EDF/BDF plausible unmasked date (bytes 168–175) | 119 / 150 (79.3%) | 582 / 731 (79.6%) |
+| EDF/BDF non-placeholder recording (bytes 88–167) | 112 / 150 (74.7%) | 545 / 731 (74.6%) |
+| EDF/BDF non-placeholder patient (bytes 8–87) | 75 / 150 (50.0%) | 361 / 731 (49.4%) |
+| EDF+ `DD-MMM-YYYY` birthdate pattern | 27 / 150 (18.0%) | 113 / 731 (15.5%) |
+| BrainVision `.vmrk` embedded 14-digit timestamp | 75 / 161 (46.6%) | 371 / 755 (49.1%) |
+| BrainVision `.vmrk` `Comment` marker | — | 85 / 755 (11.3%) |
+| BIDS `*_scans.tsv` unmasked ISO `acq_time` | 0 / 154 (0.0%) | — |
+
+Full aggregate JSON: [`results/openneuro_census_summary.json`](results/openneuro_census_summary.json) · Empirical preprint draft: [`paper/main.tex`](paper/main.tex)

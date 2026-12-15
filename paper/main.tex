@@ -2,23 +2,25 @@
 \usepackage[margin=0.78in]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\emergencystretch=1.5em
+\emergencystretch=3em
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
+\usepackage[htt]{hyphenat}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 
 \definecolor{barblue}{HTML}{1F4E79}
 \definecolor{baraccent}{HTML}{C0392B}
 
-\title{\textbf{Beyond \texttt{participants.tsv}: A Zero-Retention Binary-Layer Privacy Census of 560 Public Electrophysiology Datasets on OpenNeuro and Verifiable CycloneDX 1.7 DataBOM Attestation}}
+\title{\textbf{Beyond \nolinkurl{participants.tsv}: A Zero-Retention Binary-Layer Privacy Census of 560 Public Electrophysiology Datasets on OpenNeuro and Verifiable CycloneDX 1.7 DataBOM Attestation}}
 \author{
   Varun Bajpai \\
   ORCID: \href{https://orcid.org/0009-0008-3604-7579}{0009-0008-3604-7579} \\
-  \texttt{https://github.com/MACVXACE/edf-privacy-audit}
+  \url{https://github.com/MACVXACE/edf-privacy-audit}
 }
 \date{December 2026}
 
@@ -26,16 +28,16 @@
 \maketitle
 
 \begin{abstract}
-Automated privacy audits in open neuroimaging primarily inspect tabular Brain Imaging Data Structure (BIDS) metadata such as \texttt{participants.tsv}, leaving binary electrophysiology headers and vendor marker sidecars unexamined. We present an archive-wide, zero-retention binary-layer privacy census of all 560 public EEG ($n=485$) and iEEG ($n=76$) datasets hosted on OpenNeuro, conducted via unauthenticated GraphQL enumeration and minimal AWS S3 HTTP \texttt{Range} requests (256 bytes for EDF/BDF fixed headers; 8,192 bytes for BrainVision \texttt{.vmrk} and BIDS \texttt{*\_scans.tsv} files). While 0 of 154 audited BIDS \texttt{*\_scans.tsv} datasets retained unmasked ISO \texttt{acq\_time} timestamps, 79.3\% (119/150) of EDF/BDF datasets retained plausible unmasked recording dates in bytes 168--175, 74.7\% (112/150) retained non-placeholder recording provenance in bytes 88--167, 50.0\% (75/150) retained non-placeholder patient strings in bytes 8--87, and 18.0\% (27/150) matched EDF+ \texttt{DD-MMM-YYYY} birthdate patterns. Among BrainVision archives, 46.6\% (75/161) retained embedded 14-digit \texttt{New Segment} timestamps in \texttt{.vmrk} markers. Because BIDS permits randomly shifted or synthetic placeholder dates, these figures measure unmasked pattern prevalence rather than confirmed direct PHI. To close this cross-layer gap, we release \texttt{edf-privacy-audit v2.0.0}, a zero-dependency CLI and GitHub Action emitting OWASP CycloneDX 1.7 DataBOM manifests (0 schema errors against \texttt{bom-1.7.schema.json}) with SHA-256 hashes and explicit declarations of residual unverified surfaces.
+Automated privacy audits in open neuroimaging primarily inspect tabular Brain Imaging Data Structure (BIDS) metadata such as \nolinkurl{participants.tsv}, leaving binary electrophysiology headers and vendor marker sidecars unexamined. We present an archive-wide, zero-retention binary-layer privacy census of all 560 public EEG ($n=485$) and iEEG ($n=76$) datasets hosted on OpenNeuro, conducted via unauthenticated GraphQL enumeration and minimal AWS S3 HTTP \texttt{Range} requests (256 bytes for EDF/BDF fixed headers; 8,192 bytes for BrainVision \texttt{.vmrk} and BIDS \nolinkurl{*_scans.tsv} files). While 0 of 154 audited BIDS \nolinkurl{*_scans.tsv} datasets retained unmasked ISO \texttt{acq\_time} timestamps, 79.3\% (119/150) of EDF/BDF datasets retained plausible unmasked recording dates in bytes 168--175, 74.7\% (112/150) retained non-placeholder recording provenance in bytes 88--167, 50.0\% (75/150) retained non-placeholder patient strings in bytes 8--87, and 18.0\% (27/150) matched EDF+ \texttt{DD-MMM-YYYY} birthdate patterns. Among BrainVision archives, 46.6\% (75/161) retained embedded 14-digit \texttt{New Segment} timestamps in \texttt{.vmrk} markers. Because BIDS permits randomly shifted or synthetic placeholder dates, these figures measure unmasked pattern prevalence rather than confirmed direct PHI. To close this cross-layer gap, we release \texttt{edf-privacy-audit} v2.0.0, a zero-dependency CLI and GitHub Action emitting OWASP CycloneDX 1.7 DataBOM manifests (0 schema errors against \nolinkurl{bom-1.7.schema.json}) with SHA-256 hashes and explicit declarations of residual unverified surfaces.
 \end{abstract}
 
 \section{Introduction}
-Open neurophysiology repositories have accelerated reproducible neuroscience and foundation-model training for EEG and iEEG~\cite{markiewicz2021openneuro}. Standard curation workflows enforce BIDS directory compliance~\cite{gorgolewski2016bids,pernet2019eegbids,holdgraf2019ieegbids}, tabular de-identification of \texttt{participants.tsv}, and structural MRI defacing. However, converting or renaming clinical exports into BIDS hierarchies does not automatically sanitize fixed-offset ASCII fields inside European Data Format (EDF/EDF+/BDF) binary headers~\cite{kemp2003edfplus} or acquisition timestamps written into BrainVision marker (\texttt{.vmrk}) files.
+Open neurophysiology repositories have accelerated reproducible neuroscience and foundation-model training for EEG and iEEG~\cite{markiewicz2021openneuro}. Standard curation workflows enforce BIDS directory compliance~\cite{gorgolewski2016bids,pernet2019eegbids,holdgraf2019ieegbids}, tabular de-identification of \nolinkurl{participants.tsv}, and structural MRI defacing. However, converting or renaming clinical exports into BIDS hierarchies does not automatically sanitize fixed-offset ASCII fields inside European Data Format (EDF/EDF+/BDF) binary headers~\cite{kemp2003edfplus} or acquisition timestamps written into BrainVision marker (\texttt{.vmrk}) files.
 
 This creates a cross-layer governance blind spot: a dataset can pass tabular privacy review while carrying unmasked recording dates, hospital or technician codes, or birthdate-formatted strings inside its binary payloads. Prior work in neuroimaging privacy has focused on structural face recognition, tabular quasi-identifier risk (e.g., \texttt{metaprivBIDS}~\cite{kibsgaard2026metaprivbids}), or individual software bugs rather than archive-scale binary header prevalence. We address this gap with two contributions:
 \begin{enumerate}
   \item \textbf{Zero-Retention Archive Census:} A read-only HTTP \texttt{Range} audit spanning all 560 public EEG and iEEG datasets on OpenNeuro without downloading waveforms or writing sensitive strings to disk.
-  \item \textbf{Preventive Attestation Tooling:} \texttt{edf-privacy-audit v2.0.0}, an open-source, zero-dependency CLI and CI privacy gate that emits schema-validated OWASP CycloneDX 1.7 DataBOM manifests.
+  \item \textbf{Preventive Attestation Tooling:} \texttt{edf-privacy-audit} v2.0.0, an open-source, zero-dependency CLI and CI privacy gate that emits schema-validated OWASP CycloneDX 1.7 DataBOM manifests.
 \end{enumerate}
 
 \section{Related Work and Background}
@@ -46,21 +48,21 @@ The EDF/EDF+ specification~\cite{kemp2003edfplus} allocates a fixed 256-byte ASC
   \item \textbf{Bytes 88--167 (80 bytes):} Local recording identification, structured under EDF+ as \texttt{Startdate dd-MMM-yyyy admincode technician equipment}.
   \item \textbf{Bytes 168--175 (8 bytes):} Recording start date formatted as \texttt{dd.mm.yy}.
 \end{itemize}
-BrainVision datasets store recording metadata across \texttt{.vhdr}/\texttt{.vmrk}/\texttt{.eeg} triplets; \texttt{.vmrk} files frequently embed a 14-digit \texttt{YYYYMMDDhhmmss} timestamp on \texttt{New Segment} marker lines as well as free-text \texttt{Comment} annotations.
+BrainVision datasets store recording metadata across \texttt{.vhdr}/\texttt{.vmrk}/\texttt{.eeg} triplets; \texttt{.vmrk} files frequently embed a 14-digit \nolinkurl{YYYYMMDDhhmmss} timestamp on \texttt{New Segment} marker lines as well as free-text \texttt{Comment} annotations.
 
 \paragraph{BIDS Metadata and Tabular Auditing.}
-BIDS specifies \texttt{participants.tsv} for demographic attributes and \texttt{*\_scans.tsv} for per-recording \texttt{acq\_time} timestamps, explicitly allowing consistent date-shifting (e.g., shifting into the 19th century) to preserve longitudinal intervals while obscuring true acquisition dates~\cite{gorgolewski2016bids}. While tabular privacy linters evaluate k-anonymity and l-diversity on BIDS TSV files, they do not inspect the 256-byte binary header or vendor marker sidecars.
+BIDS specifies \nolinkurl{participants.tsv} for demographic attributes and \nolinkurl{*_scans.tsv} for per-recording \texttt{acq\_time} timestamps, explicitly allowing consistent date-shifting (e.g., shifting into the 19th century) to preserve longitudinal intervals while obscuring true acquisition dates~\cite{gorgolewski2016bids}. While tabular privacy linters evaluate k-anonymity and l-diversity on BIDS TSV files, they do not inspect the 256-byte binary header or vendor marker sidecars.
 
 \section{Zero-Retention Methodology}
 To avoid creating a secondary privacy risk, the census was engineered under a strict \textbf{zero-retention invariant}:
 \begin{enumerate}
-  \item \textbf{Catalog Enumeration:} All public EEG ($n=485$) and iEEG ($n=76$) datasets were enumerated via OpenNeuro's unauthenticated GraphQL API ($N=560$ unique datasets; 1 dataset tagged under both modalities; 0 listing errors; snapshot timestamp \texttt{2026-12-14T20:21:25Z}).
-  \item \textbf{Minimal HTTP Range Sampling:} For each dataset, up to 5 files per supported format were fetched directly from OpenNeuro's public AWS S3 mirror using HTTP \texttt{Range} requests: \texttt{bytes=0-255} for \texttt{.edf}/\texttt{.bdf} files and \texttt{bytes=0-8191} for BrainVision \texttt{.vmrk} and BIDS \texttt{*\_scans.tsv} files. No waveform samples were downloaded.
-  \item \textbf{In-RAM Classification Only:} Pattern classification (placeholder checks against EDF+ \texttt{X} tokens, \texttt{DD-MMM-YYYY} birthdate regexes, plausible \texttt{dd.mm.yy} dates outside sentinel values such as \texttt{01.01.85}, BrainVision 14-digit \texttt{New Segment} timestamps, and ISO-8601 \texttt{acq\_time} checks) executed strictly in volatile memory. Only aggregate counts were serialized to \texttt{results/openneuro\_census\_summary.json}; zero raw header strings, patient tokens, or dataset-level leak lists were retained on disk.
+  \item \textbf{Catalog Enumeration:} All public EEG ($n=485$) and iEEG ($n=76$) datasets were enumerated via OpenNeuro's unauthenticated GraphQL API ($N=560$ unique datasets; 1 dataset tagged under both modalities; 0 listing errors; snapshot timestamp \nolinkurl{2026-12-14T20:21:25Z}).
+  \item \textbf{Minimal HTTP Range Sampling:} For each dataset, up to 5 files per supported format were fetched directly from OpenNeuro's public AWS S3 mirror using HTTP \texttt{Range} requests: \texttt{bytes=0-255} for \texttt{.edf}/\texttt{.bdf} files and \texttt{bytes=0-8191} for BrainVision \texttt{.vmrk} and BIDS \nolinkurl{*_scans.tsv} files. No waveform samples were downloaded.
+  \item \textbf{In-RAM Classification Only:} Pattern classification (placeholder checks against EDF+ \texttt{X} tokens, \texttt{DD-MMM-YYYY} birthdate regexes, plausible \texttt{dd.mm.yy} dates outside sentinel values such as \texttt{01.01.85}, BrainVision 14-digit \texttt{New Segment} timestamps, and ISO-8601 \texttt{acq\_time} checks) executed strictly in volatile memory. Only aggregate counts were serialized to \nolinkurl{results/openneuro_census_summary.json}; zero raw header strings, patient tokens, or dataset-level leak lists were retained on disk.
 \end{enumerate}
 
 \section{Empirical Results}
-Across all 560 unique public electrophysiology datasets, format presence comprised 234 EEGLAB \texttt{.set} archives (41.8\%), 161 BrainVision archives (28.8\%), and 150 EDF/BDF archives (26.8\%). Table~\ref{tab:census} and Figure~\ref{fig:prevalence} report the cross-layer prevalence of unmasked metadata patterns across 731 audited EDF/BDF headers, 755 BrainVision \texttt{.vmrk} files, and 154 BIDS \texttt{*\_scans.tsv} datasets.
+Across all 560 unique public electrophysiology datasets, format presence comprised 234 EEGLAB \texttt{.set} archives (41.8\%), 161 BrainVision archives (28.8\%), and 150 EDF/BDF archives (26.8\%). Table~\ref{tab:census} and Figure~\ref{fig:prevalence} report the cross-layer prevalence of unmasked metadata patterns across 731 audited EDF/BDF headers, 755 BrainVision \texttt{.vmrk} files, and 154 BIDS \nolinkurl{*_scans.tsv} datasets.
 
 \begin{table}[t]
 \centering
@@ -78,7 +80,7 @@ EDF/BDF non-placeholder recording (88--167) & 112 / 150 (74.7\%) & 545 / 731 (74
 EDF/BDF plausible unmasked date (168--175) & 119 / 150 (79.3\%) & 582 / 731 (79.6\%) \\
 BrainVision \texttt{.vmrk} embedded timestamp & 75 / 161 (46.6\%) & 371 / 755 (49.1\%) \\
 BrainVision \texttt{.vmrk} \texttt{Comment} marker & --- & 85 / 755 (11.3\%) \\
-BIDS \texttt{*\_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
+BIDS \nolinkurl{*_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
 \bottomrule
 \end{tabular}%
 }
@@ -99,7 +101,7 @@ BIDS \texttt{*\_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
   symbolic y coords={Scans TSV,EDF Birthdate,BV Timestamp,EDF Patient,EDF Recording,EDF Date},
   ytick=data,
   yticklabels={
-    {\texttt{*\_scans.tsv} ISO},
+    {\nolinkurl{*_scans.tsv} ISO},
     {EDF+ Birthdate},
     {\texttt{.vmrk} Timestamp},
     {EDF Patient (8--87)},
@@ -127,18 +129,18 @@ BIDS \texttt{*\_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
 \end{axis}
 \end{tikzpicture}%
 }
-\caption{Cross-layer gap on OpenNeuro: 0.0\% of audited BIDS \texttt{*\_scans.tsv} files retained unmasked ISO \texttt{acq\_time} values, whereas 46.6\%--79.3\% of BrainVision and EDF/BDF binary/marker files retained unmasked date or provenance fields.}
+\caption{Cross-layer gap on OpenNeuro: 0.0\% of audited BIDS \nolinkurl{*_scans.tsv} files retained unmasked ISO \texttt{acq\_time} values, whereas 46.6\%--79.3\% of BrainVision and EDF/BDF binary/marker files retained unmasked date or provenance fields.}
 \label{fig:prevalence}
 \end{figure}
 
 \paragraph{Key Finding: The Cross-Layer Scrubbing Gap.}
-Tabular BIDS hygiene is near-universal on OpenNeuro: 0 of 154 audited \texttt{*\_scans.tsv} datasets contained unmasked ISO \texttt{acq\_time} strings. By contrast, nearly four in five EDF/BDF datasets (79.3\%) retained plausible unmasked recording dates in bytes 168--175, three in four (74.7\%) retained non-placeholder recording provenance in bytes 88--167, half (50.0\%) retained non-placeholder patient strings in bytes 8--87, and nearly half of BrainVision archives (46.6\%) retained 14-digit \texttt{New Segment} acquisition timestamps in \texttt{.vmrk} files.
+Tabular BIDS hygiene is near-universal on OpenNeuro: 0 of 154 audited \nolinkurl{*_scans.tsv} datasets contained unmasked ISO \texttt{acq\_time} strings. By contrast, nearly four in five EDF/BDF datasets (79.3\%) retained plausible unmasked recording dates in bytes 168--175, three in four (74.7\%) retained non-placeholder recording provenance in bytes 88--167, half (50.0\%) retained non-placeholder patient strings in bytes 8--87, and nearly half of BrainVision archives (46.6\%) retained 14-digit \texttt{New Segment} acquisition timestamps in \texttt{.vmrk} files.
 
 \section{Verifiable Clinical DataBOM (\texttt{v2.0.0})}
-To move from retrospective auditing to preventive CI enforcement, we released \texttt{edf-privacy-audit v2.0.0} on PyPI and GitHub alongside a composite GitHub Action (\texttt{action.yml}). Key architectural properties include:
+To move from retrospective auditing to preventive CI enforcement, we released \texttt{edf-privacy-audit} v2.0.0 on PyPI and GitHub alongside a composite GitHub Action (\texttt{action.yml}). Key architectural properties include:
 \begin{itemize}
   \item \textbf{Zero Runtime Dependencies:} Implemented purely in the Python standard library to eliminate supply-chain overhead in clinical and air-gapped environments.
-  \item \textbf{OWASP CycloneDX 1.7 Compliance:} The \texttt{edf-privacy-audit databom} subcommand emits a CycloneDX 1.7 JSON DataBOM~\cite{cyclonedx17} verified with 0 schema errors against the official \texttt{bom-1.7.schema.json} specification.
+  \item \textbf{OWASP CycloneDX 1.7 Compliance:} The \texttt{edf-privacy-audit databom} subcommand emits a CycloneDX 1.7 JSON DataBOM~\cite{cyclonedx17} verified with 0 schema errors against the official \nolinkurl{bom-1.7.schema.json} specification.
   \item \textbf{Zero-Retention Canary Guarantee:} Unit tests verify that synthetic PHI canaries injected into EDF headers trigger strict-mode CI failure (exit code 1) while never appearing verbatim in the emitted DataBOM manifest.
   \item \textbf{Explicit Scope Boundaries:} Every manifest binds each file's SHA-256 digest and inspected byte range while explicitly declaring residual unverified surfaces (raw waveform biometrics, annotation channels beyond byte 255 in Range-only scans, and tabular quasi-identifiers).
 \end{itemize}
@@ -154,8 +156,9 @@ Capping HTTP Range sampling at 5 files per format per dataset yields a conservat
 No raw participant data were stored, redistributed, or linked to specific OpenNeuro accession IDs. Aggregate findings were prepared for private responsible disclosure to the OpenNeuro / Stanford Center for Reproducible Neuroscience (CRN) team prior to public dissemination so that upload-gate checks can be strengthened without exposing individual datasets.
 
 \section{Conclusion}
-Tabular BIDS validation alone does not guarantee binary-layer privacy in public electrophysiology repositories. Across 560 OpenNeuro datasets, tabular \texttt{*\_scans.tsv} timestamps were uniformly scrubbed (0.0\%), while 46.6\%--79.3\% of BrainVision and EDF/BDF files retained unmasked date or provenance fields. Integrating lightweight binary-header linters and schema-verified CycloneDX 1.7 DataBOM gates into pre-upload BIDS pipelines closes this gap with negligible computational cost.
+Tabular BIDS validation alone does not guarantee binary-layer privacy in public electrophysiology repositories. Across 560 OpenNeuro datasets, tabular \nolinkurl{*_scans.tsv} timestamps were uniformly scrubbed (0.0\%), while 46.6\%--79.3\% of BrainVision and EDF/BDF files retained unmasked date or provenance fields. Integrating lightweight binary-header linters and schema-verified CycloneDX 1.7 DataBOM gates into pre-upload BIDS pipelines closes this gap with negligible computational cost.
 
+\begingroup\raggedright
 \begin{thebibliography}{9}
 \bibitem{kemp2003edfplus}
 B.~Kemp and J.~Olivan, ``European data format `plus' (EDF+), an EDF alike standard format for the exchange of physiological data,'' \emph{Clinical Neurophysiology}, vol.~114, no.~9, pp.~1755--1761, 2003.
@@ -173,10 +176,11 @@ C.~Holdgraf \emph{et al.}, ``iEEG-BIDS, extending the Brain Imaging Data Structu
 C.~J. Markiewicz \emph{et al.}, ``The OpenNeuro resource for sharing of neuroscience data,'' \emph{eLife}, vol.~10, e71774, 2021.
 
 \bibitem{kibsgaard2026metaprivbids}
-E.~Kibsgaard, A.~Sue Jwa, C.~J. Markiewicz, D.~Rodriguez Gonzalez, J.~Sainz Pardo, R.~A. Poldrack, and C.~R. Pernet, ``Assessing metadata privacy in neuroimaging,'' \emph{Imaging Neuroscience}, vol.~4, IMAG.a.1144, 2026, doi:10.1162/IMAG.a.1144.
+E.~Kibsgaard, A.~Sue Jwa, C.~J. Markiewicz, D.~Rodriguez Gonzalez, J.~Sainz Pardo, R.~A. Poldrack, and C.~R. Pernet, ``Assessing metadata privacy in neuroimaging,'' \emph{Imaging Neuroscience}, vol.~4, IMAG.a.1144, 2026, \nolinkurl{doi:10.1162/IMAG.a.1144}.
 
 \bibitem{cyclonedx17}
-OWASP Foundation and Ecma International TC54, ``CycloneDX Specification v1.7 (ECMA-424, 2nd Edition; JSON Schema \texttt{bom-1.7.schema.json}),'' Dec.~2025.
+OWASP Foundation and Ecma International TC54, ``CycloneDX Specification v1.7 (ECMA-424, 2nd Edition; JSON Schema \nolinkurl{bom-1.7.schema.json}),'' Dec.~2025.
 \end{thebibliography}
+\endgroup
 
 \end{document}

@@ -32,7 +32,7 @@ Automated privacy audits in open neuroimaging primarily inspect tabular Brain Im
 \section{Introduction}
 Open neurophysiology repositories have accelerated reproducible neuroscience and foundation-model training for EEG and iEEG~\cite{markiewicz2021openneuro}. Standard curation workflows enforce BIDS directory compliance~\cite{gorgolewski2016bids,pernet2019eegbids,holdgraf2019ieegbids}, tabular de-identification of \texttt{participants.tsv}, and structural MRI defacing. However, converting or renaming clinical exports into BIDS hierarchies does not automatically sanitize fixed-offset ASCII fields inside European Data Format (EDF/EDF+/BDF) binary headers~\cite{kemp2003edfplus} or acquisition timestamps written into BrainVision marker (\texttt{.vmrk}) files.
 
-This creates a cross-layer governance blind spot: a dataset can pass tabular privacy review while carrying unmasked recording dates, hospital or technician codes, or birthdate-formatted strings inside its binary payloads. Prior work in neuroimaging privacy has focused on structural face recognition, tabular quasi-identifier risk (e.g., \texttt{metaprivBIDS}), or individual software bugs rather than archive-scale binary header prevalence. We address this gap with two contributions:
+This creates a cross-layer governance blind spot: a dataset can pass tabular privacy review while carrying unmasked recording dates, hospital or technician codes, or birthdate-formatted strings inside its binary payloads. Prior work in neuroimaging privacy has focused on structural face recognition, tabular quasi-identifier risk (e.g., \texttt{metaprivBIDS}~\cite{kibsgaard2026metaprivbids}), or individual software bugs rather than archive-scale binary header prevalence. We address this gap with two contributions:
 \begin{enumerate}
   \item \textbf{Zero-Retention Archive Census:} A read-only HTTP \texttt{Range} audit spanning all 560 public EEG and iEEG datasets on OpenNeuro without downloading waveforms or writing sensitive strings to disk.
   \item \textbf{Preventive Attestation Tooling:} \texttt{edf-privacy-audit v2.0.0}, an open-source, zero-dependency CLI and CI privacy gate that emits schema-validated OWASP CycloneDX 1.7 DataBOM manifests.
@@ -86,14 +86,15 @@ BIDS \texttt{*\_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
 
 \begin{figure}[t]
 \centering
+\resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}
 \begin{axis}[
   xbar,
-  width=0.96\columnwidth,
+  width=6.8cm,
   height=5.2cm,
   bar width=8pt,
   xmin=0,
-  xmax=96,
+  xmax=105,
   xlabel={Dataset-Level Prevalence (\%)},
   symbolic y coords={Scans TSV,EDF Birthdate,BV Timestamp,EDF Patient,EDF Recording,EDF Date},
   ytick=data,
@@ -105,7 +106,7 @@ BIDS \texttt{*\_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
     {EDF Recording (88--167)},
     {EDF Date (168--175)}
   },
-  nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\pgfplotspointmeta}\%},
   nodes near coords align={horizontal},
   every node near coord/.append style={font=\scriptsize},
   tick label style={font=\scriptsize},
@@ -124,7 +125,8 @@ BIDS \texttt{*\_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
   (79.3,EDF Date)
 };
 \end{axis}
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \caption{Cross-layer gap on OpenNeuro: 0.0\% of audited BIDS \texttt{*\_scans.tsv} files retained unmasked ISO \texttt{acq\_time} values, whereas 46.6\%--79.3\% of BrainVision and EDF/BDF binary/marker files retained unmasked date or provenance fields.}
 \label{fig:prevalence}
 \end{figure}
@@ -170,8 +172,11 @@ C.~Holdgraf \emph{et al.}, ``iEEG-BIDS, extending the Brain Imaging Data Structu
 \bibitem{markiewicz2021openneuro}
 C.~J. Markiewicz \emph{et al.}, ``The OpenNeuro resource for sharing of neuroscience data,'' \emph{eLife}, vol.~10, e71774, 2021.
 
+\bibitem{kibsgaard2026metaprivbids}
+E.~Kibsgaard, A.~Sue Jwa, C.~J. Markiewicz, D.~Rodriguez Gonzalez, J.~Sainz Pardo, R.~A. Poldrack, and C.~R. Pernet, ``Assessing metadata privacy in neuroimaging,'' \emph{Imaging Neuroscience}, vol.~4, IMAG.a.1144, 2026, doi:10.1162/IMAG.a.1144.
+
 \bibitem{cyclonedx17}
-OWASP CycloneDX Working Group, ``CycloneDX Specification v1.7 (JSON Schema \texttt{bom-1.7.schema.json}),'' OWASP Foundation, 2025.
+OWASP Foundation and Ecma International TC54, ``CycloneDX Specification v1.7 (ECMA-424, 2nd Edition; JSON Schema \texttt{bom-1.7.schema.json}),'' Dec.~2025.
 \end{thebibliography}
 
 \end{document}

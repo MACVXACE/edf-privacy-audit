@@ -1,6 +1,6 @@
 # Private Responsible Disclosure — OpenNeuro / Stanford CRN
 
-- **Target:** OpenNeuro / Stanford Center for Reproducible Neuroscience (CRN) maintainers
+- **Target:** OpenNeuro / Stanford Center for Reproducible Neuroscience (CRN) (`openneuro@zammad.com`)
 - **Subject:** Aggregate Binary-Layer Metadata Audit Findings on OpenNeuro EEG/iEEG Archives
 - **Zero-Retention Notice:** Zero raw header strings, patient fields, or dataset accession IDs were stored or published.
 

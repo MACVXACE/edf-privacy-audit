@@ -41,7 +41,7 @@ $(CLEAN_EEG)/.git:
 
 $(PHYSIONET_C):
 	mkdir -p ext/physionet_edfanon
-	curl -sSfL -o $@ https://physionet.org/files/edf-anonymize/1.0.0/edf-anonymize.c
+	curl -sSfL --retry 5 --retry-delay 2 -o $@ https://physionet.org/files/edf-anonymize/1.0.0/edf-anonymize.c
 
 build/edf-anonymize: $(PHYSIONET_C)
 	echo "$(PHYSIONET_SHA)  $(PHYSIONET_C)" | shasum -a 256 -c -
@@ -70,9 +70,9 @@ verify:
 ## real-headers: re-fetch first 256 bytes of 3 PhysioNet EDFs and parse startdate
 real-headers:
 	mkdir -p ext/physionet_headers
-	curl -sSfL -r 0-255 -o ext/physionet_headers/sleep-edfx_SC4001E0-PSG.hdr256 https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001E0-PSG.edf
-	curl -sSfL -r 0-255 -o ext/physionet_headers/chbmit_chb01_01.hdr256 https://physionet.org/files/chbmit/1.0.0/chb01/chb01_01.edf
-	curl -sSfL -r 0-255 -o ext/physionet_headers/eegmmidb_S001R01.hdr256 https://physionet.org/files/eegmmidb/1.0.0/S001/S001R01.edf
+	curl -sSfL --retry 5 --retry-delay 2 -r 0-255 -o ext/physionet_headers/sleep-edfx_SC4001E0-PSG.hdr256 https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001E0-PSG.edf
+	curl -sSfL --retry 5 --retry-delay 2 -r 0-255 -o ext/physionet_headers/chbmit_chb01_01.hdr256 https://physionet.org/files/chbmit/1.0.0/chb01/chb01_01.edf
+	curl -sSfL --retry 5 --retry-delay 2 -r 0-255 -o ext/physionet_headers/eegmmidb_S001R01.hdr256 https://physionet.org/files/eegmmidb/1.0.0/S001/S001R01.edf
 	$(PY) audit/real_headers.py ext/physionet_headers $(RESULTS)/real_headers.json
 
 clean-work:

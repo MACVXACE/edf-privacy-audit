@@ -1,6 +1,8 @@
 \documentclass[10pt,twocolumn]{article}
 \usepackage[margin=0.78in]{geometry}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\emergencystretch=1.5em
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{microtype}
@@ -65,6 +67,7 @@ Across all 560 unique public electrophysiology datasets, format presence compris
 \caption{OpenNeuro Electrophysiology Binary-Layer Privacy Census ($N=560$ unique datasets; zero-retention HTTP Range audit).}
 \label{tab:census}
 \scriptsize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Audit Surface} & \textbf{Datasets} & \textbf{Files} \\
@@ -77,7 +80,8 @@ BrainVision \texttt{.vmrk} embedded timestamp & 75 / 161 (46.6\%) & 371 / 755 (4
 BrainVision \texttt{.vmrk} \texttt{Comment} marker & --- & 85 / 755 (11.3\%) \\
 BIDS \texttt{*\_scans.tsv} ISO \texttt{acq\_time} & 0 / 154 (0.0\%) & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[t]

@@ -124,7 +124,7 @@ def generate_databom(
     target_path: str | Path,
     *,
     dataset_name: str | None = None,
-    tool_version: str = "2.0.0",
+    tool_version: str = "2.0.1",
 ) -> dict[str, Any]:
     """Generate a zero-retention CycloneDX 1.7 DataBOM manifest for a file or BIDS directory."""
     root = Path(target_path).resolve()
@@ -243,7 +243,7 @@ def write_databom(
     output_path: str | Path,
     *,
     dataset_name: str | None = None,
-    tool_version: str = "2.0.0",
+    tool_version: str = "2.0.1",
 ) -> dict[str, Any]:
     bom = generate_databom(target_path, dataset_name=dataset_name, tool_version=tool_version)
     out = Path(output_path)

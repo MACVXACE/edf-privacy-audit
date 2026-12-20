@@ -126,7 +126,24 @@ def generate_databom(
     dataset_name: str | None = None,
     tool_version: str = "2.0.1",
 ) -> dict[str, Any]:
-    """Generate a zero-retention CycloneDX 1.7 DataBOM manifest for a file or BIDS directory."""
+    """Generate a zero-retention CycloneDX 1.7 DataBOM manifest for a file or BIDS directory.
+
+    Every ``.edf``, ``.bdf``, ``.vmrk``, ``.vhdr``, ``*_scans.tsv`` and ``*_events.tsv`` file under
+    ``target_path`` becomes one ``data`` component with its SHA-256 hash and a privacy
+    classification. Checked: EDF/BDF bytes 0-255 (patient, recording, startdate), the first
+    8 KiB of ``.vmrk`` markers and of ``*_scans.tsv`` (``acq_time``). ``.vhdr`` and
+    ``*_events.tsv`` are hashed only. Raw field text is classified in memory and never
+    written to the manifest; only finding codes are.
+
+    Args:
+        target_path: A single file or a dataset directory (searched recursively).
+        dataset_name: Name for ``metadata.component.name``; defaults to the directory name.
+        tool_version: Version recorded in ``metadata.tools``.
+
+    Returns:
+        The manifest as a JSON-serialisable dict. ``metadata.properties`` holds
+        ``edf-privacy-audit:overall_status`` (``"pass"``/``"fail"``) and per-status file counts.
+    """
     root = Path(target_path).resolve()
     files = _iter_target_files(root)
     base_dir = root if root.is_dir() else root.parent
@@ -245,6 +262,13 @@ def write_databom(
     dataset_name: str | None = None,
     tool_version: str = "2.0.1",
 ) -> dict[str, Any]:
+    """Generate a DataBOM with :func:`generate_databom` and write it to ``output_path`` as JSON.
+
+    Parent directories of ``output_path`` are created if needed.
+
+    Returns:
+        The same manifest dict that was written.
+    """
     bom = generate_databom(target_path, dataset_name=dataset_name, tool_version=tool_version)
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)

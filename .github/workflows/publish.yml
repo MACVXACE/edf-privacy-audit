@@ -20,7 +20,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip build pytest twine
           pip install -e .
-          pytest -v tests/test_cli.py
+          pytest -v tests/
           python -m build
           twine check dist/*
       - uses: actions/upload-artifact@v4

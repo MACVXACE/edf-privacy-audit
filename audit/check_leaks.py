@@ -599,7 +599,7 @@ def readme_block(res):
 `Sleep stage W` and `Seizure` kept in all {n_exec} completed runs (in the output file, or in the annotations sidecar
 `clean_eeg` writes): {yn(tags_kept)}. `ERROR` = the tool stopped with an error; `QUARANTINED` = it exited 0 but moved
 its output to `quarantine/`. Per-run locations, signal hashes, reload status and side effects:
-[`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
+[`results/LEAK_AUDIT_REPORT.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/LEAK_AUDIT_REPORT.md).
 
 ### Key empirical findings
 

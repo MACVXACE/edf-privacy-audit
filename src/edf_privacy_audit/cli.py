@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,8 @@ from pathlib import Path
 from . import __version__
 from .databom import generate_databom, write_databom
 from .scanner import ScanReport, scan_file
+
+REDACTED = "<redacted>"
 
 
 def _collect_targets(paths: list[str]) -> list[Path]:
@@ -21,6 +24,11 @@ def _collect_targets(paths: list[str]) -> list[Path]:
         else:
             targets.append(p)
     return targets
+
+
+def _redact(report: ScanReport) -> ScanReport:
+    findings = tuple(dataclasses.replace(f, sample=REDACTED if f.sample else "") for f in report.findings)
+    return dataclasses.replace(report, findings=findings)
 
 
 def _format_human(reports: list[ScanReport]) -> str:
@@ -48,6 +56,9 @@ def _run_scan(args: argparse.Namespace) -> int:
         except (OSError, ValueError) as exc:
             print(f"ERROR scanning {t}: {exc}", file=sys.stderr)
             return 2
+
+    if args.redact:
+        reports = [_redact(r) for r in reports]
 
     if args.as_json:
         payload = {
@@ -114,6 +125,11 @@ def main(argv: list[str] | None = None) -> int:
         "--strict",
         action="store_true",
         help="Exit with code 1 if any privacy finding is detected (for CI pipelines).",
+    )
+    scan_p.add_argument(
+        "--redact",
+        action="store_true",
+        help="Replace each finding's raw header/annotation sample with <redacted> (keeps PHI out of CI logs).",
     )
 
     bom_p = sub.add_parser(

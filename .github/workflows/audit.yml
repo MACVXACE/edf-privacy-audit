@@ -23,6 +23,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Unit tests (scanner, CLI, DataBOM)
+        run: |
+          "${{ steps.py.outputs.python-path }}" -m venv .venv-test
+          .venv-test/bin/pip install -q -e ".[test]"
+          .venv-test/bin/python -m pytest -v tests/
+
       # setup -> generate -> load gate -> run anonymizers -> scan -> report -> verify_report.py
       - name: make audit
         run: make audit PYTHON="${{ steps.py.outputs.python-path }}" PYTHON_TOOLS="${{ steps.py.outputs.python-path }}"

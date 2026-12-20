@@ -1,28 +1,74 @@
 # EDF privacy-leak audit
 
-A reproducible, local test of whether common EDF/EDF+/BDF+ anonymizers remove identifying text
-from **every** place the format can hold it, not just the main header.
+**In plain English:** EEG files in the EDF/EDF+/BDF format can hold names, birthdates and clinical notes in
+several places besides the main header: signal headers and annotation text. This repository plants unique marker
+strings ("canaries") in each of those places in 6 synthetic files. It then runs 7 open-source anonymization
+tools on them with default settings and checks, byte by byte, which markers survive. It also ships
+`edf-privacy-audit`, a zero-dependency scanner for your own files.
 
-Audits 7 open-source EEG tools in CI (`ubuntu-latest`, `macos-latest`) and tracks the resulting upstream PRs and bug reports under [Upstream activity](#upstream-activity).
+**Verified synthetic result** (from the CI-checked [Results](#results) below):
 
-> **Non-claims and scope limitations**
->
-> - **Synthetic data only.** Inputs are 6 small files built by a stdlib-only generator. Nothing here
->   describes any real patient, dataset, institution or deployment.
-> - **"Leaked" is a byte-level fact only.** It means a planted `ZQ`+10-char canary was found in a tool's output
->   (case-insensitive; ASCII, UTF-8 and Latin-1 decodes). It is not a claim that a tool is misdocumented.
->   Several tools state their header-only scope in their own source (quoted in the report).
-> - **Default settings, pinned versions, checked in CI.** CI (`.github/workflows/audit.yml`) re-runs `make audit` on
->   ubuntu-latest and macos-latest with CPython 3.12 and fails unless every per-run result matches the committed
->   `results/audit_results.json`. `clean_eeg` needs a subject name and headless flags to run at all; its two
->   configurations are listed under [Method](#method). Not tested: other non-default options, other versions, GUI or
->   binary builds, the Prerau MATLAB function (`NOT_EXECUTED_LOCALLY`: no MATLAB or Octave), PHI that is encoded,
->   split or in UTF-16, PHI inside signal samples, and re-identification risk.
-> - **`signal_sha256` compares raw bytes, not physiology.** It covers non-annotation sample bytes only. A
->   mismatch means re-encoding, not proof of damage. `mne_anonymize_export` re-encodes every signal by design
->   (`export_raw` writes samples from floating-point data), so its `no` is expected.
-> - **No hand-entered results.** Every count below is written by `audit/check_leaks.py` from outputs produced
->   on the run, then re-derived by `audit/verify_report.py`. `make audit` fails on any mismatch.
+- Annotation canaries leaked in **24 of 26** executed runs across 8 tool configurations of 7 tools.
+- `mne-bids` copied annotation text into a plain-text `*_events.tsv` sidecar in 4 of 4 runs.
+- The Prerau Python `edf_deidentify` corrupts BDF+C input: it drops the BDF version marker and writes 24-bit data
+  under a 16-bit `.edf` header.
+
+Findings were reported upstream; see [Upstream activity](#upstream-activity).
+
+<details>
+<summary><b>Non-claims and scope limitations</b> (leak tests use synthetic data only; the OpenNeuro census reads public headers with zero retention)</summary>
+
+- **Leak tests use synthetic data only.** Inputs are 6 small files built by a stdlib-only generator. No leak-test
+  result describes any real patient, dataset, institution or deployment.
+- **The v2.0.0 OpenNeuro census reads public headers with zero retention.** It range-reads only the first bytes of
+  public OpenNeuro files, classifies them in memory and stores aggregate counts only: no dataset IDs, file names or
+  raw header text. Its counts measure unmasked patterns (BIDS allows date shifting and synthetic placeholders),
+  not confirmed PHI.
+- **"Leaked" is a byte-level fact only.** It means a planted `ZQ`+10-char canary was found in a tool's output
+  (case-insensitive; ASCII, UTF-8 and Latin-1 decodes). It is not a claim that a tool is misdocumented.
+  Several tools state their header-only scope in their own source (quoted in the report).
+- **Default settings, pinned versions, checked in CI.** CI (`.github/workflows/audit.yml`) re-runs `make audit` on
+  ubuntu-latest and macos-latest with CPython 3.12 and fails unless every per-run result matches the committed
+  `results/audit_results.json`. `clean_eeg` needs a subject name and headless flags to run at all; its two
+  configurations are listed under [Method](#method). Not tested: other non-default options, other versions, GUI or
+  binary builds, the Prerau MATLAB function (`NOT_EXECUTED_LOCALLY`: no MATLAB or Octave), PHI that is encoded,
+  split or in UTF-16, PHI inside signal samples, and re-identification risk.
+- **`signal_sha256` compares raw bytes, not physiology.** It covers non-annotation sample bytes only. A
+  mismatch means re-encoding, not proof of damage. `mne_anonymize_export` re-encodes every signal by design
+  (`export_raw` writes samples from floating-point data), so its `no` is expected.
+- **No hand-entered results.** Every count in [Results](#results) is written by `audit/check_leaks.py` from outputs
+  produced on the run, then re-derived by `audit/verify_report.py`. `make audit` fails on any mismatch.
+
+</details>
+
+## Scan your own files
+
+```sh
+pip install edf-privacy-audit
+edf-privacy-audit scan data/ --strict --redact          # add --json for machine-readable output
+```
+
+```
+[4 FINDING(S)] data/sub-01_eeg.edf (EDF+, 2 signals, 1 records)
+  - [HIGH] main_header.patient (PATIENT_ID_NOT_SCRUBBED): Local patient identification field contains non-placeholder tokens. | sample='<redacted>'
+  - [HIGH] main_header.recording (RECORDING_ID_NOT_SCRUBBED): Recording Startdate subfield contains a real date or un-scrubbed tokens. | sample='<redacted>'
+  - [HIGH] main_header.startdate (REAL_STARTDATE): Header startdate is not a standard anonymized sentinel (valid calendar date). | sample='<redacted>'
+  - [HIGH] tal_annotations (NON_EMPTY_TAL_ANNOTATIONS): Found 1 non-empty annotation(s) (1 unique) in EDF/BDF Annotations channel; inspect for clinical free-text PHI. | sample='<redacted>'
+[CLEAN] data/sub-02_eeg.edf (EDF+, 2 signals, 1 records)
+```
+
+Without `--redact`, each finding's `sample` shows the raw text that triggered it, which may itself be PHI. Keep
+`--redact` on in shared CI logs.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Scan finished: no findings, or findings without `--strict` |
+| `1` | `--strict` and at least one finding |
+| `2` | No `.edf`/`.bdf` file found, or a file could not be read or parsed |
+
+`--redact` and the signal-header checks are not yet on PyPI (see [`CHANGELOG.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/CHANGELOG.md)); until the
+next release, install from source with `pip install git+https://github.com/MACVXACE/edf-privacy-audit`. Python API:
+[`docs/api.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/docs/api.md).
 
 ## Reproduce
 
@@ -78,7 +124,7 @@ fetched, never vendored. What was read before running it:
 `Sleep stage W` and `Seizure` kept in all 41 completed runs (in the output file, or in the annotations sidecar
 `clean_eeg` writes): yes. `ERROR` = the tool stopped with an error; `QUARANTINED` = it exited 0 but moved
 its output to `quarantine/`. Per-run locations, signal hashes, reload status and side effects:
-[`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md).
+[`results/LEAK_AUDIT_REPORT.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/LEAK_AUDIT_REPORT.md).
 
 ### Key empirical findings
 
@@ -105,8 +151,8 @@ its output to `quarantine/`. Per-run locations, signal hashes, reload status and
 
 Full per-run detail (byte offsets mapped to header fields or TAL records, signal hashes, reload status, tool
 warnings, quoted source lines, real PhysioNet header dates):
-[`results/LEAK_AUDIT_REPORT.md`](results/LEAK_AUDIT_REPORT.md) and the machine-readable
-[`results/audit_results.json`](results/audit_results.json).
+[`results/LEAK_AUDIT_REPORT.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/LEAK_AUDIT_REPORT.md) and the machine-readable
+[`results/audit_results.json`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/audit_results.json).
 
 ## Prior art and upstream status
 
@@ -190,16 +236,33 @@ Fetched at setup time under its own licence and not redistributed here:
 
 ## Upstream activity
 
-Findings from this audit reported or contributed upstream (as of 2026-12-09):
+Findings from this audit reported or contributed upstream (as of 2026-12-20):
 
 | Repository | Item | Type | Summary | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `the-siesta-group/edfio` | [#121](https://github.com/the-siesta-group/edfio/pull/121) | PR (Docs) | Document fields left unmodified by `Edf.anonymize` (annotations and signal header fields) | Open (CI passed, awaiting review) |
-| `mne-tools/mne-python` | [#14673](https://github.com/mne-tools/mne-python/pull/14673) | PR (Docs) | Clarify that `anonymize` / `anonymize_info` do not modify annotation descriptions | Open (13/13 CI checks passed, awaiting review) |
-| `mne-tools/mne-python` | [#13429](https://github.com/mne-tools/mne-python/issues/13429) | Issue (Repro) | Minimal `EDF+D` acquisition-gap reproduction; tested by contributor against [#14659](https://github.com/mne-tools/mne-python/pull/14659) | Open (repro verified on import) |
-| `mne-tools/mne-bids` | [#1745](https://github.com/mne-tools/mne-bids/issues/1745) | Issue | `write_raw_bids(anonymize=...)` retains annotation text in `*_events.tsv` and output EDF/BDF | Open |
+| `the-siesta-group/edfio` | [#121](https://github.com/the-siesta-group/edfio/pull/121) | PR (Docs) | Document fields left unmodified by `Edf.anonymize` (annotations and signal header fields) | Merged (2026-12-14) |
+| `mne-tools/mne-python` | [#14673](https://github.com/mne-tools/mne-python/pull/14673) | PR (Docs) | Clarify that `anonymize` / `anonymize_info` do not modify annotation descriptions | Merged (2026-12-17) |
+| `mne-tools/mne-bids` | [#1745](https://github.com/mne-tools/mne-bids/issues/1745) | Issue | `write_raw_bids(anonymize=...)` retains annotation text in `*_events.tsv` and output EDF/BDF | Open (PR [#1766](https://github.com/mne-tools/mne-bids/pull/1766) submitted 2026-12-20) |
+| `mne-tools/mne-python` | [#13429](https://github.com/mne-tools/mne-python/issues/13429) | Issue (Repro) | Minimal `EDF+D` acquisition-gap reproduction; tested by contributor against [#14659](https://github.com/mne-tools/mne-python/pull/14659) | Open |
 | `preraulab/EDF_deidentify_toolbox` | [#5](https://github.com/preraulab/EDF_deidentify_toolbox/issues/5) | Issue | `edf_deidentify` corrupts BDF files (overwrites BDF version marker and saves as `.edf`) | Open |
 | `Riley16/clean_eeg` | [#1](https://github.com/Riley16/clean_eeg/issues/1) | Issue | Log scrubbing misses underscore-joined `--middle_name` values due to `\b` word-boundary regex | Open |
+
+Separately, [`mne-tools/mne-bids#1749`](https://github.com/mne-tools/mne-bids/pull/1749) (only resolve `.fif`
+symlinks whose target keeps the `.fif` extension; not an audit finding) was merged on 2026-12-10.
+
+## Responsible disclosure
+
+- Tool findings come from synthetic files only and were reported to each maintainer as a public issue or PR (table
+  above) after reading the relevant source.
+- The OpenNeuro census uses zero-retention header reads only: HTTP Range requests for the first 256 bytes of
+  EDF/BDF files and the first 8 KiB of `.vmrk` and `*_scans.tsv` files, at most 5 files per format per dataset.
+  Classification happens in memory. Only aggregate counts are written; no dataset IDs, file names or raw header
+  text. These aggregate, zero-retention findings were sent privately to the OpenNeuro Helpdesk on 2026-12-15
+  (Ticket #13183); the note is in
+  [`docs/openneuro_disclosure_draft.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/docs/openneuro_disclosure_draft.md).
+- If this tool flags PHI in someone else's public dataset, do not post details in a public issue. Contact the
+  dataset host privately. To report a vulnerability in this tool, see
+  [`SECURITY.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/SECURITY.md).
 
 ## v2.0.0: CycloneDX 1.7 DataBOM, GitHub Action & OpenNeuro Census
 
@@ -223,7 +286,10 @@ The emitted JSON manifest is validated with **0 schema errors** against OWASP `b
     strict: "true"
 ```
 
-### OpenNeuro 560-Dataset Binary-Layer Census (Aggregate, Zero-Retention)
+### OpenNeuro census (aggregate, zero-retention): 560 EEG/iEEG datasets listed; 150 with EDF/BDF (731 files, 22 fetch errors), 161 with BrainVision (755 `.vmrk`), 154 `scans.tsv`
+
+The 22 fetch errors are failed range requests across all three file types; failed files are not counted. 156
+datasets list a `*_scans.tsv`; 154 were classified, and fetching the other 2 failed.
 
 | Audit Surface | Datasets | Files |
 | :--- | :---: | :---: |
@@ -235,4 +301,11 @@ The emitted JSON manifest is validated with **0 schema errors** against OWASP `b
 | BrainVision `.vmrk` `Comment` marker | — | 85 / 755 (11.3%) |
 | BIDS `*_scans.tsv` unmasked ISO `acq_time` | 0 / 154 (0.0%) | — |
 
-Full aggregate JSON: [`results/openneuro_census_summary.json`](results/openneuro_census_summary.json) · Empirical preprint draft: [`paper/main.tex`](paper/main.tex)
+Full aggregate JSON: [`results/openneuro_census_summary.json`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/openneuro_census_summary.json) · Empirical preprint draft: [`paper/main.tex`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/paper/main.tex)
+
+## Getting help
+
+- Questions, bugs and feature requests: [open an issue](https://github.com/MACVXACE/edf-privacy-audit/issues).
+- Security issues, or PHI found with this tool: see [`SECURITY.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/SECURITY.md); do not post it publicly.
+- Python API: [`docs/api.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/docs/api.md). Release notes: [`CHANGELOG.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/CHANGELOG.md).
+  Contributing: [`CONTRIBUTING.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/CONTRIBUTING.md). Citation: [`CITATION.cff`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/CITATION.cff).

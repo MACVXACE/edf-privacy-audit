@@ -27,6 +27,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.optional-dependencies]
+test = ["pytest"]
+
 [project.urls]
 Homepage = "https://github.com/MACVXACE/edf-privacy-audit"
 Repository = "https://github.com/MACVXACE/edf-privacy-audit"

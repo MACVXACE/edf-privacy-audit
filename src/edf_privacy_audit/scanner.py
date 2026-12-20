@@ -24,10 +24,28 @@ SAFE_PLACEHOLDER_TOKENS = {"x", "xx", "xxx", "xxxx", "0", "00", "anonymized", "a
 SAFE_STARTDATES = {"01.01.85", "01.01.00", "00.00.00", "xx.xx.xx", "XX.XX.XX", ""}
 SAFE_RESERVED = {"", "EDF+C", "EDF+D", "24BIT"}
 MONTHS = {"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"}
+SIG_TEXT_FIELDS = ("label", "transducer", "prefiltering")
+DATE_LIKE_RE = re.compile(
+    r"\b\d{1,2}-(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)-\d{4}\b"  # EDF+ 14-MAY-1989
+    r"|\b\d{2}\.\d{2}\.\d{2}(?:\d{2})?\b"  # 12.11.24 / 12.11.2024
+    r"|\b(?:19|20)\d{2}-\d{2}-\d{2}\b",  # ISO 2024-11-12
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
 class Finding:
+    """One potential privacy leak found in a file.
+
+    Attributes:
+        severity: ``"high"`` or ``"medium"``.
+        location: Where the text was found, e.g. ``"main_header.patient"`` or ``"tal_annotations"``.
+        code: Stable machine-readable identifier, e.g. ``"REAL_STARTDATE"``.
+        message: Human-readable explanation. Never contains raw header or annotation text.
+        sample: Truncated raw text that triggered the finding. It may itself be PHI; use
+            ``edf-privacy-audit scan --redact`` to keep it out of logs.
+    """
+
     severity: str
     location: str
     code: str
@@ -40,6 +58,17 @@ class Finding:
 
 @dataclass(frozen=True)
 class ScanReport:
+    """Result of scanning one EDF/EDF+/BDF file with :func:`scan_file`.
+
+    Attributes:
+        path: Path of the scanned file, as given.
+        format: ``"EDF"`` or ``"BDF"``.
+        is_plus: True for EDF+/BDF+ (reserved field starts with ``EDF+C``/``EDF+D``/``BDF+C``/``BDF+D``).
+        n_signals: Number of signals in the header, including annotation signals.
+        n_records: Number of complete data records present in the file.
+        findings: Potential privacy leaks; empty when the file looks clean.
+    """
+
     path: str
     format: str
     is_plus: bool
@@ -110,6 +139,7 @@ def _parse_layout(b: bytes) -> dict:
         "nrec": nrec,
         "bps": bps,
         "labels": fields["label"],
+        "sig_text": {name: fields[name] for name in (*SIG_TEXT_FIELDS, "reserved")},
         "nsamp": nsamp,
         "rec_size": rec_size,
         "patient": b[8:88].decode("latin-1").rstrip(),
@@ -145,6 +175,23 @@ def _extract_tal_descriptions(b: bytes, layout: dict) -> list[tuple[int, str]]:
 
 
 def scan_file(path: str | Path) -> ScanReport:
+    """Scan one EDF/EDF+/BDF file for identifying text left in its header or annotations.
+
+    Checks the main header (patient, recording, startdate, reserved), the signal headers
+    (blank per-signal reserved field; date-like text in label, transducer or prefiltering)
+    and every TAL annotation in ``EDF Annotations``/``BDF Annotations`` signals. The file is
+    read into memory and never modified. Signal samples are not inspected.
+
+    Args:
+        path: Path to a ``.edf`` or ``.bdf`` file.
+
+    Returns:
+        A :class:`ScanReport`; ``report.has_findings`` is False when nothing was flagged.
+
+    Raises:
+        OSError: The file cannot be read.
+        ValueError: The header is truncated or cannot be parsed as EDF/BDF.
+    """
     p = Path(path)
     raw = p.read_bytes()
     L = _parse_layout(raw)
@@ -169,7 +216,7 @@ def scan_file(path: str | Path) -> ScanReport:
         if len(tokens) >= 2 and tokens[0] == "Startdate":
             m = re.fullmatch(r"(\d\d)-([A-Z]{3})-(\d{4})", tokens[1])
             if m and m.group(2) in MONTHS and tokens[1] != "01-JAN-1985":
-                detail = f"Recording Startdate subfield contains a real date ({tokens[1]}) or un-scrubbed tokens."
+                detail = "Recording Startdate subfield contains a real date or un-scrubbed tokens."
         findings.append(
             Finding(
                 severity="high",
@@ -188,7 +235,8 @@ def scan_file(path: str | Path) -> ScanReport:
             d, mo, yy = map(int, m.groups())
             year = 1900 + yy if yy >= 85 else 2000 + yy
             try:
-                parsed = f" ({datetime.date(year, mo, d).isoformat()})"
+                datetime.date(year, mo, d)
+                parsed = " (valid calendar date)"
             except ValueError:
                 parsed = " (invalid calendar date)"
         findings.append(
@@ -209,6 +257,45 @@ def scan_file(path: str | Path) -> ScanReport:
                 code="NONSTANDARD_RESERVED",
                 message="Main header reserved field contains unexpected free text.",
                 sample=L["reserved"][:44],
+            )
+        )
+
+    sig = L["sig_text"]
+    reserved_idx = [i for i, v in enumerate(sig["reserved"]) if v]
+    if reserved_idx:
+        values = list(dict.fromkeys(sig["reserved"][i] for i in reserved_idx))
+        findings.append(
+            Finding(
+                severity="medium",
+                location="signal_header.reserved",
+                code="NONSTANDARD_SIGNAL_RESERVED",
+                message=(
+                    f"Per-signal reserved field is not blank in {len(reserved_idx)} signal(s) "
+                    f"(index {', '.join(map(str, reserved_idx))})."
+                ),
+                sample="; ".join(values)[:160],
+            )
+        )
+
+    dated = [
+        (name, i, v)
+        for name in SIG_TEXT_FIELDS
+        for i, v in enumerate(sig[name])
+        if DATE_LIKE_RE.search(v)
+    ]
+    if dated:
+        values = list(dict.fromkeys(v for _, _, v in dated))
+        findings.append(
+            Finding(
+                severity="high",
+                location="signal_header.text",
+                code="SIGNAL_HEADER_DATE",
+                message=(
+                    "Date-like text in signal header field(s): "
+                    + ", ".join(f"{name}[{i}]" for name, i, _ in dated)
+                    + "."
+                ),
+                sample="; ".join(values)[:160],
             )
         )
 

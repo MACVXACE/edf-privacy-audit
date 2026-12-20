@@ -66,8 +66,7 @@ Without `--redact`, each finding's `sample` shows the raw text that triggered it
 | `1` | `--strict` and at least one finding |
 | `2` | No `.edf`/`.bdf` file found, or a file could not be read or parsed |
 
-`--redact` and the signal-header checks are not yet on PyPI (see [`CHANGELOG.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/CHANGELOG.md)); until the
-next release, install from source with `pip install git+https://github.com/MACVXACE/edf-privacy-audit`. Python API:
+Python API:
 [`docs/api.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/docs/api.md).
 
 ## Reproduce

@@ -6,7 +6,8 @@ source that is not part of one of those strings, or of a short list of fixed ter
 So a changed number, and a new number nobody traced, both fail.
 
 Also checked: banned claims, OpenNeuro dataset IDs, unresolved references, the MD5 of main.tex stamped into the PDF
-(the PDF was built from exactly this source), and the scans.tsv row in README.md.
+(the PDF was built from exactly this source), the scans.tsv row in README.md, and the correction above the
+withdrawn scans.tsv line in docs/openneuro_disclosure_draft.md.
 
 Usage: python scripts/verify_paper.py [--tex FILE] [--pdf FILE]     (needs pypdf: pip install -e ".[test]")
 """
@@ -276,6 +277,15 @@ def check_readme(text: str) -> list[str]:
     return errs + (["README.md: false scans.tsv zero"] if re.search(r"(?<!\d)0\s*(?:/|of)\s*154", text) else [])
 
 
+def check_disclosure(text: str) -> list[str]:
+    """The note sent to OpenNeuro keeps its withdrawn scans.tsv zero only below the dated correction."""
+    zero = re.search(r"(?<!\d)0\s*(?:/|of)\s*154", text)
+    banner = text.find("**Correction, 2026-12-25.**")
+    if zero and not 0 <= banner < zero.start():
+        return ["docs/openneuro_disclosure_draft.md: scans.tsv zero without the correction above it"]
+    return []
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--tex", type=Path, default=ROOT / "paper" / "main.tex")
@@ -283,6 +293,7 @@ def main() -> int:
     a = ap.parse_args()
     text, stamp = pdf_text(a.pdf)
     errs = check_tex(a.tex.read_text()) + check_pdf_text(text) + check_readme((ROOT / "README.md").read_text())
+    errs += check_disclosure((ROOT / "docs" / "openneuro_disclosure_draft.md").read_text())
     if hashlib.md5(a.tex.read_bytes()).hexdigest() not in stamp.lower():
         errs.append("main.pdf was not built from this main.tex (MD5 stamp differs)")
     for e in errs:

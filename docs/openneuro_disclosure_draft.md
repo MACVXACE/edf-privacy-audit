@@ -1,3 +1,11 @@
+> **Correction, 2026-12-25.** The `*_scans.tsv` line in the note below ("0 / 154 (0.0%) contained unmasked ISO
+> acq_time values") is withdrawn. The census-v1 date pattern ends in a `\b` word boundary, so it cannot match the
+> BIDS `acq_time` form `2024-03-15T09:30:00`, and `acq_time` masking was never measured. For the 154 classified
+> `*_scans.tsv` files the census recorded 125 with an `acq_time` column and no match (masked or real dates), 28 with
+> no `acq_time` column and 1 empty or header-only (`results/openneuro_census_summary.json`). The EDF/BDF and
+> BrainVision counts are unchanged. This correction was sent to OpenNeuro on Ticket #13183 on 2026-12-25. The note
+> below is kept as sent on 2026-12-15.
+
 # Private Responsible Disclosure — OpenNeuro / Stanford CRN
 
 - **Target:** OpenNeuro / Stanford Center for Reproducible Neuroscience (CRN) (`openneuro@zammad.com`)

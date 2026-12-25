@@ -84,3 +84,11 @@ def test_readme_zero_is_rejected() -> None:
     text = (ROOT / "README.md").read_text()
     assert vp.check_readme(text) == []
     assert vp.check_readme(text.replace("125 / 28 / 1 of 154", "0 / 154"))
+
+
+def test_disclosure_needs_correction_above_withdrawn_zero() -> None:
+    note = (ROOT / "docs" / "openneuro_disclosure_draft.md").read_text()
+    assert vp.check_disclosure(note) == []
+    stripped = note[note.index("# Private Responsible Disclosure"):]
+    expected = "docs/openneuro_disclosure_draft.md: scans.tsv zero without the correction above it"
+    assert vp.check_disclosure(stripped) == [expected]

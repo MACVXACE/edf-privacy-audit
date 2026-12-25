@@ -290,7 +290,7 @@ Fetched at setup time under its own licence and not redistributed here:
 
 ## Upstream activity
 
-Findings from this audit reported or contributed upstream (as of 2026-12-20):
+Findings from this audit reported or contributed upstream (as of 2026-12-25):
 
 | Repository | Item | Type | Summary | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -315,16 +315,18 @@ symlinks whose target keeps the `.fif` extension; not an audit finding) was merg
   text. These aggregate, zero-retention findings were sent privately to the OpenNeuro Helpdesk on 2026-12-15
   (Ticket #13183); the note is in
   [`docs/openneuro_disclosure_draft.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/docs/openneuro_disclosure_draft.md).
+  Its `*_scans.tsv` line is withdrawn; a correction was sent on the same ticket on 2026-12-25 and is dated at the
+  top of that file.
 - If this tool flags PHI in someone else's public dataset, do not post details in a public issue. Contact the
   dataset host privately. To report a vulnerability in this tool, see
   [`SECURITY.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/SECURITY.md).
 
-## v2.0.0: CycloneDX 1.7 DataBOM, GitHub Action & OpenNeuro Census
+## CycloneDX 1.7 DataBOM, GitHub Action and OpenNeuro census (since v2.0.0)
 
 ### Install & Emit a CycloneDX 1.7 DataBOM
 
 ```bash
-pip install "edf-privacy-audit>=2.0.0"
+pip install "edf-privacy-audit>=2.1.0"
 edf-privacy-audit databom /path/to/bids_dataset -o databom.cdx.json --strict
 ```
 
@@ -334,7 +336,7 @@ The emitted JSON manifest is validated with **0 schema errors** against OWASP `b
 
 ```yaml
 - name: Electrophysiology Binary Privacy Gate
-  uses: MACVXACE/edf-privacy-audit@v2.0.0
+  uses: MACVXACE/edf-privacy-audit@v2.1.0
   with:
     path: "."
     output: "databom.cdx.json"

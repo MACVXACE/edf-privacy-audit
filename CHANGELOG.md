@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `scripts/verify_paper.py` and `tests/test_verify_paper.py`: rebuild every number in `paper/main.tex` and
+  `paper/main.pdf` from the committed results, and fail on a changed or untraced number.
+
+### Fixed
+
+- `paper/`: rewritten for v2.1.0. The v2.0.0 manuscript presented the `*_scans.tsv` `acq_time` check as a measured
+  zero; the census-v1 pattern could not match BIDS date-times, so that result is withdrawn. The sampling
+  description and the figure caption are corrected.
+- `README.md` and the web census tab show the recorded `*_scans.tsv` breakdown instead of a zero count.
+
 ## [2.1.0] - 2026-12-25
 
 ### Added

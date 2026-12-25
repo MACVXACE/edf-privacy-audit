@@ -309,7 +309,8 @@ symlinks whose target keeps the `.fif` extension; not an audit finding) was merg
 - Tool findings come from synthetic files only and were reported to each maintainer as a public issue or PR (table
   above) after reading the relevant source.
 - The OpenNeuro census uses zero-retention header reads only: HTTP Range requests for the first 256 bytes of
-  EDF/BDF files and the first 8 KiB of `.vmrk` and `*_scans.tsv` files, at most 5 files per format per dataset.
+  EDF/BDF files and the first 8 KiB of `.vmrk` and `*_scans.tsv` files, at most 5 EDF/BDF and 5 `.vmrk` files and
+  one `*_scans.tsv` per dataset.
   Classification happens in memory. Only aggregate counts are written; no dataset IDs, file names or raw header
   text. These aggregate, zero-retention findings were sent privately to the OpenNeuro Helpdesk on 2026-12-15
   (Ticket #13183); the note is in
@@ -353,13 +354,13 @@ datasets list a `*_scans.tsv`; 154 were classified, and fetching the other 2 fai
 | EDF+ `DD-MMM-YYYY` birthdate pattern | 27 / 150 (18.0%) | 113 / 731 (15.5%) |
 | BrainVision `.vmrk` embedded 14-digit timestamp | 75 / 161 (46.6%) | 371 / 755 (49.1%) |
 | BrainVision `.vmrk` `Comment` marker | — | 85 / 755 (11.3%) |
-| BIDS `*_scans.tsv` unmasked ISO `acq_time` | 0 / 154 (0.0%)† | — |
+| BIDS `*_scans.tsv` `acq_time`, not measured†: column but no match / no column / empty | 125 / 28 / 1 of 154 | — |
 
-† Not a measurement. The census-v1 `*_scans.tsv` check wraps its date pattern in `\b` word boundaries, so it
-cannot match the BIDS `acq_time` form `2024-03-15T09:30:00` (`T` is a word character); only date-only values
-would have been counted. Found on 2026-12-25 by the v2.1.0 parity spec and pinned in
-`tests/test_census_frozen.py`; `databom` (ruleset `epa-2.1`) uses digit lookarounds instead. The published count
-is left as recorded.
+† The census-v1 check wraps its date pattern in `\b` word boundaries, so it cannot match the BIDS `acq_time` form
+`2024-03-15T09:30:00` (`T` is a word character). The 125 datasets with a column and no match may hold masked values
+or real dates. Only the first `*_scans.tsv` of each dataset, and its first 24 data rows, were read. Found on
+2026-12-25 by the v2.1.0 parity spec and pinned in `tests/test_census_frozen.py`; `databom` (ruleset `epa-2.1`)
+uses digit lookarounds instead.
 
 Full aggregate JSON: [`results/openneuro_census_summary.json`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/openneuro_census_summary.json) · Empirical preprint draft: [`paper/main.tex`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/paper/main.tex)
 

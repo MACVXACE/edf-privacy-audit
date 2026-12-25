@@ -40,9 +40,8 @@ export function mountCensus(root: HTMLElement) {
       h("p", { class: "small muted" }, `Census run ${d.census_timestamp_utc}. At most ${d.parameters.files_per_dataset} files per format per dataset were read, so file-level percentages describe that sample, not every file on OpenNeuro. Classified with ruleset census-v1 (the v2.0 DataBOM rules). Patterns measure unmasked-looking values, not confirmed PHI: BIDS allows shifted or synthetic dates.`)),
     h("section", { class: "panel" }, h("h2", {}, "BIDS *_scans.tsv acq_time"),
       h("div", { class: "warn" }, h("strong", {}, "Not a measurement. "),
-        "The census-v1 check wraps its date pattern in \\b word boundaries, so it can never match the BIDS acq_time form 2024-03-15T09:30:00 ('T' is a word character). The has-ISO count below is therefore not evidence that acq_time values were masked. Found 2026-12-25 by the v2.1 parity spec; fixed in ruleset epa-2.1; the published census is unchanged."),
-      h("table", {}, h("tbody", {}, ...Object.entries(s).map(([k, n]) => h("tr", {}, h("td", { class: "mono small" }, k), h("td", { class: "mono" }, `${n}/${sTotal}`))),
-        h("tr", {}, h("td", { class: "mono small" }, "has_iso_acq_time (census-v1)"), h("td", { class: "mono" }, `${s.has_iso_acq_time ?? 0}/${sTotal}`))))),
+        "The census-v1 check wraps its date pattern in \\b word boundaries, so it can never match the BIDS acq_time form 2024-03-15T09:30:00 ('T' is a word character). Datasets with an acq_time column and no match may hold masked values or real dates. Found 2026-12-25 by the v2.1 parity spec; fixed in ruleset epa-2.1; the published census is unchanged."),
+      h("table", {}, h("tbody", {}, ...Object.entries(s).map(([k, n]) => h("tr", {}, h("td", { class: "mono small" }, k), h("td", { class: "mono" }, `${n}/${sTotal}`)))))),
     h("section", { class: "panel" }, h("h2", {}, "Method and responsible disclosure"),
       h("ul", { class: "small" },
         h("li", {}, "HTTP Range reads only: the first 256 bytes of EDF/BDF files and the first 8 KiB of .vmrk and *_scans.tsv files."),
@@ -51,6 +50,6 @@ export function mountCensus(root: HTMLElement) {
     h("section", { class: "panel" }, h("h2", {}, "Run the same checks on your data"),
       h("pre", { class: "snip" }, "pip install edf-privacy-audit\nedf-privacy-audit scan --strict --redact path/to/bids/\nedf-privacy-audit databom path/to/bids/ -o databom.cdx.json --strict --redact-paths"),
       h("pre", { class: "snip" }, "# .github/workflows/privacy.yml\n- uses: MACVXACE/edf-privacy-audit@v2.1.0\n  with:\n    path: bids/\n    strict: \"true\"\n    redact-paths: \"true\""),
-      h("p", { class: "small muted" }, "scrub, --keep-vocab and --redact-paths need v2.1.0 on PyPI and the v2.1.0 tag; until then the latest published release is 2.0.2.")),
+      h("p", { class: "small muted" }, "scrub, --keep-vocab and --redact-paths need v2.1.0 or later.")),
   );
 }

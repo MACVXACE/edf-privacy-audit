@@ -28,7 +28,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest", "jsonschema>=4.18"]
+test = ["pytest", "jsonschema>=4.18", "pypdf>=5"]
 
 [project.urls]
 Homepage = "https://github.com/MACVXACE/edf-privacy-audit"

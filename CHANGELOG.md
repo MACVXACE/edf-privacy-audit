@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [2.1.0] - Unreleased
+## [2.1.0] - 2026-12-25
 
 ### Added
 
@@ -139,6 +139,7 @@ Released to PyPI on 2026-12-14; git tag `v2.0.0`.
   `edf_deidentify`, `edfio`, `mne` export, `mne-bids`) on 6 synthetic EDF+/BDF+ files with planted canaries.
   Includes the load gate, the leak scanner, independent report verification and a PhysioNet real-header check.
 
+[2.1.0]: https://github.com/MACVXACE/edf-privacy-audit/releases/tag/v2.1.0
 [2.0.2]: https://github.com/MACVXACE/edf-privacy-audit/releases/tag/v2.0.2
 [2.0.1]: https://github.com/MACVXACE/edf-privacy-audit/releases/tag/v2.0.1
 [2.0.0]: https://github.com/MACVXACE/edf-privacy-audit/releases/tag/v2.0.0

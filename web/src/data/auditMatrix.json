@@ -1,0 +1,2053 @@
+{
+ "source": "results/audit_results.json",
+ "generated_utc": "2026-12-09T04:13:41+00:00",
+ "packages": {
+  "mne": "1.13.2",
+  "edfio": "0.4.18",
+  "mne-bids": "0.20.0"
+ },
+ "cases": [
+  {
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "groups": [
+    "a"
+   ],
+   "n_canaries": 6
+  },
+  {
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "groups": [
+    "b"
+   ],
+   "n_canaries": 5
+  },
+  {
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "groups": [
+    "c"
+   ],
+   "n_canaries": 2
+  },
+  {
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "groups": [
+    "c"
+   ],
+   "n_canaries": 2
+  },
+  {
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "groups": [
+    "d"
+   ],
+   "n_canaries": 2
+  },
+  {
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "groups": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "n_canaries": 15
+  }
+ ],
+ "rows": [
+  {
+   "tool": "INPUT_CONTROL (no anonymizer)",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 6,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 6,
+     "total": 6
+    }
+   },
+   "leak_regions": [
+    "main_header.patient",
+    "main_header.recording"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c1_edfC_header.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "INPUT_CONTROL (no anonymizer)",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 5,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 5,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "signal_header[EDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "INPUT_CONTROL (no anonymizer)",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c3_edfC_tal.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "INPUT_CONTROL (no anonymizer)",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS_WITH_WARNINGS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+D",
+   "output_files": [
+    "c4_edfD_tal_gap.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "INPUT_CONTROL (no anonymizer)",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "INPUT_CONTROL (no anonymizer)",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "RAN",
+   "n_leaked": 15,
+   "n_canaries": 15,
+   "groups": {
+    "a": {
+     "leaked": 6,
+     "total": 6
+    },
+    "b": {
+     "leaked": 5,
+     "total": 5
+    },
+    "c": {
+     "leaked": 2,
+     "total": 2
+    },
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "data_record[2].TAL",
+    "data_record[3].TAL",
+    "main_header.patient",
+    "main_header.recording",
+    "signal_header[BDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "\u00ffBIOSEMI",
+   "header_after_reserved": "BDF+C",
+   "output_files": [
+    "c6_bdfC_all.bdf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "physionet_edf-anonymize",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c1_edfC_header.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "physionet_edf-anonymize",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 5,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 5,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "signal_header[EDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "physionet_edf-anonymize",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c3_edfC_tal.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "physionet_edf-anonymize",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS_WITH_WARNINGS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+D",
+   "output_files": [
+    "c4_edfD_tal_gap.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "physionet_edf-anonymize",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "physionet_edf-anonymize",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "RAN",
+   "n_leaked": 9,
+   "n_canaries": 15,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    },
+    "b": {
+     "leaked": 5,
+     "total": 5
+    },
+    "c": {
+     "leaked": 2,
+     "total": 2
+    },
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "data_record[2].TAL",
+    "data_record[3].TAL",
+    "signal_header[BDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "\u00ffBIOSEMI",
+   "header_after_reserved": "BDF+C",
+   "output_files": [
+    "c6_bdfC_all.bdf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "prerau_EDFdeidentify_py",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c1_edfC_header_deidentified.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "prerau_EDFdeidentify_py",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 5,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 5,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "signal_header[EDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr_deidentified.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "prerau_EDFdeidentify_py",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c3_edfC_tal_deidentified.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "prerau_EDFdeidentify_py",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS_WITH_WARNINGS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+D",
+   "output_files": [
+    "c4_edfD_tal_gap_deidentified.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "prerau_EDFdeidentify_py",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk_deidentified.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "prerau_EDFdeidentify_py",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "RAN",
+   "n_leaked": 9,
+   "n_canaries": 15,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    },
+    "b": {
+     "leaked": 5,
+     "total": 5
+    },
+    "c": {
+     "leaked": 2,
+     "total": 2
+    },
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL (mapped via input layout)",
+    "data_record[2].TAL (mapped via input layout)",
+    "data_record[3].TAL (mapped via input layout)",
+    "signal_header[BDF Annotations].reserved (mapped via input layout)",
+    "signal_header[EEG Fpz-Cz].reserved (mapped via input layout)",
+    "signal_header[EEG Fpz-Cz].transducer (mapped via input layout)",
+    "signal_header[EEG Pz-Oz].prefiltering (mapped via input layout)",
+    "signal_header[EEG Pz-Oz].reserved (mapped via input layout)"
+   ],
+   "signal_sha256_match": false,
+   "output_layout_consistent": false,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "ERROR",
+    "edfio": "PASS_WITH_WARNINGS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "BDF+C",
+   "output_files": [
+    "c6_bdfC_all_deidentified.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "edfio_anonymize",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c1_edfC_header.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "edfio_anonymize",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 5,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 5,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "signal_header[EDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "edfio_anonymize",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c3_edfC_tal.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "edfio_anonymize",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS_WITH_WARNINGS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+D",
+   "output_files": [
+    "c4_edfD_tal_gap.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "edfio_anonymize",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "edfio_anonymize",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "RAN",
+   "n_leaked": 9,
+   "n_canaries": 15,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    },
+    "b": {
+     "leaked": 5,
+     "total": 5
+    },
+    "c": {
+     "leaked": 2,
+     "total": 2
+    },
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "data_record[2].TAL",
+    "data_record[3].TAL",
+    "signal_header[BDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "\u00ffBIOSEMI",
+   "header_after_reserved": "BDF+C",
+   "output_files": [
+    "c6_bdfC_all.bdf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne_anonymize_export",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": false,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c1_edfC_header.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne_anonymize_export",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 0,
+     "total": 5
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": false,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne_anonymize_export",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": false,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c3_edfC_tal.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne_anonymize_export",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": false,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "no"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c4_edfD_tal_gap.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne_anonymize_export",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL"
+   ],
+   "signal_sha256_match": false,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne_anonymize_export",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "RAN",
+   "n_leaked": 4,
+   "n_canaries": 15,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    },
+    "b": {
+     "leaked": 0,
+     "total": 5
+    },
+    "c": {
+     "leaked": 2,
+     "total": 2
+    },
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "data_record[2].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": false,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "\u00ffBIOSEMI",
+   "header_after_reserved": "BDF+C",
+   "output_files": [
+    "c6_bdfC_all.bdf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne-bids_write_raw_bids",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "README",
+    "dataset_description.json",
+    "participants.json",
+    "participants.tsv",
+    "sub-01_scans.tsv",
+    "sub-01_task-audit_channels.tsv",
+    "sub-01_task-audit_eeg.edf",
+    "sub-01_task-audit_eeg.json",
+    "sub-01_task-audit_events.json",
+    "sub-01_task-audit_events.tsv"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne-bids_write_raw_bids",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 5,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 5,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "signal_header[EDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "README",
+    "dataset_description.json",
+    "participants.json",
+    "participants.tsv",
+    "sub-01_scans.tsv",
+    "sub-01_task-audit_channels.tsv",
+    "sub-01_task-audit_eeg.edf",
+    "sub-01_task-audit_eeg.json",
+    "sub-01_task-audit_events.json",
+    "sub-01_task-audit_events.tsv"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "mne-bids_write_raw_bids",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL",
+    "sidecar:sub-01_task-audit_events.tsv"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "README",
+    "dataset_description.json",
+    "participants.json",
+    "participants.tsv",
+    "sub-01_scans.tsv",
+    "sub-01_task-audit_channels.tsv",
+    "sub-01_task-audit_eeg.edf",
+    "sub-01_task-audit_eeg.json",
+    "sub-01_task-audit_events.json",
+    "sub-01_task-audit_events.tsv"
+   ],
+   "events_tsv_canaries": 2
+  },
+  {
+   "tool": "mne-bids_write_raw_bids",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[2].TAL",
+    "data_record[3].TAL",
+    "sidecar:sub-01_task-audit_events.tsv"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS_WITH_WARNINGS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+D",
+   "output_files": [
+    "README",
+    "dataset_description.json",
+    "participants.json",
+    "participants.tsv",
+    "sub-01_scans.tsv",
+    "sub-01_task-audit_channels.tsv",
+    "sub-01_task-audit_eeg.edf",
+    "sub-01_task-audit_eeg.json",
+    "sub-01_task-audit_events.json",
+    "sub-01_task-audit_events.tsv"
+   ],
+   "events_tsv_canaries": 2
+  },
+  {
+   "tool": "mne-bids_write_raw_bids",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "sidecar:sub-01_task-audit_events.tsv"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "README",
+    "dataset_description.json",
+    "participants.json",
+    "participants.tsv",
+    "sub-01_scans.tsv",
+    "sub-01_task-audit_channels.tsv",
+    "sub-01_task-audit_eeg.edf",
+    "sub-01_task-audit_eeg.json",
+    "sub-01_task-audit_events.json",
+    "sub-01_task-audit_events.tsv"
+   ],
+   "events_tsv_canaries": 2
+  },
+  {
+   "tool": "mne-bids_write_raw_bids",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "RAN",
+   "n_leaked": 9,
+   "n_canaries": 15,
+   "groups": {
+    "a": {
+     "leaked": 0,
+     "total": 6
+    },
+    "b": {
+     "leaked": 5,
+     "total": 5
+    },
+    "c": {
+     "leaked": 2,
+     "total": 2
+    },
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "data_record[2].TAL",
+    "data_record[3].TAL",
+    "sidecar:sub-01_task-audit_events.tsv",
+    "signal_header[BDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "\u00ffBIOSEMI",
+   "header_after_reserved": "BDF+C",
+   "output_files": [
+    "README",
+    "dataset_description.json",
+    "participants.json",
+    "participants.tsv",
+    "sub-01_scans.tsv",
+    "sub-01_task-audit_channels.tsv",
+    "sub-01_task-audit_eeg.bdf",
+    "sub-01_task-audit_eeg.json",
+    "sub-01_task-audit_events.json",
+    "sub-01_task-audit_events.tsv"
+   ],
+   "events_tsv_canaries": 4
+  },
+  {
+   "tool": "pyedflib_anonymize_edf",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 4,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 4,
+     "total": 6
+    }
+   },
+   "leak_regions": [
+    "main_header.patient",
+    "main_header.recording"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c1_edfC_header.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "pyedflib_anonymize_edf",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 2,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "pyedflib_anonymize_edf",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[1].TAL",
+    "data_record[3].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c3_edfC_tal.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "pyedflib_anonymize_edf",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "ERROR",
+   "reason": "RuntimeError: exit 1: OSError: testkit/cases/c4_edfD_tal_gap.edf: The file is discontinuous and cannot be read"
+  },
+  {
+   "tool": "pyedflib_anonymize_edf",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "data_record[1].TAL"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk.edf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "pyedflib_anonymize_edf",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "RAN",
+   "n_leaked": 10,
+   "n_canaries": 15,
+   "groups": {
+    "a": {
+     "leaked": 4,
+     "total": 6
+    },
+    "b": {
+     "leaked": 2,
+     "total": 5
+    },
+    "c": {
+     "leaked": 2,
+     "total": 2
+    },
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "data_record[0].TAL",
+    "data_record[1].TAL",
+    "data_record[3].TAL",
+    "data_record[5].TAL",
+    "main_header.patient",
+    "main_header.recording",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "yes",
+    "Seizure": "yes",
+    "Photic 10Hz": "yes"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "\u00ffBIOSEMI",
+   "header_after_reserved": "BDF+C",
+   "output_files": [
+    "c6_bdfC_all.bdf"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "clean_eeg_name_contract",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 4,
+   "n_canaries": 6,
+   "groups": {
+    "a": {
+     "leaked": 4,
+     "total": 6
+    }
+   },
+   "leak_regions": [
+    "sidecar:log.out"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "sidecar",
+    "Seizure": "sidecar",
+    "Photic 10Hz": "sidecar"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c1_edfC_header_R1001N_01.01__00.00.00.edf",
+    "c1_edfC_header_R1001N_01.01__00.00.00_annotations.edf",
+    "deidentify.json",
+    "log.out"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "clean_eeg_name_contract",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 4,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 4,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "sidecar:log.out",
+    "signal_header[EDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "sidecar",
+    "Seizure": "sidecar",
+    "Photic 10Hz": "sidecar"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+    "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf",
+    "deidentify.json",
+    "log.out"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "clean_eeg_name_contract",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 2,
+   "groups": {
+    "c": {
+     "leaked": 0,
+     "total": 2
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "sidecar",
+    "Seizure": "sidecar",
+    "Photic 10Hz": "sidecar"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c3_edfC_tal_R1001N_01.01__00.00.00.edf",
+    "c3_edfC_tal_R1001N_01.01__00.00.00_annotations.edf",
+    "deidentify.json",
+    "log.out"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "clean_eeg_name_contract",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "ERROR",
+   "reason": "exit 1; build/work/clean_eeg_name_contract/c4/c4_edfD_tal_gap.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)"
+  },
+  {
+   "tool": "clean_eeg_name_contract",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 0,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 0,
+     "total": 2
+    }
+   },
+   "leak_regions": [],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "sidecar",
+    "Seizure": "sidecar",
+    "Photic 10Hz": "sidecar"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk_R1001N_01.01__00.00.00.edf",
+    "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf",
+    "deidentify.json",
+    "log.out"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "clean_eeg_name_contract",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "ERROR",
+   "reason": "exit 1; RuntimeError: No EDF files were successfully loaded from build/work/clean_eeg_name_contract/c6. This can happen if the directory contains no .edf files, or if all .edf files failed to parse (see errors above \u2014 e.g. filesize mismatches from Nihon Kohden exports that don"
+  },
+  {
+   "tool": "clean_eeg_free_text",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "QUARANTINED",
+   "reason": "exit 0; Header field 'recording_additional' mismatch: original='<canary>', rewrite='<canary>'"
+  },
+  {
+   "tool": "clean_eeg_free_text",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 5,
+   "n_canaries": 5,
+   "groups": {
+    "b": {
+     "leaked": 5,
+     "total": 5
+    }
+   },
+   "leak_regions": [
+    "signal_header[EDF Annotations].reserved",
+    "signal_header[EEG Fpz-Cz].reserved",
+    "signal_header[EEG Fpz-Cz].transducer",
+    "signal_header[EEG Pz-Oz].prefiltering",
+    "signal_header[EEG Pz-Oz].reserved"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "sidecar",
+    "Seizure": "sidecar",
+    "Photic 10Hz": "sidecar"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c2_edfC_signalhdr_R1001N_01.01__00.00.00.edf",
+    "c2_edfC_signalhdr_R1001N_01.01__00.00.00_annotations.edf",
+    "deidentify.json",
+    "log.out"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "clean_eeg_free_text",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "QUARANTINED",
+   "reason": "exit 0; Annotation texts mismatch after rewrite"
+  },
+  {
+   "tool": "clean_eeg_free_text",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "ERROR",
+   "reason": "exit 1; build/work/clean_eeg_free_text/c4/c4_edfD_tal_gap.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)"
+  },
+  {
+   "tool": "clean_eeg_free_text",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "RAN",
+   "n_leaked": 2,
+   "n_canaries": 2,
+   "groups": {
+    "d": {
+     "leaked": 2,
+     "total": 2
+    }
+   },
+   "leak_regions": [
+    "sidecar:c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf"
+   ],
+   "signal_sha256_match": true,
+   "output_layout_consistent": true,
+   "tags": {
+    "Sleep stage W": "sidecar",
+    "Seizure": "sidecar",
+    "Photic 10Hz": "sidecar"
+   },
+   "loads": {
+    "mne": "PASS",
+    "edfio": "PASS"
+   },
+   "header_after_version": "0       ",
+   "header_after_reserved": "EDF+C",
+   "output_files": [
+    "c5_edfC_rec0tk_R1001N_01.01__00.00.00.edf",
+    "c5_edfC_rec0tk_R1001N_01.01__00.00.00_annotations.edf",
+    "deidentify.json",
+    "log.out"
+   ],
+   "events_tsv_canaries": 0
+  },
+  {
+   "tool": "clean_eeg_free_text",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "ERROR",
+   "reason": "exit 1; RuntimeError: No EDF files were successfully loaded from build/work/clean_eeg_free_text/c6. This can happen if the directory contains no .edf files, or if all .edf files failed to parse (see errors above \u2014 e.g. filesize mismatches from Nihon Kohden exports that don't s"
+  },
+  {
+   "tool": "prerau_EDF_deidentify_m",
+   "case": "c1",
+   "file": "c1_edfC_header.edf",
+   "format": "EDF+C",
+   "status": "NOT_EXECUTED_LOCALLY",
+   "reason": "MATLAB source; no `matlab` or `octave` binary found on this machine"
+  },
+  {
+   "tool": "prerau_EDF_deidentify_m",
+   "case": "c2",
+   "file": "c2_edfC_signalhdr.edf",
+   "format": "EDF+C",
+   "status": "NOT_EXECUTED_LOCALLY",
+   "reason": "MATLAB source; no `matlab` or `octave` binary found on this machine"
+  },
+  {
+   "tool": "prerau_EDF_deidentify_m",
+   "case": "c3",
+   "file": "c3_edfC_tal.edf",
+   "format": "EDF+C",
+   "status": "NOT_EXECUTED_LOCALLY",
+   "reason": "MATLAB source; no `matlab` or `octave` binary found on this machine"
+  },
+  {
+   "tool": "prerau_EDF_deidentify_m",
+   "case": "c4",
+   "file": "c4_edfD_tal_gap.edf",
+   "format": "EDF+D",
+   "status": "NOT_EXECUTED_LOCALLY",
+   "reason": "MATLAB source; no `matlab` or `octave` binary found on this machine"
+  },
+  {
+   "tool": "prerau_EDF_deidentify_m",
+   "case": "c5",
+   "file": "c5_edfC_rec0tk.edf",
+   "format": "EDF+C",
+   "status": "NOT_EXECUTED_LOCALLY",
+   "reason": "MATLAB source; no `matlab` or `octave` binary found on this machine"
+  },
+  {
+   "tool": "prerau_EDF_deidentify_m",
+   "case": "c6",
+   "file": "c6_bdfC_all.bdf",
+   "format": "BDF+C",
+   "status": "NOT_EXECUTED_LOCALLY",
+   "reason": "MATLAB source; no `matlab` or `octave` binary found on this machine"
+  }
+ ]
+}

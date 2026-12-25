@@ -43,3 +43,23 @@ jobs:
         run: |
           q='.rows[] | [.tool, .case, .status, (.n_leaked // "-"), (.n_canaries // "-")] | @tsv'
           diff <(git show HEAD:results/audit_results.json | jq -r "$q") <(jq -r "$q" results/audit_results.json)
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Parity corpus + Python goldens (hashes pinned)
+        run: python -I testkit/gen_parity_corpus.py --goldens --check-manifest
+      - name: Web engine parity, built-site CSP and claims checks
+        working-directory: web
+        run: |
+          npm ci
+          npm run verify

@@ -14,7 +14,7 @@ PHYSIONET_SHA := d2b0199ebb19f9a7d77454da09a7f5664bb7ee1e9299f504262c20a47133092
 CLEAN_EEG := ext/clean_eeg
 CLEAN_EEG_COMMIT := a9557a2d4c644bed438e40514f26c2c9a34844a7
 
-.PHONY: setup audit cases run check verify real-headers clean-work clean
+.PHONY: setup audit cases run check verify real-headers clean-work clean parity scrub-check
 
 ## setup: venvs from pinned requirements, fetch pinned third-party sources, compile edf-anonymize
 setup: .venv/.installed .venv-tools/.installed $(PRERAU)/.git $(CLEAN_EEG)/.git build/edf-anonymize
@@ -74,6 +74,14 @@ real-headers:
 	curl -sSfL --retry 5 --retry-delay 2 -r 0-255 -o ext/physionet_headers/chbmit_chb01_01.hdr256 https://physionet.org/files/chbmit/1.0.0/chb01/chb01_01.edf
 	curl -sSfL --retry 5 --retry-delay 2 -r 0-255 -o ext/physionet_headers/eegmmidb_S001R01.hdr256 https://physionet.org/files/eegmmidb/1.0.0/S001/S001R01.edf
 	$(PY) audit/real_headers.py ext/physionet_headers $(RESULTS)/real_headers.json
+
+## parity: regenerate the epa-2.1 parity + fuzz corpus, check it against the pinned hashes, write Python goldens
+parity:
+	$(PYTHON) -I testkit/gen_parity_corpus.py --goldens --check-manifest
+
+## scrub-check: scrub c1-c6 and verify the outputs independently (canary search, edfio + mne reload)
+scrub-check: .venv/.installed cases
+	$(PY) audit/check_scrub.py $(CASES) build/scrubbed $(RESULTS)/scrub_verification.json
 
 clean-work:
 	rm -rf $(WORK)

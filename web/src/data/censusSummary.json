@@ -1,0 +1,66 @@
+{
+ "census_timestamp_utc": "2026-12-14T20:21:25.654626+00:00",
+ "zero_retention_mode": true,
+ "parameters": {
+  "modalities": [
+   "eeg",
+   "ieeg"
+  ],
+  "limit_per_modality": 0,
+  "files_per_dataset": 5
+ },
+ "datasets": {
+  "by_modality": {
+   "eeg": 485,
+   "ieeg": 76
+  },
+  "unique_total": 560,
+  "list_errors": 0,
+  "format_presence": {
+   "eeglab_set": 234,
+   "edf_bdf": 150,
+   "has_scans_tsv": 156,
+   "brainvision": 161
+  }
+ },
+ "edf_bdf_binary_headers": {
+  "datasets_with_edf_bdf": 150,
+  "files_scanned": 731,
+  "fetch_errors": 22,
+  "file_level": {
+   "patient_bytes_8_87": {
+    "compliant_placeholder": 370,
+    "edfplus_birthdate_present": 113,
+    "non_placeholder_patient_string": 248
+   },
+   "recording_bytes_88_167": {
+    "compliant_placeholder": 186,
+    "edfplus_recording_startdate_present": 365,
+    "non_placeholder_provenance": 180
+   },
+   "startdate_bytes_168_175": {
+    "plausible_unmasked_date": 582,
+    "malformed_date": 40,
+    "placeholder_date": 109
+   }
+  },
+  "dataset_level_at_least_one_file": {
+   "edfplus_birthdate_present": 27,
+   "non_placeholder_patient": 75,
+   "non_placeholder_recording": 112,
+   "plausible_unmasked_date": 119
+  }
+ },
+ "brainvision_vmrk": {
+  "datasets_with_brainvision": 161,
+  "vmrk_files_scanned": 755,
+  "files_with_embedded_timestamp": 371,
+  "files_with_comment_marker": 85,
+  "datasets_with_embedded_timestamp": 75
+ },
+ "bids_scans_tsv": {
+  "acq_time_na_or_masked": 125,
+  "no_acq_time_column": 28,
+  "empty_or_header_only": 1
+ }
+}

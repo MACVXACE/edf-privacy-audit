@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edf-privacy-audit"
-version = "2.0.2"
-description = "Zero-dependency privacy audit for EDF, EDF+, and BDF neurophysiology files (headers and TAL annotations)."
+version = "2.1.0"
+description = "Zero-dependency privacy audit, spec-preserving scrubber and CycloneDX 1.7 DataBOM for EDF, EDF+, and BDF neurophysiology files."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Varun Bajpai" }]
 requires-python = ">=3.10"
-keywords = ["edf", "bdf", "eeg", "privacy", "deidentification", "bids", "neuroscience", "hipaa"]
+keywords = ["edf", "bdf", "eeg", "privacy", "deidentification", "bids", "neuroscience", "cyclonedx", "sbom"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
@@ -28,7 +28,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "jsonschema>=4.18"]
 
 [project.urls]
 Homepage = "https://github.com/MACVXACE/edf-privacy-audit"

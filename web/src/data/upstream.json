@@ -1,0 +1,92 @@
+{
+ "source": "README.md#upstream-activity",
+ "as_of": "2026-12-20",
+ "rows": [
+  {
+   "repository": "the-siesta-group/edfio",
+   "item": "[#121](https://github.com/the-siesta-group/edfio/pull/121)",
+   "type": "PR (Docs)",
+   "summary": "Document fields left unmodified by `Edf.anonymize` (annotations and signal header fields)",
+   "status": "Merged (2026-12-14)",
+   "links": [
+    {
+     "text": "#121",
+     "url": "https://github.com/the-siesta-group/edfio/pull/121"
+    }
+   ]
+  },
+  {
+   "repository": "mne-tools/mne-python",
+   "item": "[#14673](https://github.com/mne-tools/mne-python/pull/14673)",
+   "type": "PR (Docs)",
+   "summary": "Clarify that `anonymize` / `anonymize_info` do not modify annotation descriptions",
+   "status": "Merged (2026-12-17)",
+   "links": [
+    {
+     "text": "#14673",
+     "url": "https://github.com/mne-tools/mne-python/pull/14673"
+    }
+   ]
+  },
+  {
+   "repository": "mne-tools/mne-bids",
+   "item": "[#1745](https://github.com/mne-tools/mne-bids/issues/1745)",
+   "type": "Issue",
+   "summary": "`write_raw_bids(anonymize=...)` retains annotation text in `*_events.tsv` and output EDF/BDF",
+   "status": "Open (PR [#1766](https://github.com/mne-tools/mne-bids/pull/1766) submitted 2026-12-20)",
+   "links": [
+    {
+     "text": "#1745",
+     "url": "https://github.com/mne-tools/mne-bids/issues/1745"
+    },
+    {
+     "text": "#1766",
+     "url": "https://github.com/mne-tools/mne-bids/pull/1766"
+    }
+   ]
+  },
+  {
+   "repository": "mne-tools/mne-python",
+   "item": "[#13429](https://github.com/mne-tools/mne-python/issues/13429)",
+   "type": "Issue (Repro)",
+   "summary": "Minimal `EDF+D` acquisition-gap reproduction; tested by contributor against [#14659](https://github.com/mne-tools/mne-python/pull/14659)",
+   "status": "Open",
+   "links": [
+    {
+     "text": "#13429",
+     "url": "https://github.com/mne-tools/mne-python/issues/13429"
+    },
+    {
+     "text": "#14659",
+     "url": "https://github.com/mne-tools/mne-python/pull/14659"
+    }
+   ]
+  },
+  {
+   "repository": "preraulab/EDF_deidentify_toolbox",
+   "item": "[#5](https://github.com/preraulab/EDF_deidentify_toolbox/issues/5)",
+   "type": "Issue",
+   "summary": "`edf_deidentify` corrupts BDF files (overwrites BDF version marker and saves as `.edf`)",
+   "status": "Open",
+   "links": [
+    {
+     "text": "#5",
+     "url": "https://github.com/preraulab/EDF_deidentify_toolbox/issues/5"
+    }
+   ]
+  },
+  {
+   "repository": "Riley16/clean_eeg",
+   "item": "[#1](https://github.com/Riley16/clean_eeg/issues/1)",
+   "type": "Issue",
+   "summary": "Log scrubbing misses underscore-joined `--middle_name` values due to `\\b` word-boundary regex",
+   "status": "Open",
+   "links": [
+    {
+     "text": "#1",
+     "url": "https://github.com/Riley16/clean_eeg/issues/1"
+    }
+   ]
+  }
+ ]
+}

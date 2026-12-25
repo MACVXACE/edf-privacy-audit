@@ -1,0 +1,17 @@
+{
+ "sources": {
+  "results/audit_results.json": "2777b57c4fb7bb9cf7cb555e4879a462d699cab912bf4a940db2696da8fc3d9d",
+  "results/openneuro_census_summary.json": "a61872be7a7bdd4361d2ed496f5a3e7c2bb66f6c749e1cfc13cbea6f0dc7ba94",
+  "README.md": "8d912066acb476ae1e2772a9d43d11616f02058c23754ed704c1dff380df8508",
+  "testkit/gen_audit_cases.py": "96531afc859cfe910570c109a3ee91fd8b1a58f7715667855fa68b4b239cd8a2",
+  "testkit/gen_parity_corpus.py": "d3246713e4c14f3b83d35bb443b814cd7e8f4bbeb478b136acf68f242fc10e08",
+  "results/benchmarks.json": "ad3647b75e52f1c400166b350a17467c44856fac4986df9aa98abf8a9a72404d"
+ },
+ "outputs": {
+  "auditMatrix.json": "69051cd19140590a6279971f3dad7727d83b1f720592808478379f2b05c12199",
+  "censusSummary.json": "b88d41526da2d485b87e9d25dd3271277bf2fe11fb300fb6af65134485455686",
+  "upstream.json": "c4c8f3e605f6a9b6481921c8165bb9edd77f2e4952d0fb6a6eb37e105f67efef",
+  "fixtures.json": "5abce85ab5381cb5c10af091035d3dff94e8c97092398f0e4690ad0e216b8666",
+  "benchmarks.json": "44c57ca604384b4f6daa50c28a3e8f3de7ae2271ab24a1f0efe25749f31f4faf"
+ }
+}

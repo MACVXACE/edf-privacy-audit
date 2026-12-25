@@ -4,6 +4,60 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - Unreleased
+
+### Added
+
+- `edf-privacy-audit scrub SRC -o DST [--keep-vocab FILE] [--keep-time] [--databom FILE] [--json]`: writes a scrubbed
+  copy and refuses (writes nothing) unless six checks pass: size, geometry, `signal_sha256`, timekeeping onsets,
+  kept allowlisted annotations, and a clean re-scan. Preserves BDF `0xFF BIOSEMI` 24-bit headers, EDF+D record
+  onsets and gaps, and every sample byte.
+- `--keep-vocab FILE` for `scan`, `databom` and `scrub`: exact UTF-8 annotation descriptions that are not counted
+  as free text (empty by default, so v2.0.2 behaviour is unchanged without it).
+- `databom --redact-paths`, `databom` coverage properties (`records_scanned`, `annotation_bytes_scanned`,
+  `trailing_bytes`, `signal_sha256`, `startdate_class`) and `files_incomplete`.
+- Integrity findings: `UNKNOWN_VERSION_FIELD`, `HEADER_GEOMETRY_MISMATCH`, `RECORD_COUNT_MISMATCH`, `NREC_UNKNOWN`,
+  `TAL_MALFORMED`, `TIMEKEEPING_TAL_MISSING`, `NON_MONOTONIC_RECORD_ONSETS`. A file with one is reported as
+  `incomplete` and fails `--strict`.
+- Findings `MALFORMED_STARTDATE`, `HEADER_NON_ASCII`, `TAL_NON_UTF8`, `TAL_GARBAGE_AFTER_PADDING`; every finding
+  carries byte `spans` (offset, length) and `span_count`. Scan JSON gains `ruleset`, `audit_status`, `coverage`
+  and `allowlisted_descriptions`.
+- Modules `layout.py`, `tal.py`, `rules.py` (ruleset `epa-2.1`) and `scrub.py`.
+- `web/`: zero-upload browser workbench (TypeScript engine mirroring the Python one, hex inspector, in-browser
+  scrub up to 128 MiB, leak-matrix and census tabs built from `results/*.json`), `.github/workflows/pages.yml`, and
+  a `web` CI job.
+- Parity corpus: `testkit/parity/spec.json` (hand-written), `testkit/gen_parity_corpus.py` (28 named cases, 200
+  seeded mutants, pinned hashes), `make parity`; `audit/check_scrub.py` and `make scrub-check`;
+  `scripts/benchmark.py` and `results/benchmarks.json`; vendored CycloneDX 1.7 schemas in `tests/schemas/`.
+
+### Changed
+
+- `scan` streams: it reads headers and annotation spans with seek + read instead of loading the whole file.
+- `scan` and `databom` share one rule table. Patient placeholders are the union of the v2.0.2 sets; `xx.xx.xx`
+  and `XX.XX.XX` no longer fail `databom`; `01.01.01` no longer fails `scan`; `85.01.01` and impossible dates such
+  as `31.02.99` are `MALFORMED_STARTDATE` (medium) in both, instead of `REAL_STARTDATE` (scan) or a placeholder
+  (databom).
+- `databom` now reports signal-header and annotation findings, so some v2.0 `pass` files become `fail`. A file
+  that cannot be parsed is `incomplete` (fails `--strict`) instead of being checked on bytes 0-255 only.
+- `NONSTANDARD_RESERVED` now also flags text after the `EDF+C`/`EDF+D`/`BDF+C`/`BDF+D` marker.
+- `tests/test_databom.py`: the helper that wrote a bare 256-byte header (not a parseable EDF) now writes a minimal
+  valid EDF+C with the same header text; a new test pins that the bare header is `incomplete`.
+- DataBOM `declarations`: `mitigationStrategies` and `evidence` now point at real `declarations.evidence`
+  `bom-ref` entries; the explanation moved to `reasoning`.
+- `pyproject.toml`: removed the `hipaa` keyword; `test` extra adds `jsonschema`.
+
+### Fixed
+
+- Three silent false negatives in v2.0.2 `scan` and `databom`: a TAL in a trailing partial record, a header that
+  under-declares the record count, and a `0xFF` version field without `BIOSEMI` each hid annotation text from both.
+- ISO dates followed by `T` (BIDS `acq_time`, e.g. `2024-03-15T09:30:00`) were never matched by the `\b...\b`
+  pattern in `databom` and in signal-header date checks.
+
+### Security
+
+- `action.yml` passes inputs through `env:` and quoted shell arrays instead of interpolating `${{ inputs.* }}` into
+  the script, and pins `edf-privacy-audit==2.1.0`.
+
 ## [2.0.2] - 2026-12-20
 
 ### Added

@@ -49,12 +49,12 @@ edf-privacy-audit scan data/ --strict --redact          # add --json for machine
 ```
 
 ```
-[4 FINDING(S)] data/sub-01_eeg.edf (EDF+, 2 signals, 1 records)
+[4 FINDING(S)] data/sub-01_eeg.edf (EDF+, 2 signals, 1 records; 120 annotation bytes scanned)
   - [HIGH] main_header.patient (PATIENT_ID_NOT_SCRUBBED): Local patient identification field contains non-placeholder tokens. | sample='<redacted>'
   - [HIGH] main_header.recording (RECORDING_ID_NOT_SCRUBBED): Recording Startdate subfield contains a real date or un-scrubbed tokens. | sample='<redacted>'
   - [HIGH] main_header.startdate (REAL_STARTDATE): Header startdate is not a standard anonymized sentinel (valid calendar date). | sample='<redacted>'
   - [HIGH] tal_annotations (NON_EMPTY_TAL_ANNOTATIONS): Found 1 non-empty annotation(s) (1 unique) in EDF/BDF Annotations channel; inspect for clinical free-text PHI. | sample='<redacted>'
-[CLEAN] data/sub-02_eeg.edf (EDF+, 2 signals, 1 records)
+[CLEAN] data/sub-02_eeg.edf (EDF+, 2 signals, 1 records; 120 annotation bytes scanned)
 ```
 
 Without `--redact`, each finding's `sample` shows the raw text that triggered it, which may itself be PHI. Keep
@@ -63,11 +63,66 @@ Without `--redact`, each finding's `sample` shows the raw text that triggered it
 | Exit code | Meaning |
 |---|---|
 | `0` | Scan finished: no findings, or findings without `--strict` |
-| `1` | `--strict` and at least one finding |
+| `1` | `--strict` and at least one finding (privacy or integrity) |
 | `2` | No `.edf`/`.bdf` file found, or a file could not be read or parsed |
+
+### Scrub a file (v2.1.0)
+
+```sh
+edf-privacy-audit scrub data/sub-01_eeg.edf -o data/sub-01_eeg_scrubbed.edf --databom data/sub-01.cdx.json
+```
+
+```
+[SCRUBBED] data/sub-01_eeg.edf -> data/sub-01_eeg_scrubbed.edf
+  verified 6/6: size, geometry, signal_sha256, timekeeping_onsets, kept_annotations, rescan_clean
+  signal_sha256 in = out = de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90
+  timekeeping onsets preserved: 1; descriptions removed: 1; allowlisted descriptions kept: 0
+  re-scan: 0 findings outside the allowlist (0 vocab entries)
+  output sha256: f3a0e788edbf25b3a78bf832f38f85c448a5619fd501e9f9f4b8162ad812ae23
+  DataBOM: data/sub-01.cdx.json
+```
+
+`scrub` never edits in place. It rewrites the patient, recording, startdate and reserved fields, sets starttime to
+`00.00.00` (keep it with `--keep-time`; `scan` does not flag starttime on its own, so this is defence in depth),
+blanks every signal's `transducer`, `prefiltering` and per-signal `reserved` field, and removes every annotation
+description except the exact strings listed in `--keep-vocab FILE` (empty by default). It never changes the
+version field (a BDF `0xFF BIOSEMI` marker stays), header size, record count or duration, signal labels and
+ranges, any sample byte, or any record's timekeeping onset, so EDF+D gaps survive. The output is written to a
+temporary file and renamed only if all six checks pass: same size, same geometry, same `signal_sha256` (SHA-256
+of every non-annotation sample byte), same timekeeping onsets, the same allowlisted annotations at the same
+onsets, and a clean re-scan. Files with an integrity finding (see below) are refused and nothing is written.
+Exit codes: `0` scrubbed and verified, `1` refused, `2` unreadable input or the output already exists.
 
 Python API:
 [`docs/api.md`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/docs/api.md).
+
+## v2.1.0: streaming engine, scrubber, browser workbench
+
+- **Streaming scan.** `scan` reads the main header, the signal headers and only the annotation bytes of each data
+  record. On a sparse 4 GiB EDF+C (130,593 records) it took 1.0 s, and `scan_file` allocated at most 3.1 MiB on
+  top of the interpreter; numbers and machine are in
+  [`results/benchmarks.json`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/benchmarks.json)
+  (`python3 -I scripts/benchmark.py` re-measures them).
+- **Fail-closed geometry.** A version field other than `0` + 7 spaces or `0xFF BIOSEMI`, a header size that is
+  not 256 × (ns + 1), a record count that does not match the file length, `n_records = -1`, malformed TALs and
+  missing or decreasing EDF+ timekeeping now produce integrity findings, and the file's status is `incomplete`.
+  In v2.0.2 three such files (trailing partial record, under-declared record count, fake `0xFF` version) hid
+  annotation text and still scanned clean.
+- **One ruleset (`epa-2.1`) for `scan`, `databom` and `scrub`**, mirrored in the browser engine. `databom` now
+  covers signal headers and every annotation span, can take `--keep-vocab`, and can replace file paths with a
+  hash prefix (`--redact-paths`). The OpenNeuro census keeps its own frozen classifier (`census-v1`), so its
+  published numbers do not change.
+- **Zero-upload web workbench** (`web/`): drop a file or a BIDS folder, inspect the flagged byte ranges in a hex
+  view, scrub files up to 128 MiB in the tab with the same six checks, and download the scrubbed file, a
+  CycloneDX 1.7 DataBOM and a Markdown report. The built page carries `Content-Security-Policy:
+  connect-src 'none'`. `.github/workflows/pages.yml` deploys it to GitHub Pages once Pages is set to
+  "GitHub Actions" in the repository settings.
+- **Cross-engine parity.** `testkit/parity/spec.json` holds hand-written expected results for 28 named cases;
+  `testkit/gen_parity_corpus.py` builds them plus 200 seeded mutants. pytest checks the Python engine against
+  the spec; Vitest (`cd web && npm run verify`) checks the TypeScript engine against the spec and against the
+  Python output byte for byte. `make scrub-check` scrubs c1-c6 and re-checks the outputs with the canary search
+  from `audit/check_leaks.py`, edfio and mne
+  ([`results/scrub_verification.json`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/scrub_verification.json)).
 
 ## Reproduce
 
@@ -298,7 +353,13 @@ datasets list a `*_scans.tsv`; 154 were classified, and fetching the other 2 fai
 | EDF+ `DD-MMM-YYYY` birthdate pattern | 27 / 150 (18.0%) | 113 / 731 (15.5%) |
 | BrainVision `.vmrk` embedded 14-digit timestamp | 75 / 161 (46.6%) | 371 / 755 (49.1%) |
 | BrainVision `.vmrk` `Comment` marker | — | 85 / 755 (11.3%) |
-| BIDS `*_scans.tsv` unmasked ISO `acq_time` | 0 / 154 (0.0%) | — |
+| BIDS `*_scans.tsv` unmasked ISO `acq_time` | 0 / 154 (0.0%)† | — |
+
+† Not a measurement. The census-v1 `*_scans.tsv` check wraps its date pattern in `\b` word boundaries, so it
+cannot match the BIDS `acq_time` form `2024-03-15T09:30:00` (`T` is a word character); only date-only values
+would have been counted. Found on 2026-12-25 by the v2.1.0 parity spec and pinned in
+`tests/test_census_frozen.py`; `databom` (ruleset `epa-2.1`) uses digit lookarounds instead. The published count
+is left as recorded.
 
 Full aggregate JSON: [`results/openneuro_census_summary.json`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/openneuro_census_summary.json) · Empirical preprint draft: [`paper/main.tex`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/paper/main.tex)
 

@@ -19,7 +19,7 @@ jobs:
       - name: Install, test, and build distributions
         run: |
           python -m pip install --upgrade pip build pytest twine
-          pip install -e .
+          pip install -e ".[test]"
           pytest -v tests/
           python -m build
           twine check dist/*

@@ -1,0 +1,371 @@
+{
+  "tool": "edf-privacy-audit 2.1.0",
+  "readers": {
+    "edfio": "0.4.18",
+    "mne": "1.13.2"
+  },
+  "keep_vocab": [
+    "Sleep stage W",
+    "Seizure",
+    "Photic 10Hz"
+  ],
+  "canaries_total": 32,
+  "canaries_found_after_scrub": 0,
+  "rows": [
+    {
+      "case": "c1",
+      "file": "c1_edfC_header.edf",
+      "format": "EDF+C",
+      "scrub_exit": 0,
+      "n_canaries": 6,
+      "canaries_found_after_scrub": [],
+      "size_equal": true,
+      "version_field_after": "3020202020202020",
+      "version_field_unchanged": true,
+      "reserved_after": "EDF+C",
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "sample_bytes_identical": true,
+      "output_layout_consistent": true,
+      "clinical_tags_expected": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "clinical_tags_edfio": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "loads": {
+        "mne": "PASS",
+        "edfio": "PASS"
+      },
+      "checks": {
+        "no canary": true,
+        "size": true,
+        "version": true,
+        "signal sha": true,
+        "samples": true,
+        "layout": true,
+        "tags at onsets (edfio)": true,
+        "edfio loads": true,
+        "mne loads": true
+      }
+    },
+    {
+      "case": "c2",
+      "file": "c2_edfC_signalhdr.edf",
+      "format": "EDF+C",
+      "scrub_exit": 0,
+      "n_canaries": 5,
+      "canaries_found_after_scrub": [],
+      "size_equal": true,
+      "version_field_after": "3020202020202020",
+      "version_field_unchanged": true,
+      "reserved_after": "EDF+C",
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "sample_bytes_identical": true,
+      "output_layout_consistent": true,
+      "clinical_tags_expected": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "clinical_tags_edfio": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "loads": {
+        "mne": "PASS",
+        "edfio": "PASS"
+      },
+      "checks": {
+        "no canary": true,
+        "size": true,
+        "version": true,
+        "signal sha": true,
+        "samples": true,
+        "layout": true,
+        "tags at onsets (edfio)": true,
+        "edfio loads": true,
+        "mne loads": true
+      }
+    },
+    {
+      "case": "c3",
+      "file": "c3_edfC_tal.edf",
+      "format": "EDF+C",
+      "scrub_exit": 0,
+      "n_canaries": 2,
+      "canaries_found_after_scrub": [],
+      "size_equal": true,
+      "version_field_after": "3020202020202020",
+      "version_field_unchanged": true,
+      "reserved_after": "EDF+C",
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "sample_bytes_identical": true,
+      "output_layout_consistent": true,
+      "clinical_tags_expected": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "clinical_tags_edfio": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "loads": {
+        "mne": "PASS",
+        "edfio": "PASS"
+      },
+      "checks": {
+        "no canary": true,
+        "size": true,
+        "version": true,
+        "signal sha": true,
+        "samples": true,
+        "layout": true,
+        "tags at onsets (edfio)": true,
+        "edfio loads": true,
+        "mne loads": true
+      }
+    },
+    {
+      "case": "c4",
+      "file": "c4_edfD_tal_gap.edf",
+      "format": "EDF+D",
+      "scrub_exit": 0,
+      "n_canaries": 2,
+      "canaries_found_after_scrub": [],
+      "size_equal": true,
+      "version_field_after": "3020202020202020",
+      "version_field_unchanged": true,
+      "reserved_after": "EDF+D",
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "sample_bytes_identical": true,
+      "output_layout_consistent": true,
+      "clinical_tags_expected": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          11.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "clinical_tags_edfio": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          11.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "loads": {
+        "mne": "PASS",
+        "edfio": "PASS"
+      },
+      "checks": {
+        "no canary": true,
+        "size": true,
+        "version": true,
+        "signal sha": true,
+        "samples": true,
+        "layout": true,
+        "tags at onsets (edfio)": true,
+        "edfio loads": true,
+        "mne loads": true
+      }
+    },
+    {
+      "case": "c5",
+      "file": "c5_edfC_rec0tk.edf",
+      "format": "EDF+C",
+      "scrub_exit": 0,
+      "n_canaries": 2,
+      "canaries_found_after_scrub": [],
+      "size_equal": true,
+      "version_field_after": "3020202020202020",
+      "version_field_unchanged": true,
+      "reserved_after": "EDF+C",
+      "signal_sha256_in": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "signal_sha256_out": "1dd46aa1122d3e454541af6a857c67be63df6c8a1abd8d474eb8892063926469",
+      "sample_bytes_identical": true,
+      "output_layout_consistent": true,
+      "clinical_tags_expected": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "clinical_tags_edfio": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "loads": {
+        "mne": "PASS",
+        "edfio": "PASS"
+      },
+      "checks": {
+        "no canary": true,
+        "size": true,
+        "version": true,
+        "signal sha": true,
+        "samples": true,
+        "layout": true,
+        "tags at onsets (edfio)": true,
+        "edfio loads": true,
+        "mne loads": true
+      }
+    },
+    {
+      "case": "c6",
+      "file": "c6_bdfC_all.bdf",
+      "format": "BDF+C",
+      "scrub_exit": 0,
+      "n_canaries": 15,
+      "canaries_found_after_scrub": [],
+      "size_equal": true,
+      "version_field_after": "ff42494f53454d49",
+      "version_field_unchanged": true,
+      "reserved_after": "BDF+C",
+      "signal_sha256_in": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
+      "signal_sha256_out": "6535f4f1dbe22d333bb2138e57c0b8e1b9d736e7704257ab0bf5f5b4b9b6bc17",
+      "sample_bytes_identical": true,
+      "output_layout_consistent": true,
+      "clinical_tags_expected": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "clinical_tags_edfio": [
+        [
+          1.0,
+          "Sleep stage W"
+        ],
+        [
+          3.5,
+          "Seizure"
+        ],
+        [
+          6.0,
+          "Photic 10Hz"
+        ]
+      ],
+      "loads": {
+        "mne": "PASS",
+        "edfio": "PASS"
+      },
+      "checks": {
+        "no canary": true,
+        "size": true,
+        "version": true,
+        "signal sha": true,
+        "samples": true,
+        "layout": true,
+        "tags at onsets (edfio)": true,
+        "edfio loads": true,
+        "mne loads": true
+      }
+    }
+  ],
+  "failures": []
+}

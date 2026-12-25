@@ -23,3 +23,9 @@ testkit/cases/
 dist/
 *.egg-info/
 .pytest_cache/
+
+# parity corpus is generated (deterministic; hashes pinned in testkit/parity/corpus_manifest.json)
+testkit/parity/build/
+web/node_modules/
+web/dist/
+web/bench/dist/

@@ -1,0 +1,88 @@
+{
+  "measured": true,
+  "measured_utc": "2026-12-24T23:37:18+00:00",
+  "tool_version": "2.1.0",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_count": 4,
+    "python": "3.13.18",
+    "node": "v22.24.0",
+    "note": "cloud container used to build v2.1.0; not the author's machine"
+  },
+  "files": {
+    "sparse_1GiB.edf": {
+      "bytes": 1073711432,
+      "records": 32647,
+      "signals": 65,
+      "record_bytes": 32888,
+      "annotation_span_bytes": 120,
+      "allocated_bytes": 133926912
+    },
+    "sparse_4GiB.edf": {
+      "bytes": 4294959480,
+      "records": 130593,
+      "signals": 65,
+      "record_bytes": 32888,
+      "annotation_span_bytes": 120,
+      "allocated_bytes": 535896064
+    }
+  },
+  "method": "Sparse synthetic EDF+C: 64 EEG signals at 256 samples/record + 1 annotation signal, 1 s records. Each run is a fresh process; wall time from time.perf_counter around the process; peak RSS from getrusage(RUSAGE_CHILDREN).ru_maxrss. Holes read as zeros without disk I/O.",
+  "not_measured": [
+    "browser (no browser is available in the build environment)",
+    "spinning-disk or network storage"
+  ],
+  "runs": [
+    {
+      "name": "python scan",
+      "file": "sparse_4GiB.edf",
+      "wall_s": 1.0059853759998987,
+      "peak_rss_mib": 18.5703125,
+      "engine_peak_alloc_kib": 3149.8837890625,
+      "note": "130593 records, 15671160 annotation bytes read; status findings; peak memory allocated by scan_file (tracemalloc) 3150 KiB; RSS includes the Python interpreter"
+    },
+    {
+      "name": "web engine scan (Node)",
+      "file": "sparse_4GiB.edf",
+      "wall_s": 0.42578918999970483,
+      "peak_rss_mib": 59.41015625,
+      "note": "header parsed in 1.10 ms; scan 389 ms in-process; 130593 records. Same TypeScript as the browser; not a browser run."
+    },
+    {
+      "name": "web engine scan + file/signal SHA-256 (Node)",
+      "file": "sparse_4GiB.edf",
+      "wall_s": 54.63854225100022,
+      "peak_rss_mib": 79.08984375,
+      "note": "hash pass 54175 ms over 4294959480 bytes"
+    },
+    {
+      "name": "python databom",
+      "file": "sparse_4GiB.edf",
+      "wall_s": 7.2677486460002,
+      "peak_rss_mib": 26.55078125,
+      "note": "scan + SHA-256 of the whole file and of the signal bytes, one read pass"
+    },
+    {
+      "name": "python scrub (+6-check verify)",
+      "file": "sparse_1GiB.edf",
+      "wall_s": 5.1685895539999365,
+      "peak_rss_mib": 32.3984375,
+      "note": "status scrubbed; checks 6/6; 32647 onsets; writes a full-size output"
+    }
+  ],
+  "baseline_python_process": {
+    "wall_s": 0.011767690000397124,
+    "peak_rss_mib": 11.3828125
+  },
+  "baseline_node_process": {
+    "wall_s": 0.021804246999636234,
+    "peak_rss_mib": 41.2734375
+  },
+  "web_sha256_node": {
+    "mib": 256,
+    "ms": 1509.5601599999998,
+    "mib_per_s": 169.5858216077987,
+    "hex": "486cc817b95d853d"
+  }
+}

@@ -1,0 +1,57 @@
+name: pages
+
+# Builds the zero-upload web workbench (web/) and deploys it to GitHub Pages.
+# Requires Settings > Pages > Source = "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Parity corpus + Python goldens (hashes pinned)
+        run: python -I testkit/gen_parity_corpus.py --goldens --check-manifest
+      - name: Bundled data is up to date with results/*.json
+        run: |
+          python -I scripts/export_web_data.py
+          git diff --exit-code -- web/src/data
+      - name: Build and test (parity, CSP, claims)
+        working-directory: web
+        run: |
+          npm ci
+          npm run verify
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

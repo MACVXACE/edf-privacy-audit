@@ -1,0 +1,23 @@
+{
+  "name": "edf-privacy-audit-web",
+  "private": true,
+  "version": "2.1.0",
+  "description": "Zero-upload browser workbench for edf-privacy-audit (static; no runtime dependencies).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "data": "python3 -I ../scripts/export_web_data.py",
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "verify": "npm run build && REQUIRE_DIST=1 vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "jsdom": "31.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

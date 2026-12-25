@@ -366,6 +366,12 @@ uses digit lookarounds instead.
 
 Full aggregate JSON: [`results/openneuro_census_summary.json`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/results/openneuro_census_summary.json) · Empirical preprint draft: [`paper/main.tex`](https://github.com/MACVXACE/edf-privacy-audit/blob/main/paper/main.tex)
 
+## AI assistance
+
+Claude (Anthropic) was used for code, tests and drafting documents in this repository. The audit design, the tools
+and settings tested, and the decision to publish or withdraw each result are the author's. Every count in
+[Results](#results) is written by `audit/check_leaks.py` from the run's outputs and re-derived in CI.
+
 ## Getting help
 
 - Questions, bugs and feature requests: [open an issue](https://github.com/MACVXACE/edf-privacy-audit/issues).

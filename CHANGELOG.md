@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows
 
 - `scripts/verify_paper.py` and `tests/test_verify_paper.py`: rebuild every number in `paper/main.tex` and
   `paper/main.pdf` from the committed results, and fail on a changed or untraced number.
+- `audit.yml` regenerates `web/src/data` and fails if it differs from the committed files, so stale bundled data is
+  caught on pull requests and not only by the Pages deploy on `main`.
 
 ### Fixed
 

@@ -58,6 +58,11 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Parity corpus + Python goldens (hashes pinned)
         run: python -I testkit/gen_parity_corpus.py --goldens --check-manifest
+      # pages.yml runs this too, but only on main: checked here so a pull request fails before the deploy does.
+      - name: Bundled data is up to date with README.md and results/*.json
+        run: |
+          python -I scripts/export_web_data.py
+          git diff --exit-code -- web/src/data
       - name: Web engine parity, built-site CSP and claims checks
         working-directory: web
         run: |

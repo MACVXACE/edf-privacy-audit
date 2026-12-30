@@ -68,3 +68,36 @@ jobs:
         run: |
           npm ci
           npm run verify
+
+  # The README tells users to run this repository as a GitHub Action: run action.yml itself, with the release it pins.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Synthetic clean and leaky files
+        run: python -I testkit/gen_parity_corpus.py --check-manifest
+      - name: Clean file passes
+        uses: ./
+        with:
+          path: testkit/parity/build/named/P8_clean_edfC.edf
+          output: clean.cdx.json
+      - name: Leaky file is refused
+        id: leaky
+        continue-on-error: true
+        uses: ./
+        with:
+          path: testkit/parity/build/named/P1_c1_header.edf
+          output: leaky.cdx.json
+      # A crash or a failed install would also fail the step above, so read the reason from the manifest.
+      - name: Gate - refused for its findings, and no planted text in the manifest
+        env:
+          OUTCOME: ${{ steps.leaky.outcome }}
+        run: |
+          status() { jq -r '.metadata.properties[] | select(.name == "edf-privacy-audit:overall_status") | .value' "$1"; }
+          test "$OUTCOME" = failure
+          test "$(status clean.cdx.json)" = pass
+          test "$(status leaky.cdx.json)" = fail
+          if grep -E 'ZQ[A-Z2-7]{10}' leaky.cdx.json; then exit 1; fi

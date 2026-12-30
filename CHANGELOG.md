@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
   `paper/main.pdf` from the committed results, and fail on a changed or untraced number.
 - `audit.yml` regenerates `web/src/data` and fails if it differs from the committed files, so stale bundled data is
   caught on pull requests and not only by the Pages deploy on `main`.
+- `audit.yml` runs `action.yml` itself on a clean and a leaky synthetic file: the first must pass, the second must be
+  refused for its findings, with no planted text in the DataBOM.
 
 ### Fixed
 
